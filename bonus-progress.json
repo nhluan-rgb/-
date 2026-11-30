@@ -1,8 +1,8 @@
 {
   "closingDate": "auto",
-  "east": 38.7,
-  "west": 48.5,
-  "national": 45.1,
+  "east": 42.3,
+  "west": 53.3,
+  "national": 48.3,
   "claim": {
     "closingDate": "2026-12-20",
     "count": 1,
@@ -10,7 +10,7 @@
   },
   "manufacturing": {
     "closingDate": "2026-12-20",
-    "amount": 19900000,
+    "amount": 22490000,
     "history": { "2026-11-20": 109060000 }
   }
 }
