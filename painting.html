@@ -1534,6 +1534,33 @@ body,
 }
 </style>
 
+
+<style id="industrial-dashboard-all-tabs">
+html body .app .paint-type-tabs{background:#1b2831!important;border:2px solid #596b76!important;border-radius:4px!important;box-shadow:inset 0 1px 0 #fff2,0 4px 0 #0b141b!important}
+html body .app .paint-type-tab{--plate:#435563;position:relative!important;border:2px solid #99a8b1!important;border-radius:3px!important;color:white!important;background:linear-gradient(165deg,color-mix(in srgb,var(--plate) 75%,#fff),var(--plate) 48%,color-mix(in srgb,var(--plate) 72%,#000))!important;box-shadow:inset 0 1px 0 #fff5,inset 0 -2px 2px #0008,0 4px 0 #0b141b!important;min-height:110px!important;padding:18px 25px!important;transform:none!important;text-shadow:0 1px 1px #0008!important;transition:none!important}
+html body .app .paint-type-tab[data-paint-type="rust"]{--plate:#735347}
+html body .app .paint-type-tab[data-paint-type="bake"]{--plate:#36566e}
+html body .app .paint-type-tab[data-paint-type="varnish"]{--plate:#20282d}
+html body .app .paint-type-tab::before{content:""!important;position:absolute!important;inset:8px!important;pointer-events:none!important;background:radial-gradient(circle at 3px 3px,#d4dee3 1px,#596a75 2px,#17242c 3px,transparent 4px),radial-gradient(circle at calc(100% - 3px) 3px,#d4dee3 1px,#596a75 2px,#17242c 3px,transparent 4px),radial-gradient(circle at 3px calc(100% - 3px),#d4dee3 1px,#596a75 2px,#17242c 3px,transparent 4px),radial-gradient(circle at calc(100% - 3px) calc(100% - 3px),#d4dee3 1px,#596a75 2px,#17242c 3px,transparent 4px)!important}
+html body .app .paint-type-tab.active{outline:2px solid #e3ebef!important;outline-offset:3px!important}
+html body .app .paint-type-tab.active:after{background:#e7eef1!important;color:#162b39!important;border:1px solid white!important;border-radius:2px!important;text-shadow:none!important}
+html body .app .deadline-tabs,html body .app .process-deck{border:2px solid #627b89!important;border-radius:4px!important;box-shadow:inset 0 1px 0 #fff2,0 4px 0 #071821!important}
+html body .app .deadline-tab{border-radius:3px!important;border-color:#8196a2!important;box-shadow:inset 0 1px 0 #fff5,0 3px 0 #172e3c!important;transform:none!important;transition:none!important}
+html body .app .process-card{border-radius:3px!important;border-color:color-mix(in srgb,var(--pc) 40%,#586973)!important;box-shadow:inset 0 1px 0 #ffffff44,0 4px 0 #0e1b24!important;transform:none!important;transition:none!important}
+html body .app .process-name{border-radius:3px!important;background:color-mix(in srgb,var(--pc) 48%,#273c49)!important}
+html body .app .process-icon{display:none!important}
+html body .app .deadline-tab[data-deadline="confirm"].needs-attention{
+ background:repeating-linear-gradient(135deg,#ffffff04 0 2px,transparent 2px 15px),linear-gradient(155deg,#665027,#3e321e)!important;
+ border:2px solid #d8ae58!important;border-left:7px solid #e2b65d!important;
+ box-shadow:inset 0 1px 0 #ffe5a833,0 4px 0 #241f15!important;color:#fff5dc!important;
+ animation:none!important;
+}
+html body .app .deadline-tab[data-deadline="confirm"].needs-attention .tab-name{color:#fff2cc!important}
+html body .app .deadline-tab[data-deadline="confirm"].needs-attention .tab-count{color:#ffda80!important;text-shadow:none!important}
+html body .app .deadline-tab[data-deadline="confirm"].needs-attention .tab-points{color:#f4e4bd!important;text-shadow:none!important}
+html body .app .deadline-tab[data-deadline="confirm"].needs-attention .tab-date{border-color:#bd9951!important;background:#29261e!important;color:#ffe7b2!important;box-shadow:none!important}
+</style>
+
 </head>
 <body>
 <div class="app">
@@ -1902,7 +1929,7 @@ function render(){
     ? `${filterNames[deadlineFilter]}・色 ${colorFilter} を表示中：${typeName}${fmt(bake.length)}件・${fmt(qty(bake))}点です。`
     : `${typeName}専用表示：${filterNames[deadlineFilter]}は${fmt(filtered.length)}件・${fmt(qty(filtered))}点です。色・数量・期限を確認して確実に仕上げましょう！`;
   [['tomorrow','tomorrow'],['day2','day2'],['yesterdayOrders','yesterdayOrders'],['confirm','confirm'],['rust10Days','rust10Days'],['critical','critical'],['specified','specified']].forEach(([key,id])=>{
-    const list=rowsForDeadline(key==='confirm'?confirmPool:baseRows,key),count=key==='rust10Days'?new Set(list.map(r=>baseJNumber(r['製造指示番号']))).size:list.length;$(`${id}Count`).textContent=`${fmt(count)}件`;$(`${id}Points`).textContent=`${fmt(qty(list))}点`;
+    const list=rowsForDeadline(key==='confirm'?confirmPool:baseRows,key),count=key==='rust10Days'?new Set(list.map(r=>baseJNumber(r['製造指示番号']))).size:list.length;$(`${id}Count`).textContent=`${fmt(count)}件`;$(`${id}Points`).textContent=`${fmt(qty(list))}点`;if(key==='confirm'){const attention=document.querySelector('[data-deadline="confirm"]');attention.classList.toggle('needs-attention',count>0);attention.setAttribute('aria-label',`要確認 ${count}件${count>0?'・確認待ち':''}`);}
   });
   document.querySelector('[data-deadline="yesterdayOrders"]').classList.toggle('type-hidden',paintTypeFilter!=='bake');
   document.querySelector('[data-deadline="confirm"]').classList.toggle('type-hidden',!isVarnish);
