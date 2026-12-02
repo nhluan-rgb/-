@@ -919,13 +919,152 @@ html body.industrial-shipping #standardGame .standard-progress-message{margin:0!
 }
 </style>
 
+
+<style id="steel-materials-and-shared-panel-width">
+html body.industrial-shipping #standardGame :is(.standard-mission-slot,.standard-visual-overlay,.standard-process-slot),
+html body.industrial-shipping #standardGame .standard-visual:has(.visual-tabs) .standard-visual-overlay{
+ left:3%!important;right:3%!important;width:94%!important;max-width:94%!important;min-width:0!important;
+ margin-left:0!important;margin-right:0!important;box-sizing:border-box!important;transform:none!important;
+}
+html body.industrial-shipping #standardGame .standard-process-slot{
+ background:linear-gradient(150deg,#34434e,#1f2e39)!important;
+ border:2px solid #7b8e9a!important;border-radius:4px!important;
+ box-shadow:inset 0 1px 0 #ffffff33,0 4px 0 #101a22!important;
+ padding:58px 14px 14px!important;display:block!important;
+ height:auto!important;min-height:236px!important;overflow:visible!important;
+ backdrop-filter:none!important;
+}
+html body.industrial-shipping #standardGame .standard-process-slot::before{
+ content:"材質・表面処理"!important;position:absolute!important;left:14px!important;top:13px!important;
+ padding:5px 12px!important;border:1px solid #8d9ca5!important;border-radius:2px!important;
+ background:linear-gradient(#566774,#354854)!important;color:#fff!important;
+ font-size:20px!important;font-weight:1000!important;line-height:1.2!important;
+ text-shadow:0 1px 0 #000!important;box-shadow:inset 0 1px 0 #ffffff33!important;
+}
+html body.industrial-shipping #standardGame .standard-material-grid{
+ display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:10px!important;
+ width:100%!important;max-width:100%!important;min-width:0!important;
+ padding:0!important;margin:0!important;box-sizing:border-box!important;align-items:stretch!important;
+}
+html body.industrial-shipping #standardGame .standard-material-card{
+ width:100%!important;min-width:0!important;max-width:100%!important;height:164px!important;min-height:164px!important;
+ box-sizing:border-box!important;padding:0 0 12px!important;overflow:hidden!important;
+ border:2px solid #6c808d!important;border-top:4px solid color-mix(in srgb,var(--material-color) 55%,#8697a2)!important;
+ border-radius:3px!important;background:linear-gradient(150deg,#3a4c59,#223541)!important;
+ box-shadow:inset 0 1px 0 #ffffff33,0 3px 0 #101c25!important;transform:none!important;filter:none!important;
+ display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;
+}
+html body.industrial-shipping #standardGame .standard-material-name{
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ width:100%!important;min-height:44px!important;height:44px!important;padding:5px!important;margin:0!important;
+ border-radius:0!important;background:linear-gradient(#536875,#384d5b)!important;border-bottom:1px solid #8295a1!important;
+ color:#f5f7f9!important;font-size:20px!important;font-weight:1000!important;text-shadow:none!important;box-shadow:none!important;
+}
+html body.industrial-shipping #standardGame .standard-material-count{
+ margin:16px 0 0!important;font-size:36px!important;font-weight:1000!important;line-height:1.1!important;color:#fff!important;text-shadow:none!important;
+}
+html body.industrial-shipping #standardGame .standard-material-points{
+ margin:9px 0 0!important;font-size:18px!important;font-weight:800!important;color:#ccdce6!important;text-shadow:none!important;
+}
+html body.industrial-shipping #standardGame .standard-material-card.material-complete{
+ background:linear-gradient(#303b43,#202c34)!important;border-color:#647782!important;filter:none!important;
+}
+html body.industrial-shipping #standardGame .standard-material-complete-stamp{
+ transform:none!important;margin:auto!important;padding:8px 16px!important;border:2px solid #aab9c2!important;
+ border-radius:2px!important;background:#1b2c37!important;color:#e2eaf0!important;font-size:26px!important;
+ font-weight:1000!important;text-shadow:none!important;box-shadow:inset 0 1px 0 #ffffff22!important;
+}
+html body.industrial-shipping #standardGame :is(.standard-material-completed,.standard-material-cancelled){
+ top:16px!important;padding:6px 12px!important;border-radius:2px!important;font-size:15px!important;
+ line-height:1.1!important;box-shadow:none!important;text-shadow:none!important;
+}
+html body.industrial-shipping #standardGame .standard-material-completed{left:245px!important;background:#294c3d!important;border-color:#6a9e80!important;color:#daefe0!important}
+html body.industrial-shipping #standardGame .standard-material-cancelled{left:445px!important;background:#57363a!important;border-color:#a57d80!important;color:#f0dadd!important}
+html body.industrial-shipping #standardGame .standard-visual-overlay::before,
+html body.industrial-shipping #standardGame .standard-visual-overlay::after{display:none!important}
+@media(max-width:1000px){
+ html body.industrial-shipping #standardGame .standard-material-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ html body.industrial-shipping #standardGame :is(.standard-material-completed,.standard-material-cancelled){position:static!important;display:inline-flex!important;margin:0 8px 12px 0!important}
+}
+</style>
+
+<style id="urgent-and-hold-shared-slot">
+html body.industrial-shipping .ship-urgent-hold-split{
+ display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important;min-width:0!important;
+}
+html body.industrial-shipping .ship-urgent-hold-split>.ship-card{
+ width:100%!important;min-width:0!important;height:100%!important;padding:17px 10px!important;
+}
+html body.industrial-shipping .ship-urgent-hold-split .day{font-size:clamp(16px,1.25vw,22px)!important;letter-spacing:0!important;min-height:58px!important;white-space:nowrap!important;justify-content:center!important}
+html body.industrial-shipping .ship-urgent-hold-split .ship-count-line{font-size:clamp(25px,2vw,36px)!important}
+html body.industrial-shipping .ship-urgent-hold-split .ship-points-line{font-size:clamp(20px,1.5vw,27px)!important}
+html body.industrial-shipping .ship-urgent-hold-split .ship-card:after{font-size:9px!important;right:4px!important;top:5px!important;padding:2px 4px!important}
+html body.industrial-shipping .ship-card.hold-card{
+ background:linear-gradient(155deg,#514c65,#2d2b3d)!important;border-color:#948ba9!important;
+ animation:none!important;box-shadow:inset 0 1px 0 #fff3,0 3px 0 #12141d!important;filter:none!important;
+}
+html body.industrial-shipping .ship-card.hold-card *{animation:none!important;text-shadow:none!important}
+html body.industrial-shipping .ship-card.hold-card .ship-count-line{color:#e0d9f1!important}
+html body.industrial-shipping .ship-card.hold-card .ship-points-line{color:#c5bdd6!important}
+html body.industrial-shipping .ship-urgent-hold-split .overdue-critical{animation:urgentOnlyPulse 1.2s ease-in-out infinite alternate!important}
+@keyframes urgentOnlyPulse{from{border-color:#b98a57;box-shadow:inset 0 1px 0 #fff3,0 3px 0 #1c1510}to{border-color:#ffe0a2;box-shadow:inset 0 0 16px #e8862933,0 0 9px #e8862999}}
+html body.industrial-shipping .grid.ng-layout>.panel:nth-child(2)>.panel-head{display:none!important}
+html body.industrial-shipping .deadline-emergency-banner,
+html body.industrial-shipping.overdue-critical-active::before{display:none!important}
+@media(prefers-reduced-motion:reduce){html body.industrial-shipping .ship-urgent-hold-split .overdue-critical{animation:none!important}}
+</style>
+
+<style id="blink-only-urgent">
+html body.industrial-shipping .ship-card:not([data-ship="overdue"]),
+html body.industrial-shipping .ship-card:not([data-ship="overdue"]) *,
+html body.industrial-shipping .ship-card:not([data-ship="overdue"])::before,
+html body.industrial-shipping .ship-card:not([data-ship="overdue"])::after{animation:none!important}
+</style>
+
+<style id="fit-urgent-hold-and-ng-columns">
+html body.industrial-shipping .ship-urgent-hold-split>.ship-card{padding:16px 7px!important;overflow:visible!important;min-width:0!important}
+html body.industrial-shipping .ship-urgent-hold-split .ship-value{
+ width:100%!important;min-width:0!important;white-space:nowrap!important;word-break:normal!important;overflow:visible!important;
+}
+html body.industrial-shipping .ship-urgent-hold-split :is(.ship-count-line,.ship-points-line){
+ display:block!important;white-space:nowrap!important;word-break:normal!important;overflow:visible!important;
+ letter-spacing:-.035em!important;text-align:center!important;line-height:1.15!important;
+}
+html body.industrial-shipping .ship-urgent-hold-split .ship-count-line{font-size:clamp(23px,1.8vw,34px)!important}
+html body.industrial-shipping .ship-urgent-hold-split .ship-points-line{font-size:clamp(19px,1.45vw,27px)!important;margin-top:10px!important}
+html body.industrial-shipping .ship-urgent-hold-split .day{padding-left:0!important;padding-right:0!important;font-size:clamp(15px,1.1vw,20px)!important}
+html body.industrial-shipping #ngGame #dailyProcessTargets{
+ position:absolute!important;left:24px!important;right:auto!important;top:435px!important;
+ width:calc(64% - 40.96px)!important;max-width:none!important;min-width:0!important;
+ height:625px!important;min-height:625px!important;bottom:auto!important;margin:0!important;box-sizing:border-box!important;
+}
+html body.industrial-shipping #ngGame #ngUtilityColumn{
+ position:absolute!important;right:24px!important;left:auto!important;top:435px!important;
+ width:calc(36% - 23.04px)!important;max-width:none!important;min-width:0!important;
+ height:625px!important;min-height:625px!important;bottom:auto!important;margin:0!important;box-sizing:border-box!important;
+}
+html body.industrial-shipping #ngGame #ngClockStatusPanel{
+ width:100%!important;height:100%!important;min-height:0!important;padding:18px 16px!important;
+ justify-content:center!important;box-sizing:border-box!important;
+}
+html body .kcal-open-btn .kcal-badge,
+html body .kcal-open-btn .kcal-badge.on{display:none!important;animation:none!important}
+@media(max-width:850px){
+ html body.industrial-shipping #ngGame #dailyProcessTargets,
+ html body.industrial-shipping #ngGame #ngUtilityColumn{
+ position:relative!important;inset:auto!important;width:calc(100% - 24px)!important;height:auto!important;min-height:0!important;margin:12px!important;
+ }
+ html body.industrial-shipping #ngGame #dailyProcessTargets{min-height:580px!important}
+ html body.industrial-shipping #ngGame #ngClockStatusPanel{min-height:480px!important}
+}
+</style>
 </head>
 <body class="industrial-shipping">
 <div class="app">
   <aside class="side"><div class="brand"><div class="mark">K</div><div><b>九州工場</b><small>生産進捗管理</small></div></div><nav class="nav"><button class="active"><span class="ico">▦</span><span class="txt">ダッシュボード</span></button><button><span class="ico">▤</span><span class="txt">製造指示一覧</span></button><button><span class="ico">◫</span><span class="txt">工程ボード</span></button><button><span class="ico">▥</span><span class="txt">納期カレンダー</span></button><button><span class="ico">♙</span><span class="txt">担当者別負荷</span></button></nav><div class="side-foot">最終更新<br><b id="updated">2026/07/20 19:41</b></div></aside>
   <main class="main"><header class="top"><div class="world-title-row"><h1>新世界</h1></div><div class="csv-update-status" id="csvUpdateStatus" title="SCV.csv のGitHub最終更新時刻"><span class="csv-update-dot"></span><div class="csv-update-copy"><span class="csv-update-label">CSV 最終更新</span><b id="csvUpdated">--/-- --:--:--</b></div></div><div class="actions"><a class="btn" href="painting.html" style="text-decoration:none;background:#6d28d9;color:#fff;border-color:#6d28d9">🎨 塗装工程へ</a><a class="btn" href="welding.html" style="text-decoration:none;background:#263b4a;color:#fff;border-color:#4f7085;box-shadow:0 3px 0 #14232d">🛠 工程管理</a></div></header>
   <div class="content"><div class="notice" id="notice"><span>ℹ SCV.csv を自動読込しています。30秒ごとに更新します。</span><button onclick="this.parentElement.remove()">×</button></div>
-    <section class="ship-summary"><button class="ship-card ng" data-ship="today-ng"><div class="day">⚠ 本日出荷・未完成</div><div class="ship-value" id="shipNg">0件（0点）</div><div class="ship-sub">本日出荷で進捗が「完成」以外</div></button><button class="ship-card" data-ship="today"><div class="day">本日 製造期限</div><div class="ship-value" id="shipToday">0件（0点）</div><div class="ship-sub">製造期限が本日の製造指示</div></button><button class="ship-card" data-ship="tomorrow"><div class="day">明日 出荷</div><div class="ship-value" id="shipTomorrow">0件（0点）</div><div class="ship-sub">クリックして一覧表示</div></button><button class="ship-card overdue" data-ship="overdue"><div class="day">⚠ 製造期限切れ</div><div class="ship-value" id="shipOverdue">0件（0点）</div><div class="ship-sub">製造期限が本日より前で未完成</div></button><button class="ship-card" data-ship="specified"><div class="day">指定日 製造期限</div><div class="ship-value" id="shipSpecified">0件（0点）</div><div class="ship-sub"><input id="specifiedDate" type="date" style="width:100%;margin-top:4px;border:1px solid var(--line);border-radius:5px;padding:6px" /></div></button></section>
+    <section class="ship-summary"><button class="ship-card ng" data-ship="today-ng"><div class="day">⚠ 本日出荷・未完成</div><div class="ship-value" id="shipNg">0件（0点）</div><div class="ship-sub">本日出荷で進捗が「完成」以外</div></button><button class="ship-card" data-ship="today"><div class="day">本日 製造期限</div><div class="ship-value" id="shipToday">0件（0点）</div><div class="ship-sub">製造期限が本日の製造指示</div></button><button class="ship-card" data-ship="tomorrow"><div class="day">明日 出荷</div><div class="ship-value" id="shipTomorrow">0件（0点）</div><div class="ship-sub">クリックして一覧表示</div></button><div class="ship-urgent-hold-split"><button class="ship-card overdue" data-ship="overdue"><div class="day">⚠ 製造期限切れ</div><div class="ship-value" id="shipOverdue">0件（0点）</div><div class="ship-sub">製造期限が本日より前で未完成</div></button><button class="ship-card hold-card" data-ship="hold"><div class="day">保留中</div><div class="ship-value" id="shipHold">0件（0点）</div><div class="ship-sub">保留のみ・全期間</div></button></div><button class="ship-card" data-ship="specified"><div class="day">指定日 製造期限</div><div class="ship-value" id="shipSpecified">0件（0点）</div><div class="ship-sub"><input id="specifiedDate" type="date" style="width:100%;margin-top:4px;border:1px solid var(--line);border-radius:5px;padding:6px" /></div></button></section>
     <section class="kpis"><div class="kpi" style="--k:var(--blue)"><div class="label">製造指示件数</div><div class="value" id="kTotal">3,602</div><div class="sub">九州工場</div></div><div class="kpi" style="--k:var(--green)"><div class="label">完成</div><div class="value" id="kDone">2,661</div><div class="sub" id="kRate">完了率 73.9%</div></div><div class="kpi" style="--k:var(--orange)"><div class="label">進行中</div><div class="value" id="kActive">630</div><div class="sub">各工程で作業中</div></div><div class="kpi" style="--k:#8b98a3"><div class="label">未着手</div><div class="value" id="kNew">218</div><div class="sub">早期着手が必要</div></div><div class="kpi" style="--k:var(--red)"><div class="label">担当者未設定</div><div class="value" id="kEmpty">232</div><div class="sub">要割り当て</div></div></section>
     <section class="grid"><div class="panel"><div class="panel-head"><h2 id="workTitle">工程別の仕掛状況（全出荷日）</h2><span style="font-size:11px;color:var(--muted)">件数</span></div><div class="panel-body bars" id="bars"></div></div><div class="panel"><div class="panel-head"><h2 id="progressTitle">全体進捗（全出荷日）</h2><span id="progressCount" style="font-size:11px;color:var(--muted)">3,602件</span></div><div class="panel-body"><div class="donut-wrap"><div class="donut" id="donut"><div class="donut-center"><b id="donutRate">73.9%</b><small>完成率</small></div></div><div class="legend" id="chartLegend"><div><span class="dot" style="background:#00A67E"></span>完成 <b id="lDone">2,661</b></div><div><span class="dot" style="background:#1976D2"></span>進行中 <b id="lActive">630</b></div><div><span class="dot" style="background:#B0BEC5"></span>未着手 <b id="lNew">218</b></div><div><span class="dot" style="background:#455A64"></span>キャンセル <b id="lCancel">93</b></div></div></div>
 
@@ -1167,12 +1306,25 @@ function escapeJSearch(value){
   return String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 }
 function matchingJNumberRows(){
-  if(!jNumberSearchDigits)return[];
-  return rows.filter(row=>String(row.id||'').replace(/\D/g,'').includes(jNumberSearchDigits));
+  const query=jNumberSearchDigits;
+  if(!query)return [];
+  const state=matchingJNumberRows;
+  if(state.source!==rows||state.rowCount!==rows.length){
+    state.source=rows;state.rowCount=rows.length;
+    state.index=rows.map(row=>({row,digits:String(row.id||'').replace(/\D/g,'')}));
+    state.results=new Map();
+  }
+  if(state.results.has(query))return state.results.get(query);
+  const result=state.index.filter(item=>item.digits.includes(query)).map(item=>item.row);
+  if(state.results.size>=32)state.results.clear();
+  state.results.set(query,result);
+  return result;
 }
 function renderJNumberSearch(){
   layoutStandardJSearch();
-  renderStandardJPreview();
+  document.querySelectorAll('.j-search-display').forEach(display=>{display.textContent=jNumberSearchDigits?`J ${jNumberSearchDigits}`:'J番号を入力';});
+  scheduleStandardJPreview();
+  if(shipFilter!=='today-ng')return;
   const matches=matchingJNumberRows();
   document.querySelectorAll('.j-number-search').forEach(panel=>{
     const display=panel.querySelector('.j-search-display');
@@ -1306,14 +1458,16 @@ function getShipDates(){
   SHIP_DATE_CACHE={key:cacheKey,value};
   return value;
 }
+function isHoldRow(row){return String(row.status||'').normalize('NFKC').includes('保留');}
 function isOverdueItem(r){
+  if(isHoldRow(r))return false;
   const today=getShipDates().today;
   const status=String(r.status||'');
   return Boolean(r.due)&&r.due<today&&status!=='完成'&&!status.includes('ｷｬﾝｾﾙ')&&!status.includes('キャンセル');
 }
 function updateShipLabels(){
   const dates=getShipDates();
-  const cards=document.querySelectorAll('.ship-card .day');
+  const cards=document.querySelectorAll('.ship-card:not(.hold-card) .day');
   if(cards.length>=5){
     const shortDate=value=>{
       const parts=String(value||'').split('-');
@@ -2395,7 +2549,7 @@ function updateMonthlyAchievementCalendar(ngCount,allowRecord){
 
   // カレンダーは「本日出荷・未完成」画面に表示するが、
   // 判定対象は16時以降の「今日期限（本日製造期限）」完成率。
-  const todayDeadlineRows=rows.filter(row=>row.due===today);
+  const todayDeadlineRows=rows.filter(row=>!isHoldRow(row)&&row.due===today);
   const todayDeadlineEffectiveRows=todayDeadlineRows.filter(row=>
     !String(row.status||'').includes('ｷｬﾝｾﾙ') &&
     !String(row.status||'').includes('キャンセル')
@@ -2564,7 +2718,7 @@ function updateDailyProcessTargets(){
 
   const now=new Date();
   const today=getShipDates().today;
-  const activeRows=rows.filter(row=>
+  const activeRows=rows.filter(row=>!isHoldRow(row)&&
     row.shipDate===today &&
     row.status!=='完成' &&
     !String(row.status||'').includes('ｷｬﾝｾﾙ') &&
@@ -3657,9 +3811,9 @@ function updateClockAlertMode(clockBox){
   const isCancelled=status=>String(status||'').includes('ｷｬﾝｾﾙ')||String(status||'').includes('キャンセル');
   let remaining=0;
   if(shipFilter==='today-ng'){
-    remaining=rows.filter(row=>row.shipDate===dates.today&&row.status!=='完成'&&!isCancelled(row.status)).length;
+    remaining=rows.filter(row=>!isHoldRow(row)&&row.shipDate===dates.today&&row.status!=='完成'&&!isCancelled(row.status)).length;
   }else if(shipFilter==='today'){
-    remaining=rows.filter(row=>row.due===dates.today&&row.status!=='完成'&&!isCancelled(row.status)).length;
+    remaining=rows.filter(row=>!isHoldRow(row)&&row.due===dates.today&&row.status!=='完成'&&!isCancelled(row.status)).length;
   }
   const after16=now.getHours()>=16;
   const alarm=after16&&(shipFilter==='today-ng'||shipFilter==='today')&&remaining>0;
@@ -4011,7 +4165,7 @@ function renderStandardGame(chartRows,chartCounts,chartLabels,chartTotal,chartDo
   // tiến hóa hiện tại của ô 本日出荷・未完成.
   // Chỉ 未完成 được quyền quyết định bg_100 -> bg_0.
   const todayDates=getShipDates();
-  const todayNgRows=rows.filter(row=>
+  const todayNgRows=rows.filter(row=>!isHoldRow(row)&&
     row.shipDate===todayDates.today &&
     row.status!=='完成' &&
     !row.status.includes('ｷｬﾝｾﾙ') &&
@@ -4216,7 +4370,7 @@ function renderStandardGame(chartRows,chartCounts,chartLabels,chartTotal,chartDo
   updateStandardClock();
 }
 
-function renderStats(){let c=fullStats?summary:rows.reduce((a,r)=>(a[r.status]=(a[r.status]||0)+1,a),{});let total=fullStats?3602:rows.length,done=c['完成']||0,newc=c['未着手']||0,cancel=(c['ｷｬﾝｾﾙ']||0)+(c['キャンセル']||0),active=Math.max(0,total-done-newc-cancel),empty=fullStats?232:rows.filter(r=>!r.owner).length,effectiveTotal=Math.max(0,total-cancel),rate=effectiveTotal?done/effectiveTotal*100:0;$('kTotal').textContent=fmt(total);$('kDone').textContent=fmt(done);$('kActive').textContent=fmt(active);$('kNew').textContent=fmt(newc);$('kEmpty').textContent=fmt(empty);$('kRate').textContent=`完了率 ${rate.toFixed(1)}%`;let dates=getShipDates(),chartRows=shipFilter?(shipFilter==='today-ng'?rows.filter(r=>r.shipDate===dates.today&&r.status!=='完成'&&!r.status.includes('ｷｬﾝｾﾙ')&&!r.status.includes('キャンセル')):shipFilter==='overdue'?rows.filter(isOverdueItem):rows.filter(r=>(shipFilter==='specified'?r.due===specifiedShipDate:shipFilter==='today'?r.due===dates.today:r.shipDate===dates[shipFilter]))):rows,chartCounts=chartRows.reduce((a,r)=>(a[r.status]=(a[r.status]||0)+1,a),{}),chartLabels={'today-ng':'本日出荷・未完成','today':'本日製造期限','tomorrow':'明日出荷','overdue':'製造期限切れ','specified':'指定日製造期限'},chartTotal=chartRows.length,chartDone=chartCounts['完成']||0,chartNew=chartCounts['未着手']||0,chartCancel=(chartCounts['ｷｬﾝｾﾙ']||0)+(chartCounts['キャンセル']||0),chartActive=Math.max(0,chartTotal-chartDone-chartNew-chartCancel),chartEffective=Math.max(0,chartTotal-chartCancel),chartRate=chartEffective?chartDone/chartEffective*100:0,cp1=chartRate,cp2=cp1+(chartEffective?chartActive/chartEffective*100:0),cp3=cp2+(chartEffective?chartNew/chartEffective*100:0);if(shipFilter==='overdue'){
+function renderStats(){const heldRows=rows.filter(isHoldRow),activeRows=rows.filter(row=>!isHoldRow(row));let c=false?summary:activeRows.reduce((a,r)=>(a[r.status]=(a[r.status]||0)+1,a),{});let total=false?3602:activeRows.length,done=c['完成']||0,newc=c['未着手']||0,cancel=(c['ｷｬﾝｾﾙ']||0)+(c['キャンセル']||0),active=Math.max(0,total-done-newc-cancel),empty=false?232:activeRows.filter(r=>!r.owner).length,effectiveTotal=Math.max(0,total-cancel),rate=effectiveTotal?done/effectiveTotal*100:0;$('kTotal').textContent=fmt(total);$('kDone').textContent=fmt(done);$('kActive').textContent=fmt(active);$('kNew').textContent=fmt(newc);$('kEmpty').textContent=fmt(empty);$('kRate').textContent=`完了率 ${rate.toFixed(1)}%`;let dates=getShipDates(),chartRows=shipFilter==='hold'?heldRows:shipFilter?(shipFilter==='today-ng'?activeRows.filter(r=>r.shipDate===dates.today&&r.status!=='完成'&&!r.status.includes('ｷｬﾝｾﾙ')&&!r.status.includes('キャンセル')):shipFilter==='overdue'?activeRows.filter(isOverdueItem):activeRows.filter(r=>(shipFilter==='specified'?r.due===specifiedShipDate:shipFilter==='today'?r.due===dates.today:r.shipDate===dates[shipFilter]))):activeRows,chartCounts=chartRows.reduce((a,r)=>(a[r.status]=(a[r.status]||0)+1,a),{}),chartLabels={'today-ng':'本日出荷・未完成','today':'本日製造期限','tomorrow':'明日出荷','overdue':'製造期限切れ','specified':'指定日製造期限','hold':'保留中'},chartTotal=chartRows.length,chartDone=chartCounts['完成']||0,chartNew=chartCounts['未着手']||0,chartCancel=(chartCounts['ｷｬﾝｾﾙ']||0)+(chartCounts['キャンセル']||0),chartActive=Math.max(0,chartTotal-chartDone-chartNew-chartCancel),chartEffective=Math.max(0,chartTotal-chartCancel),chartRate=chartEffective?chartDone/chartEffective*100:0,cp1=chartRate,cp2=cp1+(chartEffective?chartActive/chartEffective*100:0),cp3=cp2+(chartEffective?chartNew/chartEffective*100:0);if(shipFilter==='overdue'){
   const processOrder=['CAD/CAM','切断','曲げ','溶接','塗装','組立','仕上','未着手'];
   const processColors=['#F4C430','#F57C00','#EC6CB9','#E53935','#43A047','#7E57C2','#B0BEC5','#78909C'];
   const processData=processOrder
@@ -4254,7 +4408,7 @@ if(mainGrid){
   mainGrid.classList.toggle('ng-layout',shipFilter==='today-ng');
   document.body.classList.add('industrial-shipping');
   mainGrid.classList.toggle('standard-layout',shipFilter!=='today-ng');
-}let work=['CAD/CAM','切断','曲げ','溶接','塗装','組立','仕上','未着手'];let max=Math.max(...work.map(x=>chartCounts[x]||0),1);$('bars').innerHTML=work.map((x,i)=>`<div class="bar-row"><span>${x}</span><div class="track"><div class="fill" style="width:${(chartCounts[x]||0)/max*100}%;background:${['#F4C430','#F57C00','#EC6CB9','#E53935','#43A047','#7E57C2','#B0BEC5','#78909C'][i]}"></div></div><b>${fmt(chartCounts[x]||0)}</b></div>`).join('');let shipStat=k=>{let x=rows.filter(r=>r.shipDate===dates[k]);return`${fmt(x.length)}件（${fmt(x.reduce((a,r)=>a+r.qty,0))}点）`},todayDueRows=rows.filter(r=>r.due===dates.today),todayDeadlineEffectiveRows=todayDueRows.filter(r=>!String(r.status||'').includes('ｷｬﾝｾﾙ')&&!String(r.status||'').includes('キャンセル')),todayDeadlineDone=todayDeadlineEffectiveRows.filter(r=>r.status==='完成').length,todayDeadlineRate=todayDeadlineEffectiveRows.length?Math.round(todayDeadlineDone/todayDeadlineEffectiveRows.length*1000)/10:0,ng=rows.filter(r=>r.shipDate===dates.today&&r.status!=='完成'&&!r.status.includes('ｷｬﾝｾﾙ')&&!r.status.includes('キャンセル'));$('shipToday').textContent=`${fmt(todayDueRows.length)}件（${fmt(todayDueRows.reduce((a,r)=>a+r.qty,0))}点）`;$('shipTomorrow').textContent=shipStat('tomorrow');let overdueRows=rows.filter(isOverdueItem);$('shipOverdue').textContent=`${fmt(overdueRows.length)}件（${fmt(overdueRows.reduce((a,r)=>a+r.qty,0))}点）`;let sx=rows.filter(r=>r.due===specifiedShipDate);$('shipSpecified').textContent=`${fmt(sx.length)}件（${fmt(sx.reduce((a,r)=>a+r.qty,0))}点）`;
+}let work=['CAD/CAM','切断','曲げ','溶接','塗装','組立','仕上','未着手'];let max=Math.max(...work.map(x=>chartCounts[x]||0),1);$('bars').innerHTML=work.map((x,i)=>`<div class="bar-row"><span>${x}</span><div class="track"><div class="fill" style="width:${(chartCounts[x]||0)/max*100}%;background:${['#F4C430','#F57C00','#EC6CB9','#E53935','#43A047','#7E57C2','#B0BEC5','#78909C'][i]}"></div></div><b>${fmt(chartCounts[x]||0)}</b></div>`).join('');let shipStat=k=>{let x=activeRows.filter(r=>r.shipDate===dates[k]);return`${fmt(x.length)}件（${fmt(x.reduce((a,r)=>a+r.qty,0))}点）`},todayDueRows=activeRows.filter(r=>r.due===dates.today),todayDeadlineEffectiveRows=todayDueRows.filter(r=>!String(r.status||'').includes('ｷｬﾝｾﾙ')&&!String(r.status||'').includes('キャンセル')),todayDeadlineDone=todayDeadlineEffectiveRows.filter(r=>r.status==='完成').length,todayDeadlineRate=todayDeadlineEffectiveRows.length?Math.round(todayDeadlineDone/todayDeadlineEffectiveRows.length*1000)/10:0,ng=activeRows.filter(r=>r.shipDate===dates.today&&r.status!=='完成'&&!r.status.includes('ｷｬﾝｾﾙ')&&!r.status.includes('キャンセル'));$('shipToday').textContent=`${fmt(todayDueRows.length)}件（${fmt(todayDueRows.reduce((a,r)=>a+r.qty,0))}点）`;$('shipTomorrow').textContent=shipStat('tomorrow');let overdueRows=activeRows.filter(isOverdueItem);$('shipOverdue').textContent=`${fmt(overdueRows.length)}件（${fmt(overdueRows.reduce((a,r)=>a+r.qty,0))}点）`;let sx=activeRows.filter(r=>r.due===specifiedShipDate);$('shipSpecified').textContent=`${fmt(sx.length)}件（${fmt(sx.reduce((a,r)=>a+r.qty,0))}点）`;
   $('shipNg').textContent=`${fmt(ng.length)}件（${fmt(ng.reduce((a,r)=>a+r.qty,0))}点）`;
   formatShipTabValues();
 
@@ -4436,9 +4590,10 @@ if(deadlineEmergencyBanner&&shipSummary&&deadlineEmergencyBanner.previousElement
   shipSummary.insertAdjacentElement('afterend',deadlineEmergencyBanner);
 }
 document.body.classList.toggle('overdue-critical-active',overdueRows.length>0);
+$('shipHold').innerHTML=`<span class="ship-count-line">${fmt(heldRows.length)}件</span><span class="ship-points-line">${fmt(heldRows.reduce((sum,row)=>sum+(Number(row.qty)||0),0))}点</span>`;
 if(overdueRows.length===0){
   overdueCard.classList.remove('overdue','overdue-critical');
-  overdueCard.querySelector('.day').textContent='✓ 期限切れゼロ';
+  overdueCard.querySelector('.day').textContent='緊急';
   overdueCard.setAttribute('aria-label','期限切れゼロ。この状態を維持してください');
   if(deadlineEmergencyBanner){deadlineEmergencyBanner.hidden=true;deadlineEmergencyBanner.textContent=''}
   overdueCard.style.background='#00C853';
@@ -4447,7 +4602,7 @@ if(overdueRows.length===0){
   overdueCard.querySelectorAll('.day,.ship-value,.ship-sub').forEach(el=>el.style.color='#fff');
 }else{
   overdueCard.classList.add('overdue','overdue-critical');
-  overdueCard.querySelector('.day').textContent='🚨 緊急・期限切れ';
+  overdueCard.querySelector('.day').textContent='緊急';
   overdueCard.setAttribute('aria-label',`緊急。期限切れ ${overdueRows.length}件。クリックして対象を確認`);
   if(deadlineEmergencyBanner){
     const overduePoints=overdueRows.reduce((sum,row)=>sum+(Number(row.qty)||0),0);
@@ -4525,7 +4680,7 @@ function renderTable(){
     let due=derived.dueTime;
     let late=due<today.getTime()&&r.status!=='完成'&&!String(r.status||'').includes('ｷｬﾝｾﾙ');
     let isNg=r.shipDate===shipDates.today&&isUnfinished(r);
-    let shipOk=!shipFilter||(shipFilter==='today-ng'?isNg:shipFilter==='overdue'?isOverdueItem(r):(shipFilter==='specified'?r.due===specifiedShipDate:shipFilter==='today'?r.due===shipDates.today:r.shipDate===shipDates[shipFilter]));
+    let shipOk=shipFilter==='hold'?isHoldRow(r):!isHoldRow(r)&&(!shipFilter||(shipFilter==='today-ng'?isNg:shipFilter==='overdue'?isOverdueItem(r):(shipFilter==='specified'?r.due===specifiedShipDate:shipFilter==='today'?r.due===shipDates.today:r.shipDate===shipDates[shipFilter])));
     return shipOk&&matchesBreakdown(r)&&(!q||getRowRenderData(r).search.includes(q))&&(!s||r.status===s)&&(!o||r.owner===o)&&(!d||(d==='late'?late:due>=today&&due<=soon));
   });
   $('resultCount').textContent=`表示 ${fmt(list.length)}件`;
@@ -4910,7 +5065,7 @@ async function loadSharedCsv(showMessage=true){
 
 $('refresh')&&$('refresh').addEventListener('click',()=>loadSharedCsv(true));
 
-const validShipFilters=['today-ng','today','tomorrow','overdue','specified'];
+const validShipFilters=['today-ng','today','tomorrow','overdue','specified','hold'];
 const savedFilter=localStorage.getItem('shipFilter');
 shipFilter=validShipFilters.includes(savedFilter)?savedFilter:'today-ng';
 localStorage.setItem('shipFilter',shipFilter);
@@ -6425,7 +6580,7 @@ function renderApv(){
     b.innerHTML=`${hanko(APV.by)}承認中${wait?`<span class="cnt">${wait}</span>`:''}<span class="tm">${Math.floor(s/60)}:${pad(s%60)}</span><span data-apvend title="承認モードを終了" style="display:inline-grid;place-items:center;margin-left:4px;color:#0f172a">${I('lock')}</span>`;}
   else{b.className='kc-apv';b.title='工場長・副工場長の承認';b.innerHTML=`${I('check')}承認${wait?`<span class="cnt">${wait}</span>`:''}`;}
 }
-function updateBadge(){const b=document.querySelector('.kcal-open-btn .kcal-badge');if(!b)return;const n=eventsOn(todayKey,'abs').length;b.textContent=n;b.classList.toggle('on',n>0);b.title=`今日の不在 ${n}件`;}
+function updateBadge(){document.querySelectorAll('.kcal-open-btn .kcal-badge').forEach(b=>{b.textContent='';b.classList.remove('on');b.hidden=true;});}
 
 /* ---- クイック入力（ドロップ後の小窓） ---- */
 function fmtDate(k){const d=parse(k);return `${d.getMonth()+1}/${d.getDate()}（${DOW[d.getDay()]}）`;}
@@ -6744,21 +6899,57 @@ function layoutStandardJSearch(){
   card.append(preview);
  }
 }
+
+function scheduleStandardJPreview(){
+ clearTimeout(scheduleStandardJPreview.timer);
+ scheduleStandardJPreview.timer=setTimeout(()=>renderStandardJPreview(),65);
+}
+function standardJResultCard(row,focusedId){
+ const e=escapeJSearch;
+  const fields=[['取引先',row.client],['品番',row.part],['品名',row.name],['規格',row.standard],['色',row.color],['サイズ',row.sizeInfo],['製造期限',row.due],['出荷日',row.shipDate],['担当者',row.owner],['配送便',row.ship]];
+  return '<article class="j-preview-order'+(focusedId===row.id?' focused':'')+'" data-preview-job="'+e(row.id)+'"><h4>'+e(shortJNumberForSearch(row.id))+'</h4><div class="j-preview-status"><div class="j-preview-process"><small>現在工程</small><strong>'+e(row.status||'未設定')+'</strong></div><div class="j-preview-quantity"><small>数量</small><b>'+fmt(row.qty)+'<span>点</span></b></div></div><dl>'+fields.map(([label,value])=>'<div><dt>'+label+'</dt><dd>'+e(value||'未登録')+'</dd></div>').join('')+'</dl></article>';
+}
+function appendStandardJBatch(){
+ const state=renderStandardJPreview.state;
+ const preview=document.getElementById('standardJPreview');
+ if(!state||!preview||preview.hidden||state.query!==jNumberSearchDigits)return;
+ const list=preview.querySelector('.j-preview-list');
+ if(!list)return;
+ const end=Math.min(state.shown+12,state.matches.length);
+ const markup=state.matches.slice(state.shown,end).map(row=>standardJResultCard(row,state.focusId)).join('');
+ list.insertAdjacentHTML('beforeend',markup);
+ state.shown=end;
+ const more=preview.querySelector('[data-j-preview-more]');
+ if(more){more.hidden=end>=state.matches.length;more.textContent='さらに表示（'+end+' / '+state.matches.length+'件）';}
+ const shown=preview.querySelector('[data-j-preview-shown]');
+ if(shown)shown.textContent='表示 '+fmt(end)+' / '+fmt(state.matches.length)+'件';
+}
 function renderStandardJPreview(focusId){
+ clearTimeout(scheduleStandardJPreview.timer);
  const preview=document.getElementById('standardJPreview');
  if(!preview)return;
- if(shipFilter==='today-ng'||!jNumberSearchDigits){preview.hidden=true;return;}
- const matches=matchingJNumberRows(),e=escapeJSearch;
- preview.hidden=false;
- preview.innerHTML='<header class="j-preview-header"><div><small>J番号 即時照会</small><h3>J '+e(jNumberSearchDigits)+'</h3><b>該当 '+fmt(matches.length)+'件</b></div><button type="button" data-j-preview-close>× 閉じる</button></header>'+
- (matches.length?matches.map(row=>{
-  const fields=[['取引先',row.client],['品番',row.part],['品名',row.name],['規格',row.standard],['色',row.color],['サイズ',row.sizeInfo],['製造期限',row.due],['出荷日',row.shipDate],['担当者',row.owner],['配送便',row.ship]];
-  return '<article class="j-preview-order'+(focusId===row.id?' focused':'')+'" data-preview-job="'+e(row.id)+'"><h4>'+e(shortJNumberForSearch(row.id))+'</h4><div class="j-preview-status"><div class="j-preview-process"><small>現在工程</small><strong>'+e(row.status||'未設定')+'</strong></div><div class="j-preview-quantity"><small>数量</small><b>'+fmt(row.qty)+'<span>点</span></b></div></div><dl>'+fields.map(([label,value])=>'<div><dt>'+label+'</dt><dd>'+e(value||'未登録')+'</dd></div>').join('')+'</dl></article>';
- }).join(''):'<div class="j-preview-empty">該当するJ番号はありません。<br>入力した数字を確認してください。</div>');
- if(focusId)preview.querySelector('.focused')?.scrollIntoView({block:'nearest'});
+ if(shipFilter==='today-ng'||!jNumberSearchDigits){preview.hidden=true;renderStandardJPreview.state=null;return;}
+ const previous=renderStandardJPreview.state;
+ if(!focusId&&previous&&previous.query===jNumberSearchDigits&&previous.source===rows)return;
+ let matches=matchingJNumberRows();
+ if(focusId)matches=[...matches.filter(row=>row.id===focusId),...matches.filter(row=>row.id!==focusId)];
+ const e=escapeJSearch;
+ renderStandardJPreview.state={query:jNumberSearchDigits,source:rows,matches,shown:0,focusId};
+ preview.hidden=false;preview.scrollTop=0;
+ preview.innerHTML='<header class="j-preview-header"><div><small>J番号 即時照会</small><h3>J '+e(jNumberSearchDigits)+'</h3><b>該当 '+fmt(matches.length)+'件</b><div data-j-preview-shown></div></div><button type="button" data-j-preview-close>× 閉じる</button></header>'+
+ (matches.length?'<div class="j-preview-list"></div><button type="button" data-j-preview-more style="width:100%;padding:14px;background:#38586d;color:white;border:1px solid #92a7b5;cursor:pointer">さらに表示</button>':'<div class="j-preview-empty">該当するJ番号はありません。<br>入力した数字を確認してください。</div>');
+ appendStandardJBatch();
+ if(!preview.dataset.lazyBound){
+  preview.dataset.lazyBound='true';
+  preview.addEventListener('scroll',()=>{
+   if(preview.scrollHeight-preview.scrollTop-preview.clientHeight<180)appendStandardJBatch();
+  },{passive:true});
+ }
 }
+
 document.addEventListener('click',event=>{
- if(event.target.closest('[data-j-preview-close]'))document.getElementById('standardJPreview').hidden=true;
+ if(event.target.closest('[data-j-preview-more]'))appendStandardJBatch();
+ if(event.target.closest('[data-j-preview-close]')){clearTimeout(scheduleStandardJPreview.timer);document.getElementById('standardJPreview').hidden=true;}
 });
 document.addEventListener('keydown',event=>{
  if(event.key==='Escape'){const p=document.getElementById('standardJPreview');if(p)p.hidden=true;}
