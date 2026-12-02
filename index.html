@@ -736,8 +736,191 @@ html body.industrial-shipping #ngGame .game-clock #gameWeekday{
 }
 </style>
 
+
+<style id="mission-no-light-sweep">
+html body .ng-mission-ticker-slot::after,
+html body .standard-mission-slot::after{
+ content:none!important;display:none!important;animation:none!important;background:none!important;box-shadow:none!important;
+}
+html body .ng-mission-ticker-slot,
+html body .standard-mission-slot{
+ animation:none!important;box-shadow:none!important;
+}
+html body .claim-card,html body .claim-count,html body .claim-info,html body .claim-text{
+ animation:none!important;text-shadow:none!important;
+}
+</style>
+
+
+<style id="unified-steel-and-clock-layout">
+html body.industrial-shipping #standardGame :is(.standard-stage,.standard-visual,.standard-donut-card,.standard-runner-world,.standard-compare-box,.standard-banner,.process-backlog-panel,.j-number-search){
+ background:linear-gradient(155deg,#39434c,#242d35 45%,#171f26)!important;border:2px solid #76848e!important;border-radius:4px!important;
+ box-shadow:inset 0 1px 0 #ffffff33,0 4px 0 #0a1118!important;color:#edf2f5!important;text-shadow:none!important;
+}
+html body.industrial-shipping :is(#standardGame,#ngGame) :is(.standard-runner-stage,.runner-stage,.material-card,.delivery-bars,.j-search-key,.standard-tab-name,.standard-donut-label){
+ border-radius:3px!important;text-shadow:none!important;
+}
+html body.industrial-shipping #standardGame :is(.standard-compare-label,.standard-compare-value,.standard-donut-label,.delivery-chart-title,.standard-progress-message,.runner-label,.runner-count){
+ color:#eef4f7!important;text-shadow:none!important;
+}
+html body.industrial-shipping #standardGame :is(.standard-compare-box,.standard-runner-stage,.j-search-key){
+ background:linear-gradient(#3a4b57,#243743)!important;border-color:#7a8d99!important;color:#f3f6f8!important;box-shadow:inset 0 1px 0 #fff3,0 3px 0 #0d1922!important;
+}
+html body.industrial-shipping #standardGame :is(.standard-mission-slot,.standard-banner-message){
+ background:#1c2b36!important;border-radius:3px!important;box-shadow:none!important;color:#f2f5f7!important;text-shadow:none!important;
+}
+html body.industrial-shipping #ngGame #ngClockStatusPanel{
+ background:linear-gradient(#303d47,#1b2832)!important;border:2px solid #76848e!important;border-radius:4px!important;
+ box-shadow:inset 0 1px 0 #ffffff33,0 4px 0 #0a1118!important;
+}
+html body.industrial-shipping #ngGame #bossMissionSlot{
+ position:relative!important;inset:auto!important;height:auto!important;min-height:0!important;flex:0 0 auto!important;
+ margin:0!important;padding:0!important;width:100%!important;display:block!important;
+}
+html body.industrial-shipping :is(#ngGame#ngGame,#standardGame#standardGame) :is(.game-clock,.standard-clock){
+ position:relative!important;inset:auto!important;top:auto!important;left:auto!important;right:auto!important;bottom:auto!important;
+ display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+ width:100%!important;min-width:0!important;max-width:100%!important;height:245px!important;min-height:245px!important;
+ flex:0 0 245px!important;box-sizing:border-box!important;overflow:hidden!important;
+ margin:0 0 16px!important;padding:22px 12px!important;gap:0!important;transform:none!important;
+ background:#081923!important;border:1px solid #405563!important;border-radius:4px!important;outline:0!important;
+ box-shadow:none!important;animation:none!important;
+}
+html body.industrial-shipping :is(#ngGame#ngGame,#standardGame#standardGame) :is(.game-clock,.standard-clock)::before,
+html body.industrial-shipping :is(#ngGame#ngGame,#standardGame#standardGame) :is(.game-clock,.standard-clock)::after,
+html body.industrial-shipping :is(#ngGame#ngGame,#standardGame#standardGame) :is(.game-clock,.standard-clock)>small:first-child,
+html body.industrial-shipping :is(#ngGame#ngGame,#standardGame#standardGame) .analog-clock{display:none!important}
+html body.industrial-shipping :is(#ngGame#ngGame,#standardGame#standardGame) :is(#gameClock,#standardClock){
+ all:unset!important;display:block!important;position:static!important;order:0!important;flex:0 0 auto!important;
+ width:100%!important;box-sizing:border-box!important;text-align:center!important;white-space:nowrap!important;
+ font-family:Arial,"Yu Gothic",Meiryo,sans-serif!important;font-size:clamp(36px,3.8vw,68px)!important;
+ font-weight:1000!important;font-variant-numeric:tabular-nums!important;line-height:1.15!important;letter-spacing:-.035em!important;
+ color:#77edfa!important;-webkit-text-fill-color:#77edfa!important;text-shadow:0 0 12px #5de9ff44!important;
+ margin:0 0 24px!important;padding:0!important;transform:none!important;
+}
+html body.industrial-shipping :is(#ngGame#ngGame,#standardGame#standardGame) :is(#gameDate,#standardDate){
+ all:unset!important;display:block!important;position:static!important;order:1!important;flex:0 0 auto!important;
+ width:100%!important;text-align:center!important;box-sizing:border-box!important;
+ font-family:"Yu Gothic",Meiryo,sans-serif!important;font-size:clamp(19px,1.5vw,25px)!important;
+ font-weight:900!important;line-height:1.35!important;color:#ffd03d!important;-webkit-text-fill-color:#ffd03d!important;
+ margin:0!important;padding:0!important;text-shadow:none!important;transform:none!important;
+}
+html body.industrial-shipping :is(#ngGame#ngGame,#standardGame#standardGame) :is(#gameWeekday,#standardWeekday){
+ all:unset!important;display:block!important;position:static!important;order:2!important;flex:0 0 auto!important;
+ width:100%!important;box-sizing:border-box!important;text-align:center!important;
+ font-family:"Yu Gothic",Meiryo,sans-serif!important;font-size:30px!important;font-weight:1000!important;line-height:1.3!important;
+ color:#fff!important;-webkit-text-fill-color:#fff!important;letter-spacing:.12em!important;
+ margin:0!important;padding:0!important;text-shadow:none!important;transform:none!important;
+}
+</style>
+
+<style id="standard-search-and-sidebar-balance">
+html body.industrial-shipping #standardGame .standard-visual-overlay{
+ left:3%!important;right:3%!important;width:94%!important;max-width:94%!important;height:auto!important;
+ min-height:330px!important;overflow:visible!important;padding:16px!important;box-sizing:border-box!important;
+ background:#20313d!important;border:2px solid #758995!important;border-radius:4px!important;box-shadow:none!important;
+}
+html body.industrial-shipping #standardGame #standardSearchWorkspace{
+ display:grid!important;grid-template-columns:minmax(0,1.45fr) minmax(270px,1fr)!important;gap:18px!important;
+ align-items:start!important;width:100%!important;min-width:0!important;
+}
+html body.industrial-shipping #standardGame #standardOverview{width:100%!important;max-width:100%!important;min-width:0!important;margin:0!important}
+html body.industrial-shipping #standardSearchWorkspace .j-number-search-host{min-width:0!important;width:100%!important}
+html body.industrial-shipping #standardSearchWorkspace .j-number-search{margin:0!important;padding:14px!important}
+html body.industrial-shipping #standardSearchWorkspace .j-search-key{min-height:44px!important;font-size:23px!important}
+html body.industrial-shipping #standardSearchWorkspace .j-search-result{max-height:110px!important;overflow:auto!important}
+html body.industrial-shipping #standardGame .standard-donut-card{
+ position:relative!important;display:flex!important;flex-direction:column!important;align-items:center!important;
+ justify-content:flex-start!important;gap:12px!important;padding:18px!important;overflow:hidden!important;
+}
+html body.industrial-shipping #standardGame#standardGame .standard-clock{
+ height:205px!important;min-height:205px!important;flex:0 0 205px!important;margin:0!important;padding:16px 10px!important;
+}
+html body.industrial-shipping #standardGame#standardGame #standardClock{font-size:clamp(36px,3.5vw,62px)!important;margin-bottom:18px!important}
+html body.industrial-shipping #standardGame .standard-donut-label{margin:0!important;padding:9px 20px!important;font-size:22px!important;box-shadow:none!important}
+html body.industrial-shipping #standardGame .animated-donut{
+ width:min(100%,270px)!important;height:auto!important;aspect-ratio:1!important;min-height:0!important;flex:0 0 auto!important;margin:5px auto!important;
+}
+html body.industrial-shipping #standardGame .animated-donut-center b{font-size:46px!important}
+html body.industrial-shipping #standardGame .standard-legend{width:100%!important;margin:0!important;gap:8px!important}
+html body.industrial-shipping #standardGame .standard-progress-message{width:100%!important;margin:0!important;padding:12px!important}
+html body #standardJPreview[hidden]{display:none!important}
+html body #standardJPreview{
+ position:absolute!important;inset:0!important;z-index:40!important;overflow:auto!important;padding:16px!important;
+ background:#132430!important;color:#f2f6f9!important;border:2px solid #92a7b5!important;border-radius:3px!important;
+ box-shadow:0 6px 20px #0006!important;box-sizing:border-box!important;
+}
+html body #standardJPreview .j-preview-header{display:flex;justify-content:space-between;align-items:start;gap:10px;padding:0 0 14px;border-bottom:2px solid #698392;margin-bottom:14px}
+html body #standardJPreview .j-preview-header h3{font-size:29px;margin:4px 0;color:#7cecf5;overflow-wrap:anywhere}
+html body #standardJPreview .j-preview-header small{color:#b8cedc;font-size:14px}
+html body #standardJPreview .j-preview-header button{cursor:pointer;white-space:nowrap;background:#445e70;border:1px solid #8ba4b5;border-radius:3px;color:white;padding:9px;font-weight:800}
+html body #standardJPreview .j-preview-order{margin:0 0 16px;padding:13px;background:#263c4c;border:1px solid #6e8898;border-left:5px solid #6fc9d3;border-radius:3px}
+html body #standardJPreview .j-preview-order.focused{border-color:#e7c377}
+html body #standardJPreview h4{margin:0 0 12px;font-size:24px;color:#fff;overflow-wrap:anywhere}
+html body #standardJPreview .j-preview-status{display:flex;justify-content:space-between;gap:10px;align-items:center;background:#122a39;padding:10px;margin-bottom:10px}
+html body #standardJPreview .j-preview-status strong{color:#a2e2ef;font-size:22px}
+html body #standardJPreview .j-preview-status b{font-size:27px;color:#ffe197}
+html body #standardJPreview dl{margin:0;display:grid;gap:0}
+html body #standardJPreview dl>div{display:grid;grid-template-columns:84px minmax(0,1fr);gap:10px;border-bottom:1px solid #526b7b;padding:9px 0}
+html body #standardJPreview dt{color:#b3c8d6;font-size:14px;font-weight:700}
+html body #standardJPreview dd{margin:0;color:#fff;font-size:18px;font-weight:800;overflow-wrap:anywhere;white-space:normal}
+html body #standardJPreview .j-preview-empty{padding:25px 8px;line-height:1.8;font-size:20px}
+@media(max-width:1000px){
+ html body.industrial-shipping #standardGame #standardSearchWorkspace{grid-template-columns:1fr!important}
+ html body.industrial-shipping #standardGame .standard-visual-overlay{position:relative!important;inset:auto!important;width:100%!important;max-width:100%!important}
+}
+</style>
+
+
+<style id="search-focus-and-balanced-sidebar">
+html body #standardSearchWorkspace .j-search-result{display:none!important}
+html body #standardSearchWorkspace .j-number-search{padding-bottom:16px!important}
+html body #standardJPreview .j-preview-status{
+ display:grid!important;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)!important;gap:10px!important;
+ padding:0!important;background:transparent!important;margin:0 0 15px!important;align-items:stretch!important;
+}
+html body #standardJPreview .j-preview-process,
+html body #standardJPreview .j-preview-quantity{
+ display:flex!important;flex-direction:column!important;justify-content:center!important;gap:7px!important;
+ min-height:108px!important;padding:13px!important;border:2px solid #7da4b7!important;border-radius:3px!important;
+ background:linear-gradient(#35576a,#1c3b4e)!important;
+}
+html body #standardJPreview .j-preview-quantity{background:linear-gradient(#65532f,#3d301b)!important;border-color:#c2a364!important;text-align:center!important}
+html body #standardJPreview .j-preview-status small{
+ display:block!important;font-size:14px!important;font-weight:800!important;color:#c5dce7!important;letter-spacing:.1em!important;
+}
+html body #standardJPreview .j-preview-quantity small{color:#edd8a7!important}
+html body #standardJPreview .j-preview-status strong{
+ display:block!important;font-size:clamp(28px,2.4vw,40px)!important;line-height:1.1!important;font-weight:1000!important;color:#fff!important;overflow-wrap:anywhere!important;
+}
+html body #standardJPreview .j-preview-status b{
+ display:block!important;font-size:clamp(38px,3.1vw,54px)!important;line-height:1.05!important;font-weight:1000!important;color:#ffe29b!important;
+}
+html body #standardJPreview .j-preview-status b span{font-size:22px!important;margin-left:5px!important}
+html body.industrial-shipping #standardGame .standard-donut-card{
+ justify-content:space-between!important;gap:18px!important;padding:22px 18px!important;
+}
+html body.industrial-shipping #standardGame#standardGame .standard-clock{
+ height:225px!important;min-height:225px!important;flex:0 0 225px!important;
+}
+html body.industrial-shipping #standardGame .animated-donut{
+ width:min(calc(100% - 26px),380px)!important;height:auto!important;aspect-ratio:1!important;
+ flex:0 0 auto!important;min-height:0!important;margin:8px auto!important;
+}
+html body.industrial-shipping #standardGame .animated-donut::after{inset:15%!important}
+html body.industrial-shipping #standardGame .animated-donut-center b{font-size:clamp(46px,3.4vw,64px)!important}
+html body.industrial-shipping #standardGame .animated-donut-center small{font-size:20px!important}
+html body.industrial-shipping #standardGame .standard-legend{gap:10px!important}
+html body.industrial-shipping #standardGame .standard-legend>div{padding:13px!important;font-size:18px!important}
+html body.industrial-shipping #standardGame .standard-progress-message{margin:0!important;padding:17px 12px!important;font-size:20px!important}
+@media(max-width:1000px){
+ html body.industrial-shipping #standardGame .standard-donut-card{height:auto!important;min-height:0!important;gap:20px!important}
+ html body.industrial-shipping #standardGame .animated-donut{width:min(calc(100% - 26px),340px)!important}
+}
+</style>
+
 </head>
-<body>
+<body class="industrial-shipping">
 <div class="app">
   <aside class="side"><div class="brand"><div class="mark">K</div><div><b>九州工場</b><small>生産進捗管理</small></div></div><nav class="nav"><button class="active"><span class="ico">▦</span><span class="txt">ダッシュボード</span></button><button><span class="ico">▤</span><span class="txt">製造指示一覧</span></button><button><span class="ico">◫</span><span class="txt">工程ボード</span></button><button><span class="ico">▥</span><span class="txt">納期カレンダー</span></button><button><span class="ico">♙</span><span class="txt">担当者別負荷</span></button></nav><div class="side-foot">最終更新<br><b id="updated">2026/07/20 19:41</b></div></aside>
   <main class="main"><header class="top"><div class="world-title-row"><h1>新世界</h1></div><div class="csv-update-status" id="csvUpdateStatus" title="SCV.csv のGitHub最終更新時刻"><span class="csv-update-dot"></span><div class="csv-update-copy"><span class="csv-update-label">CSV 最終更新</span><b id="csvUpdated">--/-- --:--:--</b></div></div><div class="actions"><a class="btn" href="painting.html" style="text-decoration:none;background:#6d28d9;color:#fff;border-color:#6d28d9">🎨 塗装工程へ</a><a class="btn" href="welding.html" style="text-decoration:none;background:#263b4a;color:#fff;border-color:#4f7085;box-shadow:0 3px 0 #14232d">🛠 工程管理</a></div></header>
@@ -988,6 +1171,8 @@ function matchingJNumberRows(){
   return rows.filter(row=>String(row.id||'').replace(/\D/g,'').includes(jNumberSearchDigits));
 }
 function renderJNumberSearch(){
+  layoutStandardJSearch();
+  renderStandardJPreview();
   const matches=matchingJNumberRows();
   document.querySelectorAll('.j-number-search').forEach(panel=>{
     const display=panel.querySelector('.j-search-display');
@@ -1008,6 +1193,7 @@ function renderJNumberSearch(){
   });
 }
 function openJNumberPopup(target){
+  if(shipFilter!=='today-ng'){renderStandardJPreview(target.id);return;}
   const modal=document.getElementById('processModal');
   const modalCard=document.getElementById('processModalCard');
   const modalBody=document.getElementById('processModalBody');
@@ -2514,9 +2700,10 @@ function updateStandardClock(){
   const clock=$('standardClock');
   const date=$('standardDate');
   if(clock) clock.textContent=now.toLocaleTimeString('ja-JP',{hour12:false});
-  if(date) date.textContent=now.toLocaleDateString('ja-JP',{
-    year:'numeric',month:'2-digit',day:'2-digit',weekday:'short'
-  });
+  if(date) date.textContent=`${now.getFullYear()}年${now.getMonth()+1}月${now.getDate()}日`;
+  let weekday=document.getElementById('standardWeekday');
+  if(!weekday){weekday=document.createElement('span');weekday.id='standardWeekday';date.insertAdjacentElement('afterend',weekday);}
+  weekday.textContent=['日曜日','月曜日','火曜日','水曜日','木曜日','金曜日','土曜日'][now.getDay()];
   if(clock) updateClockAlertMode(clock.closest('.standard-clock'));
 }
 visibleInterval(updateStandardClock,1000);
@@ -3339,11 +3526,9 @@ function formatShipTabValues(){
 function mountVisualClock(clockBox,targetVisual){
   if(!clockBox||!targetVisual)return;
   clockBox.classList.add('visual-hud-clock');
-  const clockSlot=clockBox.classList.contains('game-clock')
-    ? document.getElementById('bossMissionSlot')
-    : null;
-  const mountTarget=clockSlot||targetVisual;
-  if(clockBox.parentElement!==mountTarget)mountTarget.append(clockBox);
+  const isGame=clockBox.classList.contains('game-clock');
+  const mountTarget=isGame?document.getElementById('bossMissionSlot'):document.querySelector('.standard-donut-card');
+  if(mountTarget&&clockBox.parentElement!==mountTarget)mountTarget.prepend(clockBox);
 }
 function arrangeNgUtilityPanels(){
   const utility=document.getElementById('ngUtilityColumn');
@@ -4067,7 +4252,7 @@ currentChartLabel=chartLabels[shipFilter]||'全出荷日';
 const mainGrid=document.querySelector('.grid');
 if(mainGrid){
   mainGrid.classList.toggle('ng-layout',shipFilter==='today-ng');
-  document.body.classList.toggle('industrial-shipping',shipFilter==='today-ng');
+  document.body.classList.add('industrial-shipping');
   mainGrid.classList.toggle('standard-layout',shipFilter!=='today-ng');
 }let work=['CAD/CAM','切断','曲げ','溶接','塗装','組立','仕上','未着手'];let max=Math.max(...work.map(x=>chartCounts[x]||0),1);$('bars').innerHTML=work.map((x,i)=>`<div class="bar-row"><span>${x}</span><div class="track"><div class="fill" style="width:${(chartCounts[x]||0)/max*100}%;background:${['#F4C430','#F57C00','#EC6CB9','#E53935','#43A047','#7E57C2','#B0BEC5','#78909C'][i]}"></div></div><b>${fmt(chartCounts[x]||0)}</b></div>`).join('');let shipStat=k=>{let x=rows.filter(r=>r.shipDate===dates[k]);return`${fmt(x.length)}件（${fmt(x.reduce((a,r)=>a+r.qty,0))}点）`},todayDueRows=rows.filter(r=>r.due===dates.today),todayDeadlineEffectiveRows=todayDueRows.filter(r=>!String(r.status||'').includes('ｷｬﾝｾﾙ')&&!String(r.status||'').includes('キャンセル')),todayDeadlineDone=todayDeadlineEffectiveRows.filter(r=>r.status==='完成').length,todayDeadlineRate=todayDeadlineEffectiveRows.length?Math.round(todayDeadlineDone/todayDeadlineEffectiveRows.length*1000)/10:0,ng=rows.filter(r=>r.shipDate===dates.today&&r.status!=='完成'&&!r.status.includes('ｷｬﾝｾﾙ')&&!r.status.includes('キャンセル'));$('shipToday').textContent=`${fmt(todayDueRows.length)}件（${fmt(todayDueRows.reduce((a,r)=>a+r.qty,0))}点）`;$('shipTomorrow').textContent=shipStat('tomorrow');let overdueRows=rows.filter(isOverdueItem);$('shipOverdue').textContent=`${fmt(overdueRows.length)}件（${fmt(overdueRows.reduce((a,r)=>a+r.qty,0))}点）`;let sx=rows.filter(r=>r.due===specifiedShipDate);$('shipSpecified').textContent=`${fmt(sx.length)}件（${fmt(sx.reduce((a,r)=>a+r.qty,0))}点）`;
   $('shipNg').textContent=`${fmt(ng.length)}件（${fmt(ng.reduce((a,r)=>a+r.qty,0))}点）`;
@@ -4380,7 +4565,7 @@ function applyStandardBreakdown(button){
   if(modalCard){modalCard.scrollTop=0;modalCard.style.transform='translate(0px,0px)'}
   document.body.style.overflow='hidden';
 }
-function render(){renderStats();refreshFilters();renderTable()}
+function render(){renderStats();refreshFilters();renderTable();layoutStandardJSearch();renderStandardJPreview()}
 function captureUiState(){
   return {
     shipFilter,
@@ -6540,6 +6725,47 @@ if(KCAL_SHEETS_URL)setInterval(()=>{if(!document.hidden&&!Q&&!dragData)fetchShar
 
 
 
+
+
+<script>
+function layoutStandardJSearch(){
+ const overview=document.getElementById('standardOverview');
+ const overlay=document.querySelector('#standardGame .standard-visual-overlay');
+ const card=document.querySelector('#standardGame .standard-donut-card');
+ if(!overview||!overlay||!card)return;
+ let grid=document.getElementById('standardSearchWorkspace');
+ if(!grid){grid=document.createElement('div');grid.id='standardSearchWorkspace';overview.before(grid);grid.append(overview);}
+ const host=card.querySelector('.j-number-search-host');
+ if(host)grid.append(host);
+ let preview=document.getElementById('standardJPreview');
+ if(!preview){
+  preview=document.createElement('section');preview.id='standardJPreview';preview.hidden=true;
+  preview.setAttribute('role','region');preview.setAttribute('aria-label','J番号検索結果');
+  card.append(preview);
+ }
+}
+function renderStandardJPreview(focusId){
+ const preview=document.getElementById('standardJPreview');
+ if(!preview)return;
+ if(shipFilter==='today-ng'||!jNumberSearchDigits){preview.hidden=true;return;}
+ const matches=matchingJNumberRows(),e=escapeJSearch;
+ preview.hidden=false;
+ preview.innerHTML='<header class="j-preview-header"><div><small>J番号 即時照会</small><h3>J '+e(jNumberSearchDigits)+'</h3><b>該当 '+fmt(matches.length)+'件</b></div><button type="button" data-j-preview-close>× 閉じる</button></header>'+
+ (matches.length?matches.map(row=>{
+  const fields=[['取引先',row.client],['品番',row.part],['品名',row.name],['規格',row.standard],['色',row.color],['サイズ',row.sizeInfo],['製造期限',row.due],['出荷日',row.shipDate],['担当者',row.owner],['配送便',row.ship]];
+  return '<article class="j-preview-order'+(focusId===row.id?' focused':'')+'" data-preview-job="'+e(row.id)+'"><h4>'+e(shortJNumberForSearch(row.id))+'</h4><div class="j-preview-status"><div class="j-preview-process"><small>現在工程</small><strong>'+e(row.status||'未設定')+'</strong></div><div class="j-preview-quantity"><small>数量</small><b>'+fmt(row.qty)+'<span>点</span></b></div></div><dl>'+fields.map(([label,value])=>'<div><dt>'+label+'</dt><dd>'+e(value||'未登録')+'</dd></div>').join('')+'</dl></article>';
+ }).join(''):'<div class="j-preview-empty">該当するJ番号はありません。<br>入力した数字を確認してください。</div>');
+ if(focusId)preview.querySelector('.focused')?.scrollIntoView({block:'nearest'});
+}
+document.addEventListener('click',event=>{
+ if(event.target.closest('[data-j-preview-close]'))document.getElementById('standardJPreview').hidden=true;
+});
+document.addEventListener('keydown',event=>{
+ if(event.key==='Escape'){const p=document.getElementById('standardJPreview');if(p)p.hidden=true;}
+});
+layoutStandardJSearch();
+renderStandardJPreview();
+</script>
 
 </body>
 </html>
