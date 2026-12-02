@@ -5,8 +5,8 @@
   "national": 53.8,
   "claim": {
     "closingDate": "2026-12-20",
-    "count": 1,
-    "info": "C鋼の板厚側に溶接するプレートの位置が、図面と異なっています。"
+    "count": 2,
+    "info": "溶接の肉盛りにより、本体架台と接続金物の穴位置が合わず、取付不可。"
   },
   "manufacturing": {
     "closingDate": "2026-12-20",
