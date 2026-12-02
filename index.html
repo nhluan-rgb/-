@@ -1058,6 +1058,80 @@ html body .kcal-open-btn .kcal-badge.on{display:none!important;animation:none!im
  html body.industrial-shipping #ngGame #ngClockStatusPanel{min-height:480px!important}
 }
 </style>
+
+<style id="urgent-red-alarm-final">
+html body.industrial-shipping .ship-urgent-hold-split .ship-card[data-ship="overdue"].overdue-critical{
+ background:linear-gradient(155deg,#b51628,#720919 65%,#490710)!important;
+ border:3px solid #ff3d52!important;outline-color:#ffb7bf!important;
+ box-shadow:inset 0 1px 0 #ffb9be66,0 0 12px #ff173a99!important;
+ animation:urgentRedAlarm 1.2s ease-in-out infinite alternate!important;
+}
+html body.industrial-shipping .ship-urgent-hold-split .ship-card[data-ship="overdue"].overdue-critical .day{
+ color:#fff!important;text-shadow:0 1px 2px #4d000a!important;
+}
+html body.industrial-shipping .ship-urgent-hold-split .ship-card[data-ship="overdue"].overdue-critical .ship-count-line{
+ color:#fff!important;text-shadow:0 2px 0 #65000b!important;
+}
+html body.industrial-shipping .ship-urgent-hold-split .ship-card[data-ship="overdue"].overdue-critical .ship-points-line{
+ color:#ffe58c!important;text-shadow:0 2px 0 #65000b!important;
+}
+html body.industrial-shipping .ship-urgent-hold-split .ship-card[data-ship="overdue"].overdue-critical::after{
+ content:"要対応"!important;background:#fff!important;color:#a3001b!important;border:1px solid #fff!important;
+ text-shadow:none!important;box-shadow:0 0 7px #ff9ca8!important;
+}
+@keyframes urgentRedAlarm{
+ from{border-color:#ff3d52;box-shadow:inset 0 0 8px #ff415033,0 0 5px #ff173a66}
+ to{border-color:#ffd0d6;box-shadow:inset 0 0 25px #ff415080,0 0 19px #ff173acc}
+}
+@media(prefers-reduced-motion:reduce){
+ html body.industrial-shipping .ship-urgent-hold-split .ship-card[data-ship="overdue"].overdue-critical{animation:none!important}
+}
+</style>
+
+<style id="claim-and-working-days-steel">
+html body.industrial-shipping #ngGame #ngMissionTickerSlot{
+ background:#20313d!important;background-image:none!important;border:2px solid #758995!important;
+ border-radius:4px!important;box-shadow:inset 0 1px 0 #ffffff22!important;backdrop-filter:none!important;
+ padding:8px 12px!important;overflow:hidden!important;
+}
+html body.industrial-shipping #ngGame #ngMissionTickerSlot::before,
+html body.industrial-shipping #ngGame #ngMissionTickerSlot::after{display:none!important}
+html body.industrial-shipping #ngGame #ngMissionTickerSlot #gameBannerMessage{
+ background:none!important;background-image:none!important;border:0!important;box-shadow:none!important;
+ margin:0!important;padding:0!important;max-height:none!important;
+}
+html body.industrial-shipping #ngGame #ngMissionTickerSlot .claim-card{
+ width:100%!important;max-width:100%!important;border-radius:3px!important;background:none!important;
+ box-shadow:none!important;text-shadow:none!important;animation:none!important;
+}
+html body.industrial-shipping #ngGame #ngMissionTickerSlot .claim-count{
+ border-radius:3px!important;box-shadow:inset 0 1px 0 #ffffff33!important;animation:none!important;text-shadow:none!important;
+}
+html body.industrial-shipping #ngGame #ngMissionTickerSlot .claim-info{
+ background:none!important;box-shadow:none!important;text-shadow:none!important;
+}
+html body.industrial-shipping #ngGame #ngMissionTickerSlot .claim-text{
+ color:#fff!important;text-shadow:none!important;line-height:1.35!important;font-weight:900!important;
+}
+html body.industrial-shipping #ngGame #bonusCampaignPanel .bonus-result.remaining-days-only:not(.achieved){
+ display:flex!important;align-items:center!important;justify-content:center!important;text-align:center!important;
+ width:100%!important;min-height:112px!important;box-sizing:border-box!important;padding:18px 12px!important;
+ border:2px solid #889da9!important;border-radius:3px!important;
+ background:linear-gradient(150deg,#435967,#263b49)!important;
+ box-shadow:inset 0 1px 0 #ffffff33,0 3px 0 #101c25!important;animation:none!important;
+}
+html body.industrial-shipping #ngGame #bonusCampaignPanel .bonus-result.remaining-days-only:not(.achieved) strong{
+ display:flex!important;align-items:baseline!important;justify-content:center!important;gap:8px!important;
+ width:100%!important;margin:0!important;padding:0!important;text-align:center!important;
+ font-family:"Yu Gothic",Meiryo,sans-serif!important;font-size:clamp(26px,2.1vw,38px)!important;
+ font-weight:1000!important;line-height:1.2!important;white-space:nowrap!important;
+ color:#fff!important;-webkit-text-fill-color:#fff!important;text-shadow:none!important;animation:none!important;
+}
+html body.industrial-shipping #ngGame #bonusCampaignPanel .bonus-result.remaining-days-only:not(.achieved) strong span{
+ display:inline-block!important;font-size:clamp(42px,3.3vw,60px)!important;font-weight:1000!important;
+ line-height:1!important;color:#8aebf5!important;-webkit-text-fill-color:#8aebf5!important;text-shadow:none!important;
+}
+</style>
 </head>
 <body class="industrial-shipping">
 <div class="app">
