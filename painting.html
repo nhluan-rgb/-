@@ -1425,6 +1425,71 @@ body,
   .deadline-tabs .deadline-tab .tab-count{margin-top:12px!important;font-size:43px!important;line-height:1!important}
   .deadline-tabs .deadline-tab .tab-points{margin-top:8px!important;font-size:31px!important;line-height:1!important}
 }
+
+/* ===== ワニス tab + 要確認 box ===== */
+.paint-type-tabs{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.paint-type-tab[data-paint-type="varnish"]{border-color:#fff!important;background:#000!important;color:#fff!important;text-shadow:0 0 10px rgba(255,255,255,.55);box-shadow:inset 0 0 18px rgba(255,255,255,.12)!important}
+.paint-type-tab[data-paint-type="varnish"] small{color:#fff!important}
+.paint-type-tab[data-paint-type="varnish"]:hover,.paint-type-tab[data-paint-type="varnish"].active{background:#000!important;box-shadow:0 0 24px #fff,inset 0 0 22px rgba(255,255,255,.22)!important}
+.paint-type-tab[data-paint-type="varnish"].active:after{background:#fff!important;color:#000!important;border-color:#fff!important;font-weight:1000}
+.group.varnish-mode .group-head{background:#000!important}
+.group.varnish-mode .group-head h2{color:#fff!important;text-shadow:0 0 10px rgba(255,255,255,.5)}
+.confirm-box{margin-top:16px;border:3px solid #ffb020;border-radius:20px;overflow:hidden;background:#082a40e8;box-shadow:0 7px 0 #031724,0 0 24px rgba(255,176,32,.4)}
+.confirm-head{display:flex;flex-wrap:wrap;align-items:center;gap:14px;justify-content:space-between;padding:14px 20px;background:linear-gradient(90deg,#6a4300,#061c30)}
+.confirm-head h2{margin:0;font-size:28px;color:#fff;letter-spacing:.06em}
+.confirm-head .confirm-rule{flex:1;min-width:260px;font-size:14px;line-height:1.5;color:#ffe9b5}
+.confirm-head strong{color:#fff04f;font-size:26px;white-space:nowrap}
+.confirm-undo{display:none;padding:8px 14px;border:2px solid #ffd27a;border-radius:8px;background:#1b2f3d;color:#fff;font-size:14px;font-weight:900;cursor:pointer}
+.confirm-undo:hover{background:#2a4558}
+.confirm-body{max-height:460px;overflow:auto;background:#fff}
+.confirm-table{width:100%;border-collapse:collapse;color:#12222d;font-size:16px}
+.confirm-table th{position:sticky;top:0;z-index:1;padding:8px 10px;background:#0b3b57;color:#fff;font-size:15px;text-align:left;white-space:nowrap}
+.confirm-table td{padding:8px 10px;border-bottom:1px solid #cfd9df;vertical-align:middle}
+.confirm-table tbody tr:nth-child(even) td{background:#f3f7f9}
+.confirm-table .cf-check{width:70px;text-align:center}
+.confirm-table .cf-job{font-weight:900;white-space:nowrap}
+.confirm-table .cf-qty{font-weight:900;text-align:center}
+.confirm-table small{color:#51656f}
+.confirm-check{width:30px;height:30px;accent-color:#e08a00;cursor:pointer}
+.cf-badge{display:inline-block;margin:1px 3px 1px 0;padding:3px 8px;border-radius:4px;font-size:13px;font-weight:900;white-space:nowrap}
+.cf-badge.on{background:#000;color:#fff;border:1px solid #000}
+.cf-badge.off{background:#fff;color:#9aa8b0;border:1px dashed #b8c4cb;text-decoration:line-through}
+@media(max-width:700px){.paint-type-tab{font-size:19px!important;letter-spacing:0!important}.paint-type-tab small{font-size:12px!important}.paint-type-tab.active:after{display:block;margin:6px auto 0;width:max-content}}
+
+/* ===== simple clock (replaces the FUTURE 5.0 look) ===== */
+.deadline-tabs>.process-clock{
+  clip-path:none!important;border:1px solid #2f4658!important;border-radius:10px!important;
+  background:#0a1822!important;box-shadow:none!important;overflow:hidden!important;
+  display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:10px!important;padding:12px!important
+}
+.deadline-tabs>.process-clock:before,.deadline-tabs>.process-clock:after{display:none!important;content:none!important;animation:none!important}
+.deadline-tabs>.process-clock .clock-name{display:none!important}
+.deadline-tabs>.process-clock .clock-time{
+  display:block!important;width:auto!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;
+  color:#fff!important;font-family:"Segoe UI","Yu Gothic UI",system-ui,sans-serif!important;font-weight:600!important;font-size:clamp(34px,3.2vw,56px)!important;
+  letter-spacing:0!important;font-variant-numeric:tabular-nums!important;text-shadow:none!important;white-space:nowrap!important
+}
+.deadline-tabs>.process-clock .clock-date{
+  justify-self:auto!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;
+  color:#8fa7b8!important;font-size:clamp(16px,1.5vw,22px)!important;font-weight:500!important;letter-spacing:.04em!important;text-shadow:none!important
+}
+
+/* clock: fill the box, time and date in different colours */
+.deadline-tabs>.process-clock{container-type:size!important;gap:4cqh!important;padding:2cqh 3cqw!important}
+.deadline-tabs>.process-clock .clock-time{
+  width:100%!important;text-align:center!important;color:#7df3ff!important;font-weight:800!important;
+  font-size:min(20cqw,42cqh)!important;line-height:1!important;letter-spacing:-.02em!important;text-shadow:0 0 14px rgba(125,243,255,.35)!important
+}
+.deadline-tabs>.process-clock .clock-date{
+  width:100%!important;text-align:center!important;color:#ffd34f!important;font-weight:800!important;
+  font-size:min(8.5cqw,17cqh)!important;line-height:1.1!important;letter-spacing:.02em!important;white-space:nowrap!important
+}
+
+.deadline-tabs>.process-clock .clock-time{font-size:min(20cqw,33cqh)!important}
+.deadline-tabs>.process-clock .clock-date{font-size:min(7.5cqw,11cqh)!important}
+.deadline-tabs>.process-clock .clock-wd{display:block;margin-top:1cqh;color:#fff;font-size:min(11cqw,16cqh);font-weight:900;letter-spacing:.12em;line-height:1.1}
+.deadline-tabs>.process-clock .clock-wd.wd6{color:#6db8ff}
+.deadline-tabs>.process-clock .clock-wd.wd0{color:#ff6b6b}
 </style>
 </head>
 <body>
@@ -1437,6 +1502,7 @@ body,
   <section class="paint-type-tabs" aria-label="塗装種別">
     <button class="paint-type-tab" data-paint-type="rust" style="--type-color:#ff684d">🛡 錆止め<small id="rustModeCount">0件・0点</small></button>
     <button class="paint-type-tab active" data-paint-type="bake" style="--type-color:#b18aff">🔥 焼付<small id="bakeModeCount">0件・0点</small></button>
+    <button class="paint-type-tab" data-paint-type="varnish" style="--type-color:#ffffff">🖌️ ワニス<small id="varnishModeCount">0件・0点</small></button>
   </section>
   <section class="deadline-tabs">
     <button class="deadline-tab" data-deadline="tomorrow"><span class="tab-name">明日期限</span><span class="tab-date" id="tomorrowDate">----/--/--</span><span class="tab-count" id="tomorrowCount">0件</span><span class="tab-points" id="tomorrowPoints">0点</span></button>
@@ -1463,16 +1529,20 @@ body,
     <button class="process-card" data-process="仕上" style="--pc:#90a4ae"><span class="process-name">仕上</span><span class="process-count">0件</span><span class="process-icon">✦</span></button>
     <button class="process-card" data-process="塗装" style="--pc:#43a047"><span class="process-name">塗装</span><span class="process-count">0件</span><span class="process-icon">▥</span></button>
   </section>
+  <section class="confirm-box" id="confirmBox" style="display:none">
+    <header class="confirm-head"><h2>⚠ 要確認</h2><div class="confirm-rule">ワニス条件（①品番の末尾=W ②品名に PB / PBトク ③規格に 内ワニス / ワニス）のうち、一部だけ該当したものです。確認したら左のチェックを入れると、この枠から消えます。</div><button type="button" class="confirm-undo" id="confirmUndo"></button><strong id="confirmHead">0件・0点</strong></header>
+    <div class="confirm-body" id="confirmTable"></div>
+  </section>
   <main class="groups">
     <section class="group" style="--group:var(--rust)"><header class="group-head"><h2>🛡 錆止め</h2><div class="group-filter-banner job-search-box" id="rustFilterBanner"><label for="rustJobSearch">J番号検索</label><input id="rustJobSearch" class="job-search-input" type="search" placeholder="J番号を入力すると下の表を絞り込み" autocomplete="off"></div><strong id="rustHead">0件・0点</strong></header><div class="group-body"><div class="table-wrap" id="rustTable"></div></div></section>
-    <section class="group" style="--group:var(--bake)"><header class="group-head"><h2>🔥 焼付</h2><div class="group-filter-banner job-search-box" id="bakeFilterBanner"><label for="bakeJobSearch">J番号検索</label><input id="bakeJobSearch" class="job-search-input" type="search" placeholder="J番号を入力すると下の表を絞り込み" autocomplete="off"></div><strong id="bakeHead">0件・0点</strong></header><div class="group-body"><div class="color-summary" id="bakeColors"></div><div class="table-wrap" id="bakeTable"></div></div></section>
+    <section class="group" id="bakeGroup" style="--group:var(--bake)"><header class="group-head"><h2 id="bakeGroupTitle">🔥 焼付</h2><div class="group-filter-banner job-search-box" id="bakeFilterBanner"><label for="bakeJobSearch">J番号検索</label><input id="bakeJobSearch" class="job-search-input" type="search" placeholder="J番号を入力すると下の表を絞り込み" autocomplete="off"></div><strong id="bakeHead">0件・0点</strong></header><div class="group-body"><div class="color-summary" id="bakeColors"></div><div class="table-wrap" id="bakeTable"></div></div></section>
   </main>
   <section class="other"><h2>その他の塗装対象 <span id="otherHead">0件・0点</span></h2><div class="table-wrap" id="otherTable"></div></section>
   <div class="foot">※ 錆止め・焼付の指定、または色・マンセル値が登録されている製造指示のみ塗装対象に含みます。いずれも登録されていない指示は対象外です。画面の色は近似表示のため、最終確認には正式な色見本を使用してください。</div>
 </div>
 <script>
 const $=id=>document.getElementById(id),fmt=n=>Number(n||0).toLocaleString('ja-JP');
-let paintRows=[],deadlineFilter='critical',specifiedDate='',processFilter='',colorFilter='',paintTypeFilter='bake',jobSearch='';
+let allActiveRows=[],paintRows=[],deadlineFilter='critical',specifiedDate='',processFilter='',colorFilter='',paintTypeFilter='bake',jobSearch='';
 const DONE_STORAGE_KEY='paintingCompletedJNumbers';
 const DEGREASED_STORAGE_KEY='paintingDegreasedJNumbers';
 let completedJobs=new Set();
@@ -1481,6 +1551,38 @@ try{completedJobs=new Set(JSON.parse(localStorage.getItem(DONE_STORAGE_KEY)||'[]
 try{degreasedJobs=new Set(JSON.parse(localStorage.getItem(DEGREASED_STORAGE_KEY)||'[]'))}catch(e){degreasedJobs=new Set()}
 function saveCompletedJobs(){localStorage.setItem(DONE_STORAGE_KEY,JSON.stringify([...completedJobs]))}
 function saveDegreasedJobs(){localStorage.setItem(DEGREASED_STORAGE_KEY,JSON.stringify([...degreasedJobs]))}
+const CONFIRM_STORAGE_KEY='paintingVarnishConfirmed';
+let confirmedJobs=new Set();
+try{confirmedJobs=new Set(JSON.parse(localStorage.getItem(CONFIRM_STORAGE_KEY)||'[]'))}catch(e){confirmedJobs=new Set()}
+function saveConfirmed(){try{localStorage.setItem(CONFIRM_STORAGE_KEY,JSON.stringify([...confirmedJobs]))}catch(e){}}
+function confirmKey(r){return String(r['製造指示番号']||'').trim()+'|'+String(r['品番']||'').trim()}
+// ワニス判定: ①品番の末尾=W ②品名にPB(PBトク含む) ③規格にワニス(内ワニス含む)。全角/半角・大小文字・ひらがな・空白を無視。
+function varnishHits(r){
+  const norm=v=>String(v||'').normalize('NFKC').toUpperCase().replace(/\s/g,'');
+  const kata=v=>norm(v).replace(/[ぁ-ゖ]/g,c=>String.fromCharCode(c.charCodeAt(0)+0x60));
+  return {code:norm(r['品番']).endsWith('W'),name:norm(r['品名']).includes('PB'),spec:/ワニス|VARNISH/.test(kata(r['規格']))};
+}
+function varnishSplit(){
+  const main=[],partial=[];
+  allActiveRows.forEach(r=>{
+    const h=varnishHits(r),n=(h.code?1:0)+(h.name?1:0)+(h.spec?1:0);
+    if(n===3){main.push(r);return}
+    if(n===0)return;
+    // ダクト等: 品番末尾Wだけ一致し、品名/規格が錆止めの指定 → 錆止め品なのでノイズとして除外
+    const rustOnly=h.code&&!h.name&&!h.spec&&/さび止め|錆止め|サビ止め|防錆|ｻﾋﾞ止め/.test(`${r['品名']||''} ${r['規格']||''}`.normalize('NFKC'));
+    if(!rustOnly)partial.push(r);
+  });
+  return {main,partial};
+}
+function confirmTable(rows){
+  if(!rows.length)return '<div class="empty">要確認の対象はありません</div>';
+  const badge=(on,label)=>`<span class="cf-badge ${on?'on':'off'}">${label}</span>`;
+  const body=[...rows].sort(compareJRows).slice(0,300).map(r=>{
+    const h=varnishHits(r),key=confirmKey(r);
+    return `<tr data-confirm="${esc(key)}"><td class="cf-check"><input type="checkbox" class="confirm-check" data-key="${esc(key)}" aria-label="確認済"></td><td class="cf-job">${esc(shortJNumber(r['製造指示番号']))}</td><td><b>${esc(r['品番']||'')}</b><br>${esc(r['品名']||'')}<br><small>${esc(r['規格']||'')}</small></td><td class="cf-qty">${fmt(Number(String(r['数量']).replace(/,/g,''))||0)}</td><td>${esc(r['進捗']||'未着手')}</td><td>${esc(String(r['製造期限']||'未設定').replaceAll('-','/'))}</td><td>${esc(String(r['出荷日']||'未設定').replaceAll('-','/'))}</td><td>${badge(h.code,'品番W')}${badge(h.name,'PB')}${badge(h.spec,'ワニス')}</td></tr>`;
+  }).join('');
+  return `<table class="confirm-table"><thead><tr><th>確認</th><th>J番号</th><th>品番・品名・規格</th><th>数量</th><th>現在工程</th><th>製造期限</th><th>出荷日</th><th>該当条件</th></tr></thead><tbody>${body}</tbody></table>`;
+}
 function shortJNumber(value){
   const raw=String(value||'').trim();
   const match=raw.match(/^\d{2}-(J.+)-\d{3}$/);
@@ -1547,7 +1649,7 @@ function isRackRust(row){
 function rowsForDeadline(rows,key){
   const today=localDate(0),dates={tomorrow:nextBusinessDate(1),day2:nextBusinessDate(2),specified:specifiedDate};
   const dueOf=r=>String(r['製造期限']||'').trim().replaceAll('/','-');
-  if(key==='yesterdayOrders'){const target=previousBusinessDate();return rows.filter(r=>typeOf(r)==='bake'&&orderDateOf(r)===target)}
+  if(key==='yesterdayOrders'){const target=previousBusinessDate();return rows.filter(r=>(paintTypeFilter==='varnish'||typeOf(r)==='bake')&&orderDateOf(r)===target)}
   if(key==='rust10Days'){const range=businessDayRange(10);return rows.filter(r=>isRackRust(r)&&normalizedDate(r['製造期限'])>=range.start&&normalizedDate(r['製造期限'])<=range.end)}
   if(key==='critical')return rows.filter(r=>dueOf(r)&&dueOf(r)<=today);
   return rows.filter(r=>dueOf(r)===dates[key]);
@@ -1678,17 +1780,22 @@ function groupedRackTable(rows){
 }
 function render(){
   updateDeadlineDateLabels();
-  const typeRows=paintRows.filter(r=>typeOf(r)===paintTypeFilter);
+  const isVarnish=paintTypeFilter==='varnish';
+  const vSplit=isVarnish?varnishSplit():{main:[],partial:[]};
+  const typeRows=isVarnish?vSplit.main:paintRows.filter(r=>typeOf(r)===paintTypeFilter);
+  const confirmPool=isVarnish?vSplit.partial.filter(r=>!confirmedJobs.has(confirmKey(r))):[];
   const deadlineRows=rowsForDeadline(typeRows,deadlineFilter);
   if(processFilter&&!deadlineRows.some(r=>String(r['進捗']||'').trim()===processFilter))processFilter='';
   const searchKey=jobSearch.normalize('NFKC').trim().toUpperCase().replace(/[\s-]/g,'');
   const searchSource=searchKey?typeRows:deadlineRows;
-  const filtered=searchSource.filter(r=>{
+  const rowMatches=r=>{
     const processMatches=searchKey||!processFilter||String(r['進捗']||'').trim()===processFilter;
     const jobKey=String(r['製造指示番号']||'').normalize('NFKC').toUpperCase().replace(/[\s-]/g,'');
     return processMatches&&(!searchKey||jobKey.includes(searchKey));
-  });
-  const rust=filtered.filter(r=>typeOf(r)==='rust'),bakeAll=filtered.filter(r=>typeOf(r)==='bake'),other=filtered.filter(r=>typeOf(r)==='other');
+  };
+  const filtered=searchSource.filter(rowMatches);
+  const cfFiltered=isVarnish?(searchKey?confirmPool:rowsForDeadline(confirmPool,deadlineFilter)).filter(rowMatches):[];
+  const rust=isVarnish?[]:filtered.filter(r=>typeOf(r)==='rust'),bakeAll=isVarnish?filtered:filtered.filter(r=>typeOf(r)==='bake'),other=isVarnish?[]:filtered.filter(r=>typeOf(r)==='other');
   const bake=!searchKey&&colorFilter?bakeAll.filter(r=>(cleanColor(r['色'])||'色未登録')===colorFilter):bakeAll;
   const set=(id,v)=>$(id).textContent=v;
   set('totalCount',`${fmt(filtered.length)}件`);set('totalQty',`${fmt(qty(filtered))}点`);
@@ -1699,6 +1806,10 @@ function render(){
   set('rustHead',`${fmt(rust.length)}件・${fmt(qty(rust))}点`);set('bakeHead',`${fmt(bake.length)}件・${fmt(qty(bake))}点`);set('otherHead',`${fmt(other.length)}件・${fmt(qty(other))}点`);
   const allRust=paintRows.filter(r=>typeOf(r)==='rust'),allBake=paintRows.filter(r=>typeOf(r)==='bake');
   set('rustModeCount',`${fmt(allRust.length)}件・${fmt(qty(allRust))}点`);set('bakeModeCount',`${fmt(allBake.length)}件・${fmt(qty(allBake))}点`);
+  {
+    const allV=varnishSplit(),pending=allV.partial.filter(r=>!confirmedJobs.has(confirmKey(r))).length;
+    set('varnishModeCount',`${fmt(allV.main.length)}件・${fmt(qty(allV.main))}点｜要確認 ${fmt(pending)}件`);
+  }
   $('bakeColors').innerHTML=colorCards(bakeAll);
   $('rustTable').innerHTML=deadlineFilter==='rust10Days'?groupedRackTable(rust):table(rust,false);$('bakeTable').innerHTML=table(bake,true,true);$('otherTable').innerHTML=table(other,true);
   document.querySelectorAll('.table-wrap table:not(.print-like-table)').forEach(dataTable=>dataTable.classList.add('paint-data-table'));
@@ -1708,14 +1819,25 @@ function render(){
   });
   document.querySelectorAll('.bake-data-table tbody tr').forEach(syncFullyDoneRow);
   $('rustTable').closest('.group').style.display=paintTypeFilter==='rust'?'block':'none';
-  $('bakeTable').closest('.group').style.display=paintTypeFilter==='bake'?'block':'none';
+  $('bakeTable').closest('.group').style.display=(paintTypeFilter==='bake'||isVarnish)?'block':'none';
+  $('bakeGroup').classList.toggle('varnish-mode',isVarnish);
+  $('bakeGroup').style.setProperty('--group',isVarnish?'#ffffff':'var(--bake)');
+  $('bakeGroupTitle').textContent=isVarnish?'🖌️ ワニス':'🔥 焼付';
+  $('confirmBox').style.display=isVarnish?'block':'none';
+  if(isVarnish){
+    const dismissed=vSplit.partial.filter(r=>confirmedJobs.has(confirmKey(r))).length;
+    set('confirmHead',`${fmt(cfFiltered.length)}件・${fmt(qty(cfFiltered))}点`);
+    $('confirmTable').innerHTML=confirmTable(cfFiltered);
+    const undo=$('confirmUndo');undo.style.display=dismissed?'inline-block':'none';undo.textContent=`↩ 確認済を元に戻す（${dismissed}件）`;
+  }
+  document.querySelector('[data-deadline="yesterdayOrders"] .tab-name').textContent=isVarnish?'昨日受注（ワニス）':'昨日受注（焼付のみ）';
   $('otherTable').closest('.other').style.display='none';
   document.querySelector('.groups').style.gridTemplateColumns='1fr';
-  const filterNames={tomorrow:'明日期限',day2:'明後日期限',yesterdayOrders:`昨日受注 ${previousBusinessDate().replaceAll('-','/')}（焼付のみ）`,rust10Days:'10日間分期限（架台・錆止め）',critical:'期限切れ',specified:`指定日 ${specifiedDate||'未選択'}`};
-  const typeName=paintTypeFilter==='rust'?'錆止め':'焼付';
+  const filterNames={tomorrow:'明日期限',day2:'明後日期限',yesterdayOrders:`昨日受注 ${previousBusinessDate().replaceAll('-','/')}（${isVarnish?'ワニス':'焼付のみ'}）`,rust10Days:'10日間分期限（架台・錆止め）',critical:'期限切れ',specified:`指定日 ${specifiedDate||'未選択'}`};
+  const typeName=paintTypeFilter==='rust'?'錆止め':isVarnish?'ワニス':'焼付';
   document.querySelectorAll('.job-search-input').forEach(input=>{if(input.value!==jobSearch)input.value=jobSearch});
   $('missionText').textContent=colorFilter
-    ? `${filterNames[deadlineFilter]}・色 ${colorFilter} を表示中：焼付${fmt(bake.length)}件・${fmt(qty(bake))}点です。`
+    ? `${filterNames[deadlineFilter]}・色 ${colorFilter} を表示中：${typeName}${fmt(bake.length)}件・${fmt(qty(bake))}点です。`
     : `${typeName}専用表示：${filterNames[deadlineFilter]}は${fmt(filtered.length)}件・${fmt(qty(filtered))}点です。色・数量・期限を確認して確実に仕上げましょう！`;
   [['tomorrow','tomorrow'],['day2','day2'],['yesterdayOrders','yesterdayOrders'],['rust10Days','rust10Days'],['critical','critical'],['specified','specified']].forEach(([key,id])=>{
     const list=rowsForDeadline(typeRows,key),count=key==='rust10Days'?new Set(list.map(r=>baseJNumber(r['製造指示番号']))).size:list.length;$(`${id}Count`).textContent=`${fmt(count)}件`;$(`${id}Points`).textContent=`${fmt(qty(list))}点`;
@@ -1740,6 +1862,8 @@ function loadText(text){
   const available=all.length?Object.keys(all[0]):[];
   const missing=required.filter(name=>!available.includes(name));
   if(missing.length)throw new Error('列が見つかりません: '+missing.join('、'));
+  const activeStatus=r=>{const status=String(r['進捗']||'').trim();return status!=='組立'&&status!=='完成'&&!status.includes('キャンセル')&&!status.includes('ｷｬﾝｾﾙ')};
+  allActiveRows=all.filter(activeStatus);
   paintRows=all.filter(r=>{
     const status=String(r['進捗']||'').trim();
     const materialText=`${r['品名']||''} ${r['規格']||''}`.toUpperCase();
@@ -1765,9 +1889,13 @@ function updateProcessClock(){
   const now=new Date();
   const time=$('processClockTime'),date=$('processClockDate');
   if(time)time.textContent=`${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}:${String(now.getSeconds()).padStart(2,'0')}`;
-  if(date)date.textContent=`${now.getFullYear()}年${now.getMonth()+1}月${now.getDate()}日`;
+  if(date){const wd=now.getDay();date.innerHTML=`${now.getFullYear()}年${now.getMonth()+1}月${now.getDate()}日<b class="clock-wd wd${wd}">${'日月火水木金土'[wd]}曜日</b>`}
 }
 $('reload').onclick=autoLoad;
+$('confirmUndo').addEventListener('click',()=>{
+  if(!confirm('確認済みにした項目を、要確認の枠に全て戻しますか？'))return;
+  confirmedJobs.clear();saveConfirmed();render();
+});
 $('specifiedDate').value=localDate(4);specifiedDate=$('specifiedDate').value;
 document.querySelectorAll('.deadline-tab').forEach(tab=>tab.addEventListener('click',event=>{
   if(event.target.closest('input'))return;
@@ -1779,7 +1907,7 @@ document.querySelectorAll('.deadline-tab').forEach(tab=>tab.addEventListener('cl
 document.querySelectorAll('.paint-type-tab').forEach(tab=>tab.addEventListener('click',()=>{
   paintTypeFilter=tab.dataset.paintType;
   if(paintTypeFilter==='rust'&&deadlineFilter==='yesterdayOrders')deadlineFilter='critical';
-  if(paintTypeFilter==='bake'&&deadlineFilter==='rust10Days')deadlineFilter='critical';
+  if(paintTypeFilter!=='rust'&&deadlineFilter==='rust10Days')deadlineFilter='critical';
   processFilter='';
   colorFilter='';
   render();
@@ -1810,6 +1938,11 @@ document.addEventListener('click',event=>{
 });
 
 document.addEventListener('change',event=>{
+  const confirmCheckbox=event.target.closest('.confirm-check');
+  if(confirmCheckbox){
+    if(confirmCheckbox.checked){confirmedJobs.add(confirmCheckbox.dataset.key);saveConfirmed();render();}
+    return;
+  }
   const degreasedCheckbox=event.target.closest('.degreased-check');
   if(degreasedCheckbox){
     const job=degreasedCheckbox.dataset.job;
