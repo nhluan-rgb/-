@@ -615,6 +615,127 @@ body.mfg-oku-day::after{content:"";position:fixed;inset:0;z-index:9990;pointer-e
 .claim-info.claim-scroll::-webkit-scrollbar{width:6px}
 .claim-info.claim-scroll::-webkit-scrollbar-thumb{background:#50d8ff;border-radius:3px}
 </style>
+
+<style id="industrial-shipping-redesign">
+body.industrial-shipping{
+ --steel-edge:#76848e;--steel-text:#edf2f5;--steel-muted:#b5c1c9;
+ --steel-panel:linear-gradient(155deg,#39434c 0%,#242d35 45%,#171f26 100%);
+ background:#101820!important;background-image:repeating-linear-gradient(90deg,#ffffff02 0 1px,transparent 1px 5px)!important;
+}
+body.industrial-shipping .content{color:var(--steel-text)}
+body.industrial-shipping .top{background:linear-gradient(#38444e,#202b34)!important;border-bottom:3px solid #778590!important;color:#f0f4f6!important;box-shadow:0 4px 0 #080d12!important}
+body.industrial-shipping .top h1{color:#f5f7f8!important;text-shadow:0 2px 0 #000!important}
+body.industrial-shipping .top p{color:#b8c6cf!important}
+body.industrial-shipping .ship-summary{padding:12px!important;background:#1b252d!important;border:2px solid #5d707d!important;border-radius:4px!important;box-shadow:inset 0 1px 0 #ffffff33,0 4px 0 #080e13!important}
+body.industrial-shipping .ship-card{
+ position:relative!important;border:2px solid #7a8c98!important;border-radius:3px!important;clip-path:none!important;
+ background:linear-gradient(155deg,#3b5363,#233a49 60%,#192a36)!important;color:#f4f6f8!important;
+ box-shadow:inset 0 1px 0 #ffffff44,inset 0 -3px 0 #0005,0 3px 0 #0c151d!important;
+ transform:none!important;animation:none!important;padding:20px!important;
+}
+body.industrial-shipping .ship-card::before{content:""!important;position:absolute!important;inset:7px!important;pointer-events:none!important;
+ background:radial-gradient(circle at 3px 3px,#e2e8ed 1px,#697a87 2px,#101820 3px,transparent 4px),radial-gradient(circle at calc(100% - 3px) 3px,#e2e8ed 1px,#697a87 2px,#101820 3px,transparent 4px),radial-gradient(circle at 3px calc(100% - 3px),#e2e8ed 1px,#697a87 2px,#101820 3px,transparent 4px),radial-gradient(circle at calc(100% - 3px) calc(100% - 3px),#e2e8ed 1px,#697a87 2px,#101820 3px,transparent 4px)!important;
+ border:0!important;box-shadow:none!important;transform:none!important;width:auto!important;height:auto!important}
+body.industrial-shipping .ship-card.ng{background:linear-gradient(150deg,#744b38,#483025)!important;border-color:#b18a71!important}
+body.industrial-shipping .ship-card.ng.ok{background:linear-gradient(150deg,#355d4d,#203e32)!important;border-color:#7caa91!important}
+body.industrial-shipping .ship-card.overdue{background:linear-gradient(150deg,#6d5029,#41321f)!important;border-color:#ae9059!important}
+body.industrial-shipping .ship-card.active{outline:2px solid #e3edf3!important;outline-offset:3px!important}
+body.industrial-shipping .ship-card .day{color:#f1f4f6!important;font-weight:1000!important;text-shadow:none!important}
+body.industrial-shipping .ship-card .ship-value{color:#fff!important;text-shadow:none!important;font-variant-numeric:tabular-nums!important}
+body.industrial-shipping .ship-card .ship-sub{color:#c8d5de!important;text-shadow:none!important}
+body.industrial-shipping .ship-card.active:after{border-radius:2px!important;background:#e6edf2!important;color:#142a39!important;border:1px solid white!important;text-shadow:none!important}
+body.industrial-shipping #ngGame .game-stage{background:#151e26!important;background-image:repeating-linear-gradient(90deg,#ffffff02 0 1px,transparent 1px 6px)!important;border:2px solid #647a89!important;border-radius:4px!important;box-shadow:inset 0 1px 0 #ffffff33,0 5px 0 #080e14!important}
+body.industrial-shipping #ngGame :is(.game-banner,.boss-status-card,.runner-world,.daily-process-targets,.bonus-campaign-panel,.manufacturing-card,.process-backlog-panel,.j-number-search,.monthly-achievement-calendar){
+ background:var(--steel-panel)!important;border:2px solid var(--steel-edge)!important;border-radius:4px!important;
+ box-shadow:inset 0 2px 0 #ffffff22,inset 0 -2px 0 #0006,0 4px 0 #0a1118!important;
+ color:var(--steel-text)!important;text-shadow:none!important;animation:none!important;
+}
+body.industrial-shipping #ngGame :is(.process-target-title,.boss-status-label,.runner-title,.j-search-title,.manufacturing-title,.bonus-title){
+ color:#f2f5f7!important;text-shadow:0 1px 0 #000!important;letter-spacing:.08em!important;
+ background:linear-gradient(#4a5661,#2d3943)!important;border-radius:2px!important;border-bottom:2px solid #87939c!important;
+}
+body.industrial-shipping #ngGame :is(.process-target-row,.mission-row,.runner-stage,.bonus-progress-row,.j-search-result-item){
+ border-radius:3px!important;background:linear-gradient(#35434e,#25343f)!important;
+ border:1px solid #70818d!important;box-shadow:inset 0 1px 0 #ffffff22,0 2px 0 #0c161d!important;color:#edf3f7!important;
+}
+body.industrial-shipping #ngGame :is(.process-target-time,.runner-label,.runner-count,.mission-name,.mission-count,.bonus-progress-head){color:#eef4f7!important;text-shadow:none!important}
+body.industrial-shipping #ngGame :is(.process-target-chip,.process-target-state,.mission-status,.boss-label){border-radius:3px!important;box-shadow:none!important;text-shadow:none!important}
+body.industrial-shipping #ngGame :is(.process-target-note,.boss-goal,.manufacturing-foot,.bonus-period){color:#c1cfd7!important;text-shadow:none!important}
+body.industrial-shipping #ngGame :is(.capacity-launch-button,.overtime-launch-button){
+ background:linear-gradient(150deg,#465e6e,#253b4a)!important;border:2px solid #8d9da8!important;border-radius:4px!important;
+ box-shadow:inset 0 2px 0 #ffffff33,0 4px 0 #0c1720!important;color:white!important;text-shadow:none!important;
+}
+body.industrial-shipping #ngGame .overtime-launch-button{background:linear-gradient(150deg,#705b39,#433823)!important;border-color:#ab956c!important}
+body.industrial-shipping #ngGame :is(.capacity-launch-icon,.runner-person,.runner-monster,.runner-worker-img,.runner-monster-img,.worker-char,.boss-face,.treasure){display:none!important}
+body.industrial-shipping #ngGame .j-search-key{
+ background:linear-gradient(#677783,#3a4a56)!important;border:1px solid #9aaab5!important;border-radius:3px!important;
+ color:#fff!important;box-shadow:inset 0 1px 0 #ffffff55,0 3px 0 #101c25!important;text-shadow:0 1px 0 #000!important;
+}
+body.industrial-shipping #ngGame .j-search-display{background:#101b24!important;color:#eff6fa!important;border:2px solid #6c8494!important;border-radius:3px!important;text-shadow:none!important}
+body.industrial-shipping #ngGame .game-banner-main{background:#1c2b36!important;border:1px solid #778b98!important;border-left:7px solid #bd9e62!important;border-radius:3px!important;color:#f5f1e7!important;text-shadow:none!important;box-shadow:inset 0 1px 0 #ffffff22!important}
+body.industrial-shipping #ngGame :is(.boss-hp-value,.boss-points,.manufacturing-value){color:#fff!important;text-shadow:none!important;font-variant-numeric:tabular-nums!important}
+body.industrial-shipping #ngGame :is(.boss-track,.mission-track,.bonus-progress-track){border-radius:2px!important;border-color:#5d707d!important;box-shadow:inset 0 2px 4px #0009!important}
+body.industrial-shipping #ngGame :is(.boss-fill,.mission-fill){border-radius:0!important;background:linear-gradient(#94b8c8,#466f83)!important;box-shadow:none!important}
+body.industrial-shipping #ngGame .game-clock,
+body.industrial-shipping #ngGame .boss-status-card .boss-mission-slot .game-clock.visual-hud-clock{
+ position:relative!important;background:linear-gradient(145deg,#10191f,#060d12)!important;border:4px solid #8e9ca7!important;
+ border-radius:4px!important;outline:2px solid #24323d!important;outline-offset:2px!important;
+ box-shadow:inset 0 0 0 3px #273842,inset 0 6px 18px #000,0 5px 0 #080e13!important;
+ display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:7px!important;
+ padding:18px 14px!important;animation:none!important;clip-path:none!important;overflow:hidden!important;
+}
+body.industrial-shipping #ngGame .game-clock::before{content:"KYUSHU FACTORY / TIME CONTROL"!important;display:block!important;position:static!important;
+ color:#9baebc!important;font:700 11px/1.2 Consolas,monospace!important;letter-spacing:.14em!important;background:none!important;border:0!important;box-shadow:none!important}
+body.industrial-shipping #ngGame .game-clock::after{content:""!important;position:absolute!important;inset:7px!important;pointer-events:none!important;border:1px solid #425763!important;border-radius:1px!important;background:none!important;box-shadow:none!important}
+body.industrial-shipping #ngGame .game-clock .analog-clock{display:none!important}
+body.industrial-shipping #ngGame .game-clock #gameClock,
+body.industrial-shipping #ngGame .boss-status-card .boss-mission-slot .game-clock.visual-hud-clock #gameClock{
+ display:block!important;font-family:Consolas,"Courier New",monospace!important;font-size:clamp(38px,4vw,68px)!important;
+ font-weight:900!important;font-variant-numeric:tabular-nums!important;letter-spacing:.025em!important;line-height:1.05!important;
+ color:#edf5fa!important;-webkit-text-fill-color:#edf5fa!important;text-shadow:0 2px 0 #000!important;
+ background:none!important;filter:none!important;animation:none!important;margin:0!important;
+}
+body.industrial-shipping #ngGame .game-clock small{display:block!important;color:#c4d0d9!important;font-size:15px!important;font-weight:800!important;text-shadow:none!important;line-height:1.3!important}
+body.industrial-shipping #ngGame .game-clock small:first-child{font-size:12px!important;letter-spacing:.2em!important;color:#a1b3c1!important}
+body.industrial-shipping .panel.work{background:#1c2933!important;border:2px solid #697f8d!important;border-radius:4px!important;box-shadow:0 4px 0 #0a1218!important}
+body.industrial-shipping .panel.work .panel-head{background:linear-gradient(#425462,#293e4d)!important;color:#fff!important;border-bottom:2px solid #8395a0!important}
+body.industrial-shipping .panel.work .filters{background:#243542!important;border-color:#536e80!important}
+body.industrial-shipping :is(.btn,.quick button){border-radius:3px!important}
+body.industrial-shipping .quick button{background:linear-gradient(#586c7c,#344b5c)!important;color:white!important;border:1px solid #8c9fab!important;box-shadow:0 2px 0 #0d202e!important}
+body.industrial-shipping .quick button.active{background:#a9874d!important;border-color:#d3bb8d!important;color:#fff!important}
+body.industrial-shipping .panel.work th{background:#314b5e!important;color:#edf5fa!important;border-bottom:2px solid #91a4b1!important}
+body.industrial-shipping .footer-note{color:#b8cad5!important;border-color:#536a7b!important}
+@media(max-width:760px){body.industrial-shipping #ngGame .game-clock #gameClock{font-size:42px!important}}
+</style>
+
+
+<style id="painting-style-clock">
+html body.industrial-shipping #ngGame .game-clock,
+html body.industrial-shipping #ngGame .boss-status-card .boss-mission-slot .game-clock.visual-hud-clock{
+ background:#081923!important;border:1px solid #304956!important;border-radius:4px!important;outline:0!important;
+ box-shadow:none!important;padding:20px 16px!important;gap:0!important;min-height:230px!important;
+}
+html body.industrial-shipping #ngGame .game-clock::before,
+html body.industrial-shipping #ngGame .game-clock::after,
+html body.industrial-shipping #ngGame .game-clock small:first-child,
+html body.industrial-shipping #ngGame .game-clock .analog-clock{display:none!important}
+html body.industrial-shipping #ngGame .game-clock #gameClock,
+html body.industrial-shipping #ngGame .boss-status-card .boss-mission-slot .game-clock.visual-hud-clock #gameClock{
+ font-family:"Arial","Yu Gothic","Meiryo",sans-serif!important;font-size:clamp(42px,4.6vw,76px)!important;
+ font-weight:1000!important;letter-spacing:-.025em!important;line-height:1.15!important;
+ color:#77edfa!important;-webkit-text-fill-color:#77edfa!important;text-shadow:0 0 16px #5de9ff55!important;
+ margin:0 0 28px!important;font-variant-numeric:tabular-nums!important;
+}
+html body.industrial-shipping #ngGame .game-clock #gameDate{
+ display:block!important;color:#ffd03d!important;font-size:25px!important;font-weight:900!important;
+ line-height:1.3!important;letter-spacing:0!important;margin:0!important;text-shadow:none!important;
+}
+html body.industrial-shipping #ngGame .game-clock #gameWeekday{
+ display:block!important;color:#fff!important;font-size:32px!important;font-weight:1000!important;
+ line-height:1.25!important;letter-spacing:.15em!important;margin:0!important;text-shadow:none!important;
+}
+</style>
+
 </head>
 <body>
 <div class="app">
@@ -2332,9 +2453,10 @@ function updateGameClock(){
   if(!clock||!date)return;
   const now=new Date();
   clock.textContent=now.toLocaleTimeString('ja-JP',{hour12:false});
-  date.textContent=now.toLocaleDateString('ja-JP',{
-    year:'numeric',month:'2-digit',day:'2-digit',weekday:'short'
-  });
+  date.textContent=`${now.getFullYear()}年${now.getMonth()+1}月${now.getDate()}日`;
+  let weekday=document.getElementById('gameWeekday');
+  if(!weekday){weekday=document.createElement('span');weekday.id='gameWeekday';date.insertAdjacentElement('afterend',weekday);}
+  weekday.textContent=['日曜日','月曜日','火曜日','水曜日','木曜日','金曜日','土曜日'][now.getDay()];
   updateAnalogClock(now);
   updateClockAlertMode(clock.closest('.game-clock'));
   updateDailyProcessTargets();
@@ -3945,6 +4067,7 @@ currentChartLabel=chartLabels[shipFilter]||'全出荷日';
 const mainGrid=document.querySelector('.grid');
 if(mainGrid){
   mainGrid.classList.toggle('ng-layout',shipFilter==='today-ng');
+  document.body.classList.toggle('industrial-shipping',shipFilter==='today-ng');
   mainGrid.classList.toggle('standard-layout',shipFilter!=='today-ng');
 }let work=['CAD/CAM','切断','曲げ','溶接','塗装','組立','仕上','未着手'];let max=Math.max(...work.map(x=>chartCounts[x]||0),1);$('bars').innerHTML=work.map((x,i)=>`<div class="bar-row"><span>${x}</span><div class="track"><div class="fill" style="width:${(chartCounts[x]||0)/max*100}%;background:${['#F4C430','#F57C00','#EC6CB9','#E53935','#43A047','#7E57C2','#B0BEC5','#78909C'][i]}"></div></div><b>${fmt(chartCounts[x]||0)}</b></div>`).join('');let shipStat=k=>{let x=rows.filter(r=>r.shipDate===dates[k]);return`${fmt(x.length)}件（${fmt(x.reduce((a,r)=>a+r.qty,0))}点）`},todayDueRows=rows.filter(r=>r.due===dates.today),todayDeadlineEffectiveRows=todayDueRows.filter(r=>!String(r.status||'').includes('ｷｬﾝｾﾙ')&&!String(r.status||'').includes('キャンセル')),todayDeadlineDone=todayDeadlineEffectiveRows.filter(r=>r.status==='完成').length,todayDeadlineRate=todayDeadlineEffectiveRows.length?Math.round(todayDeadlineDone/todayDeadlineEffectiveRows.length*1000)/10:0,ng=rows.filter(r=>r.shipDate===dates.today&&r.status!=='完成'&&!r.status.includes('ｷｬﾝｾﾙ')&&!r.status.includes('キャンセル'));$('shipToday').textContent=`${fmt(todayDueRows.length)}件（${fmt(todayDueRows.reduce((a,r)=>a+r.qty,0))}点）`;$('shipTomorrow').textContent=shipStat('tomorrow');let overdueRows=rows.filter(isOverdueItem);$('shipOverdue').textContent=`${fmt(overdueRows.length)}件（${fmt(overdueRows.reduce((a,r)=>a+r.qty,0))}点）`;let sx=rows.filter(r=>r.due===specifiedShipDate);$('shipSpecified').textContent=`${fmt(sx.length)}件（${fmt(sx.reduce((a,r)=>a+r.qty,0))}点）`;
   $('shipNg').textContent=`${fmt(ng.length)}件（${fmt(ng.reduce((a,r)=>a+r.qty,0))}点）`;
