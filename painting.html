@@ -262,9 +262,9 @@ body:after{
 .procurement-info{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:86px;padding:7px 10px;border:2px solid currentColor;border-radius:6px;font-size:18px;font-weight:1000;white-space:nowrap;letter-spacing:.08em;box-shadow:0 3px 0 #23374655}
 .procurement-info:before{font-size:19px}
 .procurement-manufacturing{background:#ffe2e5;color:#c60020;border-color:#ed173a;box-shadow:0 3px 0 #9d0a20,0 0 10px #ff315055}
-.procurement-manufacturing:before{content:"🏭"}
+.procurement-manufacturing:before{content:""}
 .procurement-processing{background:#fff0ad;color:#854900;border-color:#f09a00;box-shadow:0 3px 0 #a86000,0 0 10px #ffb30055}
-.procurement-processing:before{content:"⚙"}
+.procurement-processing:before{content:""}
 .procurement-other{background:#e2f6ff;color:#075f89;border-color:#14a8d1}
 .procurement-other:before{content:"◆"}
 .paint-type-tabs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px;padding:12px;border:2px solid #39dfff;border-radius:10px;background:#05283fe8}
@@ -457,6 +457,39 @@ tbody tr:hover{background:#dff7ff!important}
 .process-card:disabled.active:after{
   display:none !important;
 }
+
+
+/* Industrial plates and restrained material row identification. */
+:root{--rust:#876654;--bake:#49667e;--other:#5d6b60}
+.paint-type-tabs{border-color:#56636d!important;border-radius:4px!important;background:#19242c!important;gap:14px!important}
+.paint-type-tab,.deadline-tab,.process-card{position:relative!important;border-radius:4px!important;transition:none!important;transform:none!important;text-shadow:0 1px 1px #0008!important}
+.paint-type-tab{--plate:#485762;background:linear-gradient(175deg,color-mix(in srgb,var(--plate) 78%,white),var(--plate) 42%,color-mix(in srgb,var(--plate) 72%,black))!important;border:2px solid #9aa7ae!important;box-shadow:inset 0 1px 1px #fff8,inset 0 -2px 3px #0007,0 4px 4px #0008!important;padding:18px 25px!important;min-height:110px!important;color:#fff!important}
+.paint-type-tab[data-paint-type="rust"]{--plate:#735347}
+.paint-type-tab[data-paint-type="bake"]{--plate:#36566e}
+.paint-type-tab[data-paint-type="varnish"]{--plate:#48594e;background:linear-gradient(175deg,#718076,#48594e 42%,#2c3930)!important;border-color:#9aa7ae!important;text-shadow:0 1px 1px #0008!important}
+.paint-type-tab:hover,.paint-type-tab.active,.paint-type-tab[data-paint-type="varnish"]:hover,.paint-type-tab[data-paint-type="varnish"].active{filter:brightness(1.1);transform:none!important;box-shadow:inset 0 1px 1px #fff8,inset 0 -2px 3px #0007,0 4px 4px #0008!important}
+.paint-type-tab.active{outline:2px solid #e2e7e9;outline-offset:2px}
+.paint-type-tab::before,.deadline-tab::before,.process-card::before{content:""!important;position:absolute!important;inset:7px!important;pointer-events:none!important;background:radial-gradient(circle at 4px 4px,#dce3e7 0 1px,#8b969c 2px,#303a40 3px,transparent 4px),radial-gradient(circle at calc(100% - 4px) 4px,#dce3e7 0 1px,#8b969c 2px,#303a40 3px,transparent 4px),radial-gradient(circle at 4px calc(100% - 4px),#dce3e7 0 1px,#8b969c 2px,#303a40 3px,transparent 4px),radial-gradient(circle at calc(100% - 4px) calc(100% - 4px),#dce3e7 0 1px,#8b969c 2px,#303a40 3px,transparent 4px)!important;border:0!important;box-shadow:none!important;transform:none!important;width:auto!important;height:auto!important;margin:0!important}
+.paint-type-tab.active:after,.paint-type-tab[data-paint-type="varnish"].active:after{background:#25333c!important;color:white!important;border:1px solid #c1cbd1!important;border-radius:2px!important}
+.deadline-tab{border-color:#8798a2!important;box-shadow:inset 0 1px 0 #fff9,0 3px 0 #22343e!important;padding:18px!important}
+.deadline-tab:hover,.deadline-tab.active{transform:none!important;box-shadow:inset 0 1px 0 #fff9,0 3px 0 #22343e!important}
+.process-card{border-color:color-mix(in srgb,var(--pc) 35%,#56636b)!important;box-shadow:inset 0 1px 0 #fff8,0 3px 0 #182a35!important;padding:16px!important}
+.process-card:hover,.process-card.active{transform:none!important;box-shadow:inset 0 1px 0 #fff8,0 3px 0 #182a35!important}
+.process-icon{display:none!important}
+.process-name{border-radius:2px!important;background:color-mix(in srgb,var(--pc) 40%,#30434d)!important}
+.process-card.zero:before{content:""!important}
+.process-card.zero .process-count{display:block!important;color:#e1e6e9!important}
+.logo{border-radius:3px!important;background:linear-gradient(#697780,#2c3a43)!important;box-shadow:inset 0 1px 1px #fff8,0 3px 0 #14212a!important}
+.top,.mission,.controls,.process-deck,.deadline-tabs{border-radius:4px!important;box-shadow:0 3px 0 #071821!important;border-color:#647c89!important}
+.current-process,.qty-cell b,.munsell,.rust-badge{box-shadow:inset 0 1px 0 #ffffff80,0 2px 2px #0003!important;text-shadow:none!important;border-radius:4px!important}
+tr.material-rust{--material-bg:#eee3db;--material-edge:#8b6752}
+tr.material-sus{--material-bg:#e0e9ef;--material-edge:#587b92}
+tr.material-zinc{--material-bg:#e3e9dd;--material-edge:#6f805a}
+tr.material-row:not(.done-row),tr.material-row:not(.done-row)>td{background:var(--material-bg)!important}
+tr.material-row:not(.done-row)>td.item-spec-cell{border-left:5px solid var(--material-edge)!important}
+tr.material-row:not(.done-row):hover>td{background:color-mix(in srgb,var(--material-bg) 88%,#b9c3ca)!important}
+.color-cell .munsell.material-label{display:flex!important;align-items:center!important;justify-content:center!important;min-height:66px!important;padding:10px 16px!important;width:100%!important;font-size:29px!important;font-weight:1000!important;line-height:1.15!important;letter-spacing:.04em!important;white-space:nowrap!important;border:2px solid var(--material-edge)!important;background:var(--material-bg)!important;color:#172e3c!important;text-shadow:none!important;box-shadow:inset 0 1px 0 #fff,0 2px 3px #0002!important}
+@media(max-width:700px){.color-cell .munsell.material-label{font-size:23px!important}.paint-type-tab{padding:15px!important}}
 
 </style>
 <style id="painting-command-v2">
@@ -1503,14 +1536,14 @@ body,
 <body>
 <div class="app">
   <header class="top">
-    <div class="title"><div class="logo">🎨</div><div><h1>塗装工程</h1><p>PAINTING PROCESS CONTROL</p></div></div>
+    <div class="title"><div class="logo">塗</div><div><h1>塗装工程</h1><p>PAINTING PROCESS CONTROL</p></div></div>
     <div class="actions"><a class="btn" href="index.html">← ホームへ戻る</a><button class="btn" id="reload">CSV更新</button></div>
   </header>
-  <section class="mission"><b>🔥 色と品質に、九州工場の誇りを込めよう！</b><span id="missionText">塗装工程を読み込んでいます。</span></section>
+  <section class="mission"><b> 色と品質に、九州工場の誇りを込めよう！</b><span id="missionText">塗装工程を読み込んでいます。</span></section>
   <section class="paint-type-tabs" aria-label="塗装種別">
-    <button class="paint-type-tab" data-paint-type="rust" style="--type-color:#ff684d">🛡 錆止め<small id="rustModeCount">0件・0点</small></button>
-    <button class="paint-type-tab active" data-paint-type="bake" style="--type-color:#b18aff">🔥 焼付<small id="bakeModeCount">0件・0点</small></button>
-    <button class="paint-type-tab" data-paint-type="varnish" style="--type-color:#ffffff">🖌️ ワニス<small id="varnishModeCount">0件・0点</small></button>
+    <button class="paint-type-tab" data-paint-type="rust" style="--type-color:#ff684d"> 錆止め<small id="rustModeCount">0件・0点</small></button>
+    <button class="paint-type-tab active" data-paint-type="bake" style="--type-color:#b18aff"> 焼付<small id="bakeModeCount">0件・0点</small></button>
+    <button class="paint-type-tab" data-paint-type="varnish" style="--type-color:#ffffff"> ワニス<small id="varnishModeCount">0件・0点</small></button>
   </section>
   <section class="deadline-tabs">
     <button class="deadline-tab" data-deadline="tomorrow"><span class="tab-name">明日期限</span><span class="tab-date" id="tomorrowDate">----/--/--</span><span class="tab-count" id="tomorrowCount">0件</span><span class="tab-points" id="tomorrowPoints">0点</span></button>
@@ -1533,14 +1566,14 @@ body,
     <button class="process-card" data-process="未着手" style="--pc:#78909c"><span class="process-name">未着手</span><span class="process-count">0件</span><span class="process-icon">○</span></button>
     <button class="process-card" data-process="CAD/CAM" style="--pc:#f4c430"><span class="process-name">CAD/CAM</span><span class="process-count">0件</span><span class="process-icon">▣</span></button>
     <button class="process-card" data-process="切断" style="--pc:#f57c00"><span class="process-name">切断</span><span class="process-count">0件</span><span class="process-icon">◉</span></button>
-    <button class="process-card" data-process="曲げ" style="--pc:#ec6cb9"><span class="process-name">曲げ</span><span class="process-count">0件</span><span class="process-icon">↪</span></button>
-    <button class="process-card" data-process="溶接" style="--pc:#e53935"><span class="process-name">溶接</span><span class="process-count">0件</span><span class="process-icon">⚡</span></button>
+    <button class="process-card" data-process="曲げ" style="--pc:#ec6cb9"><span class="process-name">曲げ</span><span class="process-count">0件</span><span class="process-icon"></span></button>
+    <button class="process-card" data-process="溶接" style="--pc:#e53935"><span class="process-name">溶接</span><span class="process-count">0件</span><span class="process-icon"></span></button>
     <button class="process-card" data-process="仕上" style="--pc:#90a4ae"><span class="process-name">仕上</span><span class="process-count">0件</span><span class="process-icon">✦</span></button>
     <button class="process-card" data-process="塗装" style="--pc:#43a047"><span class="process-name">塗装</span><span class="process-count">0件</span><span class="process-icon">▥</span></button>
   </section>
   <main class="groups">
-    <section class="group" style="--group:var(--rust)"><header class="group-head"><h2>🛡 錆止め</h2><div class="group-filter-banner job-search-box" id="rustFilterBanner"><label for="rustJobSearch">J番号検索</label><input id="rustJobSearch" class="job-search-input" type="search" placeholder="J番号を入力すると下の表を絞り込み" autocomplete="off"></div><strong id="rustHead">0件・0点</strong></header><div class="group-body"><div class="table-wrap" id="rustTable"></div></div></section>
-    <section class="group" id="bakeGroup" style="--group:var(--bake)"><header class="group-head"><h2 id="bakeGroupTitle">🔥 焼付</h2><div class="group-filter-banner job-search-box" id="bakeFilterBanner"><label for="bakeJobSearch">J番号検索</label><input id="bakeJobSearch" class="job-search-input" type="search" placeholder="J番号を入力すると下の表を絞り込み" autocomplete="off"><button type="button" class="confirm-undo" id="confirmUndo"></button></div><strong id="bakeHead">0件・0点</strong></header><div class="group-body"><div class="color-summary" id="bakeColors"></div><div class="table-wrap" id="bakeTable"></div></div></section>
+    <section class="group" style="--group:var(--rust)"><header class="group-head"><h2> 錆止め</h2><div class="group-filter-banner job-search-box" id="rustFilterBanner"><label for="rustJobSearch">J番号検索</label><input id="rustJobSearch" class="job-search-input" type="search" placeholder="J番号を入力すると下の表を絞り込み" autocomplete="off"></div><strong id="rustHead">0件・0点</strong></header><div class="group-body"><div class="table-wrap" id="rustTable"></div></div></section>
+    <section class="group" id="bakeGroup" style="--group:var(--bake)"><header class="group-head"><h2 id="bakeGroupTitle"> 焼付</h2><div class="group-filter-banner job-search-box" id="bakeFilterBanner"><label for="bakeJobSearch">J番号検索</label><input id="bakeJobSearch" class="job-search-input" type="search" placeholder="J番号を入力すると下の表を絞り込み" autocomplete="off"><button type="button" class="confirm-undo" id="confirmUndo"></button></div><strong id="bakeHead">0件・0点</strong></header><div class="group-body"><div class="color-summary" id="bakeColors"></div><div class="table-wrap" id="bakeTable"></div></div></section>
   </main>
   <section class="other"><h2>その他の塗装対象 <span id="otherHead">0件・0点</span></h2><div class="table-wrap" id="otherTable"></div></section>
   <div class="foot">※ 錆止め・焼付の指定、または色・マンセル値が登録されている製造指示のみ塗装対象に含みます。いずれも登録されていない指示は対象外です。画面の色は近似表示のため、最終確認には正式な色見本を使用してください。</div>
@@ -1768,11 +1801,21 @@ function rustBadge(r){
   if(paintTypeFilter==='rust')return '';
   return /さび止め|錆止め|サビ止め|防錆/.test(`${r['品名']||''} ${r['規格']||''}`.normalize('NFKC'))?'<b class="rust-badge">錆止め</b>':'';
 }
+
+function materialCategory(row){
+  const name=String(row['品名']||'').normalize('NFKC').toUpperCase();
+  const spec=String(row['規格']||'').normalize('NFKC');
+  if(typeOf(row)==='rust'||/さび止め|錆止め|サビ止め|防錆/.test(name+' '+spec))return {key:'rust',label:'錆止め'};
+  if(name.includes('SUS'))return {key:'sus',label:'SUS'};
+  if(name.includes('ZN'))return {key:'zinc',label:'ドブ漬け'};
+  return null;
+}
+
 function table(rows,showColor=true,showDegreased=false,confirmMode=false){
   if(!rows.length)return '<div class="empty">対象データはありません</div>';
   const degreasedHead=showDegreased?'<th class="degreased-col">塗装済</th>':'';
   const colorHead=showColor?`<th class="color-cell">${confirmMode?'該当条件':'マンセル値'}</th>`:'';
-  return `<table class="${showDegreased?'bake-data-table':''}${confirmMode?' confirm-mode':''}"><thead><tr><th class="check-col completion-col">${confirmMode?'確認':'完了'}</th>${degreasedHead}<th class="job-id-cell">J番号</th><th>品番・品名・規格</th><th>サイズ</th>${colorHead}<th class="qty-cell">数量</th><th class="process-cell">現在工程</th><th class="procurement-cell">調達情報</th><th>製造期限</th><th>出荷日</th><th>担当者</th></tr></thead><tbody>${[...rows].sort(compareJRows).slice(0,300).map(r=>{const color=cleanColor(r['色']),job=shortJNumber(r['製造指示番号']),done=completedJobs.has(job),degreased=degreasedJobs.has(job),process=String(r['進捗']||'未着手'),procurement=r['調達情報']||r['調達状況']||r['調達']||r['手配状況']||(process==='調達'?'調達中':'-');const degreasedCell=showDegreased?`<td class="degreased-col"><input class="degreased-check" type="checkbox" data-job="${esc(job)}" ${degreased?'checked':''} aria-label="${esc(job)} 塗装済"><span class="degreased-mark">${degreased?'済':'未'}</span></td>`:'';const colorCell=showColor?(confirmMode?`<td class="color-cell">${confirmBadges(r)}</td>`:`<td class="color-cell"><span class="munsell"><i style="background:${munsellColor(color)}"></i>${esc(color||'未登録')}</span></td>`):'';const ckey=confirmKey(r),firstCell=confirmMode?`<td class="check-col completion-col"><input class="confirm-check" type="checkbox" data-key="${esc(ckey)}" aria-label="${esc(job)} 確認済"></td>`:`<td class="check-col completion-col"><input class="job-check" type="checkbox" data-job="${esc(job)}" ${done?'checked':''} aria-label="${esc(job)} 完了"></td>`;return `<tr class="${done&&!confirmMode?'done-row ':''}${degreased?'degreased-row':''}" data-job-row="${esc(job)}">${firstCell}${degreasedCell}<td class="id job-id-cell">${esc(job)}</td><td class="item-spec-cell"><div class="part-code"><small>品番</small><strong>${esc(r['品番']||'未登録')}</strong></div><div class="item-name"><small>品名</small><span>${esc(r['品名']||'未登録')}</span></div><div class="spec-text"><small>規格</small>${rustBadge(r)}<span>${esc(r['規格']||'未登録')}</span></div></td><td class="size-cell">${sizeHtml(r)}</td>${colorCell}<td class="qty-cell"><b>${fmt(r['数量'])}点</b></td><td class="process-cell"><b class="current-process" style="--process-color:${processColor(process)}">${esc(process)}</b></td><td class="procurement-cell">${procurementBadge(procurement)}</td><td>${esc(r['製造期限'])}</td><td><b>${esc(r['出荷日']||'未設定')}</b></td><td>${esc(r['担当者']||'未設定')}</td></tr>`}).join('')}</tbody></table>`;
+  return `<table class="${showDegreased?'bake-data-table':''}${confirmMode?' confirm-mode':''}"><thead><tr><th class="check-col completion-col">${confirmMode?'確認':'完了'}</th>${degreasedHead}<th class="job-id-cell">J番号</th><th>品番・品名・規格</th><th>サイズ</th>${colorHead}<th class="qty-cell">数量</th><th class="process-cell">現在工程</th><th class="procurement-cell">調達情報</th><th>製造期限</th><th>出荷日</th><th>担当者</th></tr></thead><tbody>${[...rows].sort(compareJRows).slice(0,300).map(r=>{const material=materialCategory(r),color=cleanColor(r['色']),missingColor=!color||color==='未登録',materialLabel=missingColor&&material?material.label:null,job=shortJNumber(r['製造指示番号']),done=completedJobs.has(job),degreased=degreasedJobs.has(job),process=String(r['進捗']||'未着手'),procurement=r['調達情報']||r['調達状況']||r['調達']||r['手配状況']||(process==='調達'?'調達中':'-');const degreasedCell=showDegreased?`<td class="degreased-col"><input class="degreased-check" type="checkbox" data-job="${esc(job)}" ${degreased?'checked':''} aria-label="${esc(job)} 塗装済"><span class="degreased-mark">${degreased?'済':'未'}</span></td>`:'';const colorCell=showColor?(confirmMode?`<td class="color-cell">${confirmBadges(r)}</td>`:`<td class="color-cell"><span class="munsell ${materialLabel?'material-label material-label-'+material.key:''}">${materialLabel?'':`<i style="background:${munsellColor(color)}"></i>`}${esc(materialLabel||color||'未登録')}</span></td>`):'';const ckey=confirmKey(r),firstCell=confirmMode?`<td class="check-col completion-col"><input class="confirm-check" type="checkbox" data-key="${esc(ckey)}" aria-label="${esc(job)} 確認済"></td>`:`<td class="check-col completion-col"><input class="job-check" type="checkbox" data-job="${esc(job)}" ${done?'checked':''} aria-label="${esc(job)} 完了"></td>`;return `<tr class="${material?'material-row material-'+material.key+' ':''}${done&&!confirmMode?'done-row ':''}${degreased?'degreased-row':''}" data-job-row="${esc(job)}">${firstCell}${degreasedCell}<td class="id job-id-cell">${esc(job)}</td><td class="item-spec-cell"><div class="part-code"><small>品番</small><strong>${esc(r['品番']||'未登録')}</strong></div><div class="item-name"><small>品名</small><span>${esc(r['品名']||'未登録')}</span></div><div class="spec-text"><small>規格</small>${rustBadge(r)}<span>${esc(r['規格']||'未登録')}</span></div></td><td class="size-cell">${sizeHtml(r)}</td>${colorCell}<td class="qty-cell"><b>${fmt(r['数量'])}点</b></td><td class="process-cell"><b class="current-process" style="--process-color:${processColor(process)}">${esc(process)}</b></td><td class="procurement-cell">${procurementBadge(procurement)}</td><td>${esc(r['製造期限'])}</td><td><b>${esc(r['出荷日']||'未設定')}</b></td><td>${esc(r['担当者']||'未設定')}</td></tr>`}).join('')}</tbody></table>`;
 }
 function syncFullyDoneRow(row){
   if(!row?.closest('.bake-data-table'))return;
@@ -1842,10 +1885,10 @@ function render(){
   $('bakeTable').closest('.group').style.display=(paintTypeFilter==='bake'||isVarnish)?'block':'none';
   $('bakeGroup').classList.toggle('varnish-mode',isVarnish);
   $('bakeGroup').style.setProperty('--group',isVarnish?'#ffffff':'var(--bake)');
-  $('bakeGroupTitle').textContent=isVarnish?(confirmMode?'⚠ 要確認':'🖌️ ワニス'):'🔥 焼付';
+  $('bakeGroupTitle').textContent=isVarnish?(confirmMode?' 要確認':' ワニス'):' 焼付';
   {
     const dismissed=isVarnish?vSplit.partial.filter(r=>confirmedJobs.has(confirmKey(r))).length:0;
-    const undo=$('confirmUndo');undo.style.display=(confirmMode&&dismissed)?'inline-block':'none';undo.textContent=`↩ 確認済を元に戻す（${dismissed}件）`;
+    const undo=$('confirmUndo');undo.style.display=(confirmMode&&dismissed)?'inline-block':'none';undo.textContent=` 確認済を元に戻す（${dismissed}件）`;
   }
   $('otherTable').closest('.other').style.display='none';
   document.querySelector('.groups').style.gridTemplateColumns='1fr';
@@ -1899,7 +1942,7 @@ async function autoLoad(){
     const text=decodeCsvBuffer(await res.arrayBuffer());
     loadText(text);
   }catch(e){
-    $('missionText').textContent='⚠ '+(e?.message||'SCV.csvを読み込めませんでした。');
+    $('missionText').textContent=' '+(e?.message||'SCV.csvを読み込めませんでした。');
   }
 }
 function updateProcessClock(){
