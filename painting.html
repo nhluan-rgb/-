@@ -1490,6 +1490,13 @@ body,
 .deadline-tabs>.process-clock .clock-wd{display:block;margin-top:1cqh;color:#fff;font-size:min(11cqw,16cqh);font-weight:900;letter-spacing:.12em;line-height:1.1}
 .deadline-tabs>.process-clock .clock-wd.wd6{color:#6db8ff}
 .deadline-tabs>.process-clock .clock-wd.wd0{color:#ff6b6b}
+
+.confirm-mode .cf-badges{display:flex;flex-direction:column;gap:5px;align-items:center}
+.confirm-mode .cf-badge{margin:0;min-width:74px;text-align:center;font-size:14px;padding:4px 10px}
+.confirm-mode .completion-col:before{content:"確認"!important}
+.confirm-mode .color-cell:before{content:"該当条件"!important}
+.confirm-mode .confirm-check{width:30px;height:30px;accent-color:#e08a00;cursor:pointer}
+.job-search-box .confirm-undo{margin-left:10px;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -1509,6 +1516,7 @@ body,
     <button class="deadline-tab" data-deadline="day2"><span class="tab-name">明後日期限</span><span class="tab-date" id="day2Date">----/--/--</span><span class="tab-count" id="day2Count">0件</span><span class="tab-points" id="day2Points">0点</span></button>
     <button class="deadline-tab" data-deadline="yesterdayOrders"><span class="tab-name">昨日受注（焼付のみ）</span><span class="tab-date" id="yesterdayOrdersDate">----/--/--</span><span class="tab-count" id="yesterdayOrdersCount">0件</span><span class="tab-points" id="yesterdayOrdersPoints">0点</span></button>
     <button class="deadline-tab type-hidden" data-deadline="rust10Days"><span class="tab-name">10日間分期限（架台・錆止め）</span><span class="tab-date tab-date-range" id="rust10DaysDate">----/--/-- ～ ----/--/--</span><span class="tab-count" id="rust10DaysCount">0件</span><span class="tab-points" id="rust10DaysPoints">0点</span></button>
+    <button class="deadline-tab type-hidden" data-deadline="confirm"><span class="tab-name">要確認</span><span class="tab-date">全期間</span><span class="tab-count" id="confirmCount">0件</span><span class="tab-points" id="confirmPoints">0点</span></button>
     <button class="deadline-tab critical active" data-deadline="critical"><span class="tab-name">期限切れ</span><span class="tab-date" id="criticalDate">～ ----/--/--</span><span class="tab-count" id="criticalCount">0件</span><span class="tab-points" id="criticalPoints">0点</span></button>
     <div class="deadline-tab" data-deadline="specified"><span class="tab-name">指定日製造期限</span><span class="tab-count" id="specifiedCount">0件</span><span class="tab-points" id="specifiedPoints">0点</span><input id="specifiedDate" type="date"></div>
     <div class="process-clock" aria-label="現在時刻"><span class="clock-name">現在時刻</span><strong class="clock-time" id="processClockTime">--:--</strong><small class="clock-date" id="processClockDate">----/--/--</small></div>
@@ -1529,13 +1537,9 @@ body,
     <button class="process-card" data-process="仕上" style="--pc:#90a4ae"><span class="process-name">仕上</span><span class="process-count">0件</span><span class="process-icon">✦</span></button>
     <button class="process-card" data-process="塗装" style="--pc:#43a047"><span class="process-name">塗装</span><span class="process-count">0件</span><span class="process-icon">▥</span></button>
   </section>
-  <section class="confirm-box" id="confirmBox" style="display:none">
-    <header class="confirm-head"><h2>⚠ 要確認</h2><div class="confirm-rule">ワニス条件（①品番の末尾=W ②品名に PB / PBトク ③規格に 内ワニス / ワニス）のうち、一部だけ該当したものです。確認したら左のチェックを入れると、この枠から消えます。</div><button type="button" class="confirm-undo" id="confirmUndo"></button><strong id="confirmHead">0件・0点</strong></header>
-    <div class="confirm-body" id="confirmTable"></div>
-  </section>
   <main class="groups">
     <section class="group" style="--group:var(--rust)"><header class="group-head"><h2>🛡 錆止め</h2><div class="group-filter-banner job-search-box" id="rustFilterBanner"><label for="rustJobSearch">J番号検索</label><input id="rustJobSearch" class="job-search-input" type="search" placeholder="J番号を入力すると下の表を絞り込み" autocomplete="off"></div><strong id="rustHead">0件・0点</strong></header><div class="group-body"><div class="table-wrap" id="rustTable"></div></div></section>
-    <section class="group" id="bakeGroup" style="--group:var(--bake)"><header class="group-head"><h2 id="bakeGroupTitle">🔥 焼付</h2><div class="group-filter-banner job-search-box" id="bakeFilterBanner"><label for="bakeJobSearch">J番号検索</label><input id="bakeJobSearch" class="job-search-input" type="search" placeholder="J番号を入力すると下の表を絞り込み" autocomplete="off"></div><strong id="bakeHead">0件・0点</strong></header><div class="group-body"><div class="color-summary" id="bakeColors"></div><div class="table-wrap" id="bakeTable"></div></div></section>
+    <section class="group" id="bakeGroup" style="--group:var(--bake)"><header class="group-head"><h2 id="bakeGroupTitle">🔥 焼付</h2><div class="group-filter-banner job-search-box" id="bakeFilterBanner"><label for="bakeJobSearch">J番号検索</label><input id="bakeJobSearch" class="job-search-input" type="search" placeholder="J番号を入力すると下の表を絞り込み" autocomplete="off"><button type="button" class="confirm-undo" id="confirmUndo"></button></div><strong id="bakeHead">0件・0点</strong></header><div class="group-body"><div class="color-summary" id="bakeColors"></div><div class="table-wrap" id="bakeTable"></div></div></section>
   </main>
   <section class="other"><h2>その他の塗装対象 <span id="otherHead">0件・0点</span></h2><div class="table-wrap" id="otherTable"></div></section>
   <div class="foot">※ 錆止め・焼付の指定、または色・マンセル値が登録されている製造指示のみ塗装対象に含みます。いずれも登録されていない指示は対象外です。画面の色は近似表示のため、最終確認には正式な色見本を使用してください。</div>
@@ -1563,16 +1567,24 @@ function varnishHits(r){
   return {code:norm(r['品番']).endsWith('W'),name:norm(r['品名']).includes('PB'),spec:/ワニス|VARNISH/.test(kata(r['規格']))};
 }
 function varnishSplit(){
+  // 3条件すべて→ワニス本表 / 2条件→要確認 / 1条件: 品番W・ワニスのみ要確認、PBのみは除外
   const main=[],partial=[];
   allActiveRows.forEach(r=>{
     const h=varnishHits(r),n=(h.code?1:0)+(h.name?1:0)+(h.spec?1:0);
     if(n===3){main.push(r);return}
-    if(n===0)return;
-    // ダクト等: 品番末尾Wだけ一致し、品名/規格が錆止めの指定 → 錆止め品なのでノイズとして除外
-    const rustOnly=h.code&&!h.name&&!h.spec&&/さび止め|錆止め|サビ止め|防錆|ｻﾋﾞ止め/.test(`${r['品名']||''} ${r['規格']||''}`.normalize('NFKC'));
-    if(!rustOnly)partial.push(r);
+    if(n===2){partial.push(r);return}
+    if(n===1){
+      if(h.name)return;
+      // ダクト等: 品番末尾Wだけ一致し、品名/規格が錆止めの指定 → 錆止め品なのでノイズとして除外
+      const rustOnly=h.code&&/さび止め|錆止め|サビ止め|防錆|ｻﾋﾞ止め/.test(`${r['品名']||''} ${r['規格']||''}`.normalize('NFKC'));
+      if(!rustOnly)partial.push(r);
+    }
   });
   return {main,partial};
+}
+function confirmBadges(r){
+  const h=varnishHits(r),b=(on,label)=>`<span class="cf-badge ${on?'on':'off'}">${label}</span>`;
+  return `<div class="cf-badges">${b(h.code,'品番W')}${b(h.name,'PB')}${b(h.spec,'ワニス')}</div>`;
 }
 function confirmTable(rows){
   if(!rows.length)return '<div class="empty">要確認の対象はありません</div>';
@@ -1649,6 +1661,7 @@ function isRackRust(row){
 function rowsForDeadline(rows,key){
   const today=localDate(0),dates={tomorrow:nextBusinessDate(1),day2:nextBusinessDate(2),specified:specifiedDate};
   const dueOf=r=>String(r['製造期限']||'').trim().replaceAll('/','-');
+  if(key==='confirm')return rows;
   if(key==='yesterdayOrders'){const target=previousBusinessDate();return rows.filter(r=>(paintTypeFilter==='varnish'||typeOf(r)==='bake')&&orderDateOf(r)===target)}
   if(key==='rust10Days'){const range=businessDayRange(10);return rows.filter(r=>isRackRust(r)&&normalizedDate(r['製造期限'])>=range.start&&normalizedDate(r['製造期限'])<=range.end)}
   if(key==='critical')return rows.filter(r=>dueOf(r)&&dueOf(r)<=today);
@@ -1749,11 +1762,11 @@ function procurementBadge(value){
   const kind=/製造/.test(text)?'manufacturing':/加工/.test(text)?'processing':'other';
   return `<strong class="procurement-info procurement-${kind}">${esc(text)}</strong>`;
 }
-function table(rows,showColor=true,showDegreased=false){
+function table(rows,showColor=true,showDegreased=false,confirmMode=false){
   if(!rows.length)return '<div class="empty">対象データはありません</div>';
   const degreasedHead=showDegreased?'<th class="degreased-col">脱脂済</th>':'';
-  const colorHead=showColor?'<th class="color-cell">マンセル値</th>':'';
-  return `<table class="${showDegreased?'bake-data-table':''}"><thead><tr><th class="check-col completion-col">完了</th>${degreasedHead}<th class="job-id-cell">J番号</th><th>品番・品名・規格</th><th>サイズ</th>${colorHead}<th class="qty-cell">数量</th><th class="process-cell">現在工程</th><th class="procurement-cell">調達情報</th><th>製造期限</th><th>出荷日</th><th>担当者</th></tr></thead><tbody>${[...rows].sort(compareJRows).slice(0,300).map(r=>{const color=cleanColor(r['色']),job=shortJNumber(r['製造指示番号']),done=completedJobs.has(job),degreased=degreasedJobs.has(job),process=String(r['進捗']||'未着手'),procurement=r['調達情報']||r['調達状況']||r['調達']||r['手配状況']||(process==='調達'?'調達中':'-');const degreasedCell=showDegreased?`<td class="degreased-col"><input class="degreased-check" type="checkbox" data-job="${esc(job)}" ${degreased?'checked':''} aria-label="${esc(job)} 脱脂済"><span class="degreased-mark">${degreased?'済':'未'}</span></td>`:'';const colorCell=showColor?`<td class="color-cell"><span class="munsell"><i style="background:${munsellColor(color)}"></i>${esc(color||'未登録')}</span></td>`:'';return `<tr class="${done?'done-row ':''}${degreased?'degreased-row':''}" data-job-row="${esc(job)}"><td class="check-col completion-col"><input class="job-check" type="checkbox" data-job="${esc(job)}" ${done?'checked':''} aria-label="${esc(job)} 完了"></td>${degreasedCell}<td class="id job-id-cell">${esc(job)}</td><td class="item-spec-cell"><div class="part-code"><small>品番</small><strong>${esc(r['品番']||'未登録')}</strong></div><div class="item-name"><small>品名</small><span>${esc(r['品名']||'未登録')}</span></div><div class="spec-text"><small>規格</small><span>${esc(r['規格']||'未登録')}</span></div></td><td class="size-cell">${sizeHtml(r)}</td>${colorCell}<td class="qty-cell"><b>${fmt(r['数量'])}点</b></td><td class="process-cell"><b class="current-process" style="--process-color:${processColor(process)}">${esc(process)}</b></td><td class="procurement-cell">${procurementBadge(procurement)}</td><td>${esc(r['製造期限'])}</td><td><b>${esc(r['出荷日']||'未設定')}</b></td><td>${esc(r['担当者']||'未設定')}</td></tr>`}).join('')}</tbody></table>`;
+  const colorHead=showColor?`<th class="color-cell">${confirmMode?'該当条件':'マンセル値'}</th>`:'';
+  return `<table class="${showDegreased?'bake-data-table':''}${confirmMode?' confirm-mode':''}"><thead><tr><th class="check-col completion-col">${confirmMode?'確認':'完了'}</th>${degreasedHead}<th class="job-id-cell">J番号</th><th>品番・品名・規格</th><th>サイズ</th>${colorHead}<th class="qty-cell">数量</th><th class="process-cell">現在工程</th><th class="procurement-cell">調達情報</th><th>製造期限</th><th>出荷日</th><th>担当者</th></tr></thead><tbody>${[...rows].sort(compareJRows).slice(0,300).map(r=>{const color=cleanColor(r['色']),job=shortJNumber(r['製造指示番号']),done=completedJobs.has(job),degreased=degreasedJobs.has(job),process=String(r['進捗']||'未着手'),procurement=r['調達情報']||r['調達状況']||r['調達']||r['手配状況']||(process==='調達'?'調達中':'-');const degreasedCell=showDegreased?`<td class="degreased-col"><input class="degreased-check" type="checkbox" data-job="${esc(job)}" ${degreased?'checked':''} aria-label="${esc(job)} 脱脂済"><span class="degreased-mark">${degreased?'済':'未'}</span></td>`:'';const colorCell=showColor?(confirmMode?`<td class="color-cell">${confirmBadges(r)}</td>`:`<td class="color-cell"><span class="munsell"><i style="background:${munsellColor(color)}"></i>${esc(color||'未登録')}</span></td>`):'';const ckey=confirmKey(r),firstCell=confirmMode?`<td class="check-col completion-col"><input class="confirm-check" type="checkbox" data-key="${esc(ckey)}" aria-label="${esc(job)} 確認済"></td>`:`<td class="check-col completion-col"><input class="job-check" type="checkbox" data-job="${esc(job)}" ${done?'checked':''} aria-label="${esc(job)} 完了"></td>`;return `<tr class="${done&&!confirmMode?'done-row ':''}${degreased?'degreased-row':''}" data-job-row="${esc(job)}">${firstCell}${degreasedCell}<td class="id job-id-cell">${esc(job)}</td><td class="item-spec-cell"><div class="part-code"><small>品番</small><strong>${esc(r['品番']||'未登録')}</strong></div><div class="item-name"><small>品名</small><span>${esc(r['品名']||'未登録')}</span></div><div class="spec-text"><small>規格</small><span>${esc(r['規格']||'未登録')}</span></div></td><td class="size-cell">${sizeHtml(r)}</td>${colorCell}<td class="qty-cell"><b>${fmt(r['数量'])}点</b></td><td class="process-cell"><b class="current-process" style="--process-color:${processColor(process)}">${esc(process)}</b></td><td class="procurement-cell">${procurementBadge(procurement)}</td><td>${esc(r['製造期限'])}</td><td><b>${esc(r['出荷日']||'未設定')}</b></td><td>${esc(r['担当者']||'未設定')}</td></tr>`}).join('')}</tbody></table>`;
 }
 function syncFullyDoneRow(row){
   if(!row?.closest('.bake-data-table'))return;
@@ -1782,8 +1795,10 @@ function render(){
   updateDeadlineDateLabels();
   const isVarnish=paintTypeFilter==='varnish';
   const vSplit=isVarnish?varnishSplit():{main:[],partial:[]};
-  const typeRows=isVarnish?vSplit.main:paintRows.filter(r=>typeOf(r)===paintTypeFilter);
+  const baseRows=isVarnish?vSplit.main:paintRows.filter(r=>typeOf(r)===paintTypeFilter);
   const confirmPool=isVarnish?vSplit.partial.filter(r=>!confirmedJobs.has(confirmKey(r))):[];
+  const confirmMode=isVarnish&&deadlineFilter==='confirm';
+  const typeRows=confirmMode?confirmPool:baseRows;
   const deadlineRows=rowsForDeadline(typeRows,deadlineFilter);
   if(processFilter&&!deadlineRows.some(r=>String(r['進捗']||'').trim()===processFilter))processFilter='';
   const searchKey=jobSearch.normalize('NFKC').trim().toUpperCase().replace(/[\s-]/g,'');
@@ -1794,7 +1809,6 @@ function render(){
     return processMatches&&(!searchKey||jobKey.includes(searchKey));
   };
   const filtered=searchSource.filter(rowMatches);
-  const cfFiltered=isVarnish?(searchKey?confirmPool:rowsForDeadline(confirmPool,deadlineFilter)).filter(rowMatches):[];
   const rust=isVarnish?[]:filtered.filter(r=>typeOf(r)==='rust'),bakeAll=isVarnish?filtered:filtered.filter(r=>typeOf(r)==='bake'),other=isVarnish?[]:filtered.filter(r=>typeOf(r)==='other');
   const bake=!searchKey&&colorFilter?bakeAll.filter(r=>(cleanColor(r['色'])||'色未登録')===colorFilter):bakeAll;
   const set=(id,v)=>$(id).textContent=v;
@@ -1811,7 +1825,7 @@ function render(){
     set('varnishModeCount',`${fmt(allV.main.length)}件・${fmt(qty(allV.main))}点｜要確認 ${fmt(pending)}件`);
   }
   $('bakeColors').innerHTML=colorCards(bakeAll);
-  $('rustTable').innerHTML=deadlineFilter==='rust10Days'?groupedRackTable(rust):table(rust,false);$('bakeTable').innerHTML=table(bake,true,true);$('otherTable').innerHTML=table(other,true);
+  $('rustTable').innerHTML=deadlineFilter==='rust10Days'?groupedRackTable(rust):table(rust,false);$('bakeTable').innerHTML=table(bake,true,true,confirmMode);$('otherTable').innerHTML=table(other,true);
   document.querySelectorAll('.table-wrap table:not(.print-like-table)').forEach(dataTable=>dataTable.classList.add('paint-data-table'));
   document.querySelectorAll('.color-cell .munsell').forEach(sample=>{
     const swatch=sample.querySelector('i');
@@ -1822,27 +1836,24 @@ function render(){
   $('bakeTable').closest('.group').style.display=(paintTypeFilter==='bake'||isVarnish)?'block':'none';
   $('bakeGroup').classList.toggle('varnish-mode',isVarnish);
   $('bakeGroup').style.setProperty('--group',isVarnish?'#ffffff':'var(--bake)');
-  $('bakeGroupTitle').textContent=isVarnish?'🖌️ ワニス':'🔥 焼付';
-  $('confirmBox').style.display=isVarnish?'block':'none';
-  if(isVarnish){
-    const dismissed=vSplit.partial.filter(r=>confirmedJobs.has(confirmKey(r))).length;
-    set('confirmHead',`${fmt(cfFiltered.length)}件・${fmt(qty(cfFiltered))}点`);
-    $('confirmTable').innerHTML=confirmTable(cfFiltered);
-    const undo=$('confirmUndo');undo.style.display=dismissed?'inline-block':'none';undo.textContent=`↩ 確認済を元に戻す（${dismissed}件）`;
+  $('bakeGroupTitle').textContent=isVarnish?(confirmMode?'⚠ 要確認':'🖌️ ワニス'):'🔥 焼付';
+  {
+    const dismissed=isVarnish?vSplit.partial.filter(r=>confirmedJobs.has(confirmKey(r))).length:0;
+    const undo=$('confirmUndo');undo.style.display=(confirmMode&&dismissed)?'inline-block':'none';undo.textContent=`↩ 確認済を元に戻す（${dismissed}件）`;
   }
-  document.querySelector('[data-deadline="yesterdayOrders"] .tab-name').textContent=isVarnish?'昨日受注（ワニス）':'昨日受注（焼付のみ）';
   $('otherTable').closest('.other').style.display='none';
   document.querySelector('.groups').style.gridTemplateColumns='1fr';
-  const filterNames={tomorrow:'明日期限',day2:'明後日期限',yesterdayOrders:`昨日受注 ${previousBusinessDate().replaceAll('-','/')}（${isVarnish?'ワニス':'焼付のみ'}）`,rust10Days:'10日間分期限（架台・錆止め）',critical:'期限切れ',specified:`指定日 ${specifiedDate||'未選択'}`};
+  const filterNames={tomorrow:'明日期限',day2:'明後日期限',yesterdayOrders:`昨日受注 ${previousBusinessDate().replaceAll('-','/')}（${isVarnish?'ワニス':'焼付のみ'}）`,rust10Days:'10日間分期限（架台・錆止め）',critical:'期限切れ',confirm:'要確認（条件の一部のみ該当・全期間）',specified:`指定日 ${specifiedDate||'未選択'}`};
   const typeName=paintTypeFilter==='rust'?'錆止め':isVarnish?'ワニス':'焼付';
   document.querySelectorAll('.job-search-input').forEach(input=>{if(input.value!==jobSearch)input.value=jobSearch});
   $('missionText').textContent=colorFilter
     ? `${filterNames[deadlineFilter]}・色 ${colorFilter} を表示中：${typeName}${fmt(bake.length)}件・${fmt(qty(bake))}点です。`
     : `${typeName}専用表示：${filterNames[deadlineFilter]}は${fmt(filtered.length)}件・${fmt(qty(filtered))}点です。色・数量・期限を確認して確実に仕上げましょう！`;
-  [['tomorrow','tomorrow'],['day2','day2'],['yesterdayOrders','yesterdayOrders'],['rust10Days','rust10Days'],['critical','critical'],['specified','specified']].forEach(([key,id])=>{
-    const list=rowsForDeadline(typeRows,key),count=key==='rust10Days'?new Set(list.map(r=>baseJNumber(r['製造指示番号']))).size:list.length;$(`${id}Count`).textContent=`${fmt(count)}件`;$(`${id}Points`).textContent=`${fmt(qty(list))}点`;
+  [['tomorrow','tomorrow'],['day2','day2'],['yesterdayOrders','yesterdayOrders'],['confirm','confirm'],['rust10Days','rust10Days'],['critical','critical'],['specified','specified']].forEach(([key,id])=>{
+    const list=rowsForDeadline(key==='confirm'?confirmPool:baseRows,key),count=key==='rust10Days'?new Set(list.map(r=>baseJNumber(r['製造指示番号']))).size:list.length;$(`${id}Count`).textContent=`${fmt(count)}件`;$(`${id}Points`).textContent=`${fmt(qty(list))}点`;
   });
-  document.querySelector('[data-deadline="yesterdayOrders"]').classList.toggle('type-hidden',paintTypeFilter==='rust');
+  document.querySelector('[data-deadline="yesterdayOrders"]').classList.toggle('type-hidden',paintTypeFilter!=='bake');
+  document.querySelector('[data-deadline="confirm"]').classList.toggle('type-hidden',!isVarnish);
   document.querySelector('[data-deadline="rust10Days"]').classList.toggle('type-hidden',paintTypeFilter!=='rust');
   document.querySelectorAll('.paint-type-tab').forEach(tab=>tab.classList.toggle('active',tab.dataset.paintType===paintTypeFilter));
   document.querySelectorAll('.deadline-tab').forEach(tab=>tab.classList.toggle('active',tab.dataset.deadline===deadlineFilter));
@@ -1906,7 +1917,8 @@ document.querySelectorAll('.deadline-tab').forEach(tab=>tab.addEventListener('cl
 }));
 document.querySelectorAll('.paint-type-tab').forEach(tab=>tab.addEventListener('click',()=>{
   paintTypeFilter=tab.dataset.paintType;
-  if(paintTypeFilter==='rust'&&deadlineFilter==='yesterdayOrders')deadlineFilter='critical';
+  if(paintTypeFilter!=='bake'&&deadlineFilter==='yesterdayOrders')deadlineFilter='critical';
+  if(paintTypeFilter!=='varnish'&&deadlineFilter==='confirm')deadlineFilter='critical';
   if(paintTypeFilter!=='rust'&&deadlineFilter==='rust10Days')deadlineFilter='critical';
   processFilter='';
   colorFilter='';
