@@ -1567,11 +1567,11 @@ function varnishHits(r){
   return {code:norm(r['品番']).endsWith('W'),name:norm(r['品名']).includes('PB'),spec:/ワニス|VARNISH/.test(kata(r['規格']))};
 }
 function varnishSplit(){
-  // 3条件すべて→ワニス本表 / 2条件→要確認 / 1条件: 品番W・ワニスのみ要確認、PBのみは除外
+  // 規格にワニス(単独でも可)または3条件すべて→ワニス本表 / 品番W+PB→要確認 / 品番Wのみ→要確認 / PBのみ→除外
   const main=[],partial=[];
   allActiveRows.forEach(r=>{
     const h=varnishHits(r),n=(h.code?1:0)+(h.name?1:0)+(h.spec?1:0);
-    if(n===3){main.push(r);return}
+    if(h.spec||n===3){main.push(r);return}   // 規格にワニス → 1条件でもワニス本表
     if(n===2){partial.push(r);return}
     if(n===1){
       if(h.name)return;
