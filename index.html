@@ -607,6 +607,7 @@ body.mfg-oku-day::after{content:"";position:fixed;inset:0;z-index:9990;pointer-e
 .claim-numrow{display:flex;align-items:baseline;gap:4px;line-height:1}
 .claim-num{font-size:52px;font-weight:1000;line-height:1}
 .claim-unit{font-size:22px;font-weight:900}
+.claim-page{margin-top:4px;font-size:14px;font-weight:900;letter-spacing:.08em;opacity:.9}
 #ngMissionTickerSlot .claim-num{font-size:44px}
 #ngMissionTickerSlot .claim-label{font-size:15px}
 .claim-info{flex:1 1 0;min-width:0;display:flex;align-items:center;padding:2px 6px 2px 18px;border-left:3px solid #50d8ff;overflow:hidden;font-size:30px;font-weight:900;color:#fff;text-shadow:0 2px 3px rgba(0,30,55,.7)}
@@ -1824,7 +1825,8 @@ async function loadBonusProgress(){
     claimRemoteData={
       closingDate:/^\d{4}-\d{2}-\d{2}$/.test(rawClaimClosingDate)?rawClaimClosingDate:'',
       count:Math.max(0,Math.trunc(Number(claim.count)||0)),
-      info:String(claim.info||'').trim()
+      infos:(Array.isArray(claim.info)?claim.info:[claim.info])
+        .map(v=>String(v==null?'':v).trim()).filter(Boolean)
     };
     localStorage.setItem(`bonusProgress:${closingDate}`,JSON.stringify({
       east:bonusRemoteProgress.east,
@@ -2333,12 +2335,23 @@ function showManufacturingCelebration(level,key,amount,compare){
   activeManufacturingCelebration={key,close:closeCelebration};
 }
 
+/* クレーム情報が複数ある場合は CLAIM_ROTATE_MS ごとに1件ずつ切り替える */
+const CLAIM_ROTATE_MS=30000;
+let claimRotateIndex=0;
+function currentClaimInfo(){
+  const cycle=claimCycleInfo(new Date());
+  const applies=claimRemoteData&&claimRemoteData.closingDate===localDateKey(cycle.end);
+  const list=applies?(claimRemoteData.infos||[]):[];
+  if(!list.length)return {text:'',index:0,total:0};
+  const index=((claimRotateIndex%list.length)+list.length)%list.length;
+  return {text:list[index],index,total:list.length};
+}
 function currentClaimMissionText(){
   const cycle=claimCycleInfo(new Date());
   const closingKey=localDateKey(cycle.end);
   const applies=claimRemoteData&&claimRemoteData.closingDate===closingKey;
   const count=applies?claimRemoteData.count:0;
-  const info=applies?claimRemoteData.info:'';
+  const info=applies?currentClaimInfo().text:'';
   return `⚠ クレーム ${fmt(count)}回　｜　${info||'クレーム情報なし'}`;
 }
 
@@ -2346,12 +2359,13 @@ function currentClaimMissionText(){
 function claimMissionParts(){
   const cycle=claimCycleInfo(new Date());
   const applies=claimRemoteData&&claimRemoteData.closingDate===localDateKey(cycle.end);
-  return {count:applies?Number(claimRemoteData.count)||0:0,info:applies?String(claimRemoteData.info||''):''};
+  const cur=applies?currentClaimInfo():{text:'',index:0,total:0};
+  return {count:applies?Number(claimRemoteData.count)||0:0,info:cur.text,index:cur.index,total:cur.total};
 }
 function claimMissionHtml(){
   const p=claimMissionParts();
   const e=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  return `<span class="claim-card ${p.count>0?'has-claim':'zero-claim'}"><span class="claim-count"><span class="claim-label">⚠ クレーム</span><span class="claim-numrow"><b class="claim-num">${fmt(p.count)}</b><span class="claim-unit">回</span></span></span><span class="claim-sep">　｜　</span><span class="claim-info"><span class="claim-text">${e(p.info||'クレーム情報なし')}</span></span></span>`;
+  return `<span class="claim-card ${p.count>0?'has-claim':'zero-claim'}"><span class="claim-count"><span class="claim-label">⚠ クレーム</span><span class="claim-numrow"><b class="claim-num">${fmt(p.count)}</b><span class="claim-unit">回</span></span>${p.total>1?`<span class="claim-page">${p.index+1} / ${p.total}</span>`:''}</span><span class="claim-sep">　｜　</span><span class="claim-info"><span class="claim-text">${e(p.info||'クレーム情報なし')}</span></span></span>`;
 }
 function fitClaimInfo(info){
   const text=info.querySelector('.claim-text');
@@ -2375,6 +2389,12 @@ function setClaimMessage(element){
   setTimeout(fitAllClaimInfo,300);
 }
 window.addEventListener('resize',fitAllClaimInfo);
+setInterval(()=>{
+  if(claimRemoteData&&claimRemoteData.infos&&claimRemoteData.infos.length>1){
+    claimRotateIndex++;
+    refreshClaimMissionText();
+  }
+},CLAIM_ROTATE_MS);
 setInterval(fitAllClaimInfo,1500);
 function refreshClaimMissionText(){
   ['standardBannerMessage','gameBannerMessage'].forEach(id=>{
