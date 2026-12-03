@@ -2336,7 +2336,7 @@ function showManufacturingCelebration(level,key,amount,compare){
 }
 
 /* クレーム情報が複数ある場合は CLAIM_ROTATE_MS ごとに1件ずつ切り替える */
-const CLAIM_ROTATE_MS=30000;
+const CLAIM_ROTATE_MS=15000;
 let claimRotateIndex=0;
 function currentClaimInfo(){
   const cycle=claimCycleInfo(new Date());
