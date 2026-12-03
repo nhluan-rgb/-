@@ -2028,6 +2028,47 @@ document.addEventListener('click',event=>{
   $('bakeTable').scrollIntoView({behavior:'smooth',block:'start'});
 });
 
+/* 右クリックでマンセル値をコピー */
+(function(){
+  let toast,timer;
+  function showToast(text,ok){
+    if(!toast){
+      toast=document.createElement('div');
+      toast.style.cssText='position:fixed;left:50%;bottom:34px;transform:translateX(-50%);z-index:99999;padding:12px 22px;border-radius:10px;font:900 18px/1.3 sans-serif;color:#fff;box-shadow:0 6px 20px #0008;pointer-events:none;transition:opacity .2s';
+      document.body.appendChild(toast);
+    }
+    toast.style.background=ok?'#10a84f':'#c0392b';
+    toast.textContent=text;
+    toast.style.opacity='1';
+    clearTimeout(timer);
+    timer=setTimeout(()=>{toast.style.opacity='0'},1600);
+  }
+  function fallbackCopy(text){
+    const ta=document.createElement('textarea');
+    ta.value=text;ta.style.cssText='position:fixed;left:-9999px;top:0';
+    document.body.appendChild(ta);ta.select();
+    let ok=false;try{ok=document.execCommand('copy')}catch(e){}
+    ta.remove();return ok;
+  }
+  function copyText(text){
+    const done=ok=>showToast(ok?'コピーしました:'+text:'コピーできませんでした',ok);
+    if(navigator.clipboard&&window.isSecureContext){
+      navigator.clipboard.writeText(text).then(()=>done(true),()=>done(fallbackCopy(text)));
+    }else done(fallbackCopy(text));
+  }
+  document.addEventListener('contextmenu',event=>{
+    const chip=event.target.closest('.color-chip');
+    const cell=event.target.closest('.color-cell .munsell');
+    let text='';
+    if(chip)text=chip.dataset.color||'';
+    else if(cell&&!cell.classList.contains('material-label'))text=cell.textContent;
+    text=String(text).trim();
+    if(!text||text==='未登録')return;
+    event.preventDefault();
+    copyText(text);
+  });
+})();
+
 document.addEventListener('change',event=>{
   const confirmCheckbox=event.target.closest('.confirm-check');
   if(confirmCheckbox){
