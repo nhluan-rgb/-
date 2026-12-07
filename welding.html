@@ -9037,16 +9037,25 @@ function renderDeliveryCards(chartRows){
   }).join('')}</div></section>`;
 }
 
+// Device-local readiness override; source production status remains unchanged.
+const DIPPING_READY_KEY='welding:dipping-ready:v1';
+function loadDippingReadyIds(){
+  try{const saved=JSON.parse(localStorage.getItem(DIPPING_READY_KEY)||'[]');return new Set(Array.isArray(saved)?saved.map(String):[])}catch(_){return new Set()}
+}
+const dippingReadyIds=loadDippingReadyIds();
+function isDippingReady(row){return dippingReadyIds.has(String(row.id||'').trim())}
+function dippingProcess(row){return isDippingReady(row)?'外注':String(row.status||'未着手').normalize('NFKC').trim()||'未着手'}
+
 function renderHomeProcessControl(){
   const dates=getShipDates();
   const carry=nextWorkingDateKey(dates.today);
   const dippingRows=getDippingRows(rows,dates.today);
   const activeRows=dippingRows.filter(row=>!/ｷｬﾝｾﾙ|キャンセル/.test(String(row.status||'')));
-  const readyRows=activeRows.filter(row=>String(row.status||'').normalize('NFKC').trim()==='外注');
-  const regularRows=activeRows.filter(row=>String(row.status||'').normalize('NFKC').trim()!=='外注');
+  const readyRows=activeRows.filter(row=>dippingProcess(row)==='外注');
+  const regularRows=activeRows.filter(row=>dippingProcess(row)!=='外注');
   const processMap=new Map();
   regularRows.forEach(row=>{
-    const process=String(row.status||'未着手').trim()||'未着手';
+    const process=dippingProcess(row);
     const item=processMap.get(process)||{count:0,qty:0};
     item.count++;
     item.qty+=Number(row.qty)||0;
@@ -10151,7 +10160,7 @@ function renderDippingManagement(targetRows){
   activeRows.forEach(r=>{
     const product=classifyProductCategory(r)||'その他・要確認';
     const p=productMap.get(product)||{count:0,qty:0}; p.count++; p.qty+=Number(r.qty)||0; productMap.set(product,p);
-    const process=String(r.status||'未着手').trim()||'未着手';
+    const process=dippingProcess(r);
     const q=processMap.get(process)||{count:0,qty:0}; q.count++; q.qty+=Number(r.qty)||0; processMap.set(process,q);
   });
   const productColors={'ボックス':'#338cff','ダクト':'#35d6df','架台':'#ff9b3d','貫通枠':'#9b72ff','カバー':'#3ee59a','切板・金物':'#ffd43b','その他・要確認':'#ff6075'};
@@ -10168,6 +10177,25 @@ function renderDippingManagement(targetRows){
   }
 }
 
+document.addEventListener('change',event=>{
+  const check=event.target.closest('[data-dipping-ready]');
+  if(!check)return;
+  const id=String(check.dataset.dippingReady||'').trim();
+  if(!id)return;
+  const wasReady=dippingReadyIds.has(id);
+  if(check.checked)dippingReadyIds.add(id);else dippingReadyIds.delete(id);
+  try{localStorage.setItem(DIPPING_READY_KEY,JSON.stringify([...dippingReadyIds]))}
+  catch(_){if(wasReady)dippingReadyIds.add(id);else dippingReadyIds.delete(id);check.checked=wasReady;alert('保存できませんでした。ブラウザーの保存設定を確認してください。');return}
+  const popup=activeDippingPopup?{...activeDippingPopup}:null;
+  render();
+  if(popup)showDippingDetailPopup(popup.kind,popup.value);
+});
+
+function dippingSizeMarkup(row){
+  const sizes=String(row.size||'').split(/[×xｘ*＊]/i).map(v=>v.trim());
+  return `<div class="dip-size-grid">${['厚','縦','横','高'].map((label,i)=>`<span><small>${label}</small><b>${escapeHtml(sizes[i]||'—')}</b></span>`).join('<i>×</i>')}</div><div class="dip-dates"><span><small>製造期限</small><b>${escapeHtml(row.due||'未設定')}</b></span><span><small>出荷日</small><b>${escapeHtml(row.dispatchDate||'未設定')}</b></span></div>`;
+}
+
 function showDippingDetailPopup(kind,value){
   const dates=getShipDates();
   /* Popupも集計画面と同じ唯一のフィルターを再適用する。 */
@@ -10182,7 +10210,7 @@ function showDippingDetailPopup(kind,value){
     }
     if(isCancel(row))return false;
     if(kind==='product')return classifyProductCategory(row)===value;
-    return String(row.status||'未着手').trim()===value;
+    return dippingProcess(row)===value;
   });
   const totalQty=detailRows.reduce((sum,row)=>sum+(Number(row.qty)||0),0);
   const modal=document.getElementById('processModal');
@@ -10194,24 +10222,24 @@ function showDippingDetailPopup(kind,value){
     <header class="process-backlog-header">
       <div>
         <div class="process-backlog-kicker">ドブ漬け管理・${kind==='product'?'製品種類':kind==='process'?'工程':kind==='warning'?'要確認':'キャンセル'}</div>
-        <div class="process-backlog-title">${escapeHtml(value)}</div>
+        <div class="process-backlog-title">${escapeHtml(kind==='process'&&value==='外注'?'持ち込み待機中':value)}</div>
         <div class="process-backlog-summary">${fmt(detailRows.length)}件 ／ ${fmt(totalQty)}点</div>
       </div>
       <button type="button" class="process-backlog-close" data-process-close>× 閉じる</button>
     </header>
-    <section class="process-popup-section">
+    <section class="process-popup-section dip-paint-style">
       <div class="process-popup-section-head">製造指示一覧</div>
-      <div class="process-backlog-table-wrap"><table class="process-backlog-table">
-        <thead><tr><th>製造指示番号</th><th>品番・品名 / 規格</th><th>数量</th><th>工程</th><th class="dipping-product-type-head">製品種類</th><th>サイズ</th><th>出荷日</th><th>担当者</th></tr></thead>
+      <div class="process-backlog-table-wrap"><table class="process-backlog-table dip-paint-table">
+        <thead><tr><th class="dip-ready-head">ドブ漬け<br>準備完了</th><th>J番号</th><th>品番・品名・規格</th><th>サイズ</th><th>数量</th><th>現在工程</th><th>製品種類</th><th>担当者</th></tr></thead>
         <tbody>${detailRows.map(row=>`<tr>
-          <td class="backlog-code">${escapeHtml(row.id||'—')}</td>
-          <td class="backlog-product"><b>${escapeHtml(row.part||'—')} ／ ${escapeHtml(row.name||'—')}</b><small>${escapeHtml(row.standard||'規格なし')}</small></td>
-           <td class="backlog-qty"><strong>${fmt(row.qty)}点</strong></td>
-           <td>${escapeHtml(row.status||'未着手')}</td>
-           <td class="dipping-product-type-cell"><b>${escapeHtml(classifyProductCategory(row))}</b></td>
-           <td class="backlog-size">${escapeHtml(row.size||'—')}</td>
-          <td class="backlog-date">${escapeHtml(row.dispatchDate||'未登録')}</td>
-          <td>${escapeHtml(row.owner||'未設定')}</td>
+          <td class="dip-ready-cell"><label><input type="checkbox" aria-label="${escapeHtml(row.id||'')} ドブ漬け準備完了" data-dipping-ready="${escapeHtml(row.id||'')}" ${isDippingReady(row)?'checked':''} ${isCancel(row)||!row.id?'disabled':''}><small>${isDippingReady(row)?'完了':'未'}</small></label></td>
+          <td class="dip-order-id">${escapeHtml(row.id||'—')}</td>
+          <td class="dip-product"><div><em>品番</em><b>${escapeHtml(row.part||'—')}</b></div><div><em>品名</em><b>${escapeHtml(row.name||'—')}</b></div><div class="dip-spec"><em>規格</em><b>${escapeHtml(row.standard||'規格なし')}</b></div></td>
+          <td class="dip-size">${dippingSizeMarkup(row)}</td>
+          <td class="dip-qty"><strong>${fmt(row.qty)}点</strong></td>
+          <td class="dip-current"><span class="${dippingProcess(row)==='外注'?'is-ready':''}">${escapeHtml(dippingProcess(row)==='外注'?'持ち込み待機中':row.status||'未着手')}</span></td>
+          <td class="dip-type">${escapeHtml(classifyProductCategory(row))}</td>
+          <td class="dip-owner">${escapeHtml(row.owner||'未設定')}</td>
         </tr>`).join('')||'<tr><td colspan="8" class="process-backlog-empty">対象データはありません</td></tr>'}</tbody>
       </table></div>
     </section>`;
@@ -14056,6 +14084,27 @@ body .today-completion-card .welding-type-column:focus-visible{outline:2px solid
 }
 </style>
 <script src="date-overrides.js"></script>
+
+<style>
+/* Galvanizing detail: paint-board presentation, without color columns. */
+#processModalCard:has(.dip-paint-style){width:min(1800px,97vw)!important;max-width:97vw!important;padding:20px!important}
+.dip-paint-style .process-backlog-table-wrap{max-height:68vh!important;border:1px solid #82c3d2;border-radius:7px;overflow:auto}
+.dip-paint-style .dip-paint-table{width:100%;min-width:1240px;table-layout:auto;border-collapse:separate;border-spacing:0;color:#153e50}
+.dip-paint-style .dip-paint-table th{position:sticky;top:0;z-index:2;background:linear-gradient(#11647d,#063c50)!important;color:#e8fbff!important;padding:12px 9px!important;font-size:15px!important;white-space:nowrap;border-bottom:2px solid #94cad5}
+.dip-paint-style .dip-paint-table td{padding:15px 10px!important;border-bottom:1px solid #c9dfe5!important;background:#f7fcfd!important;vertical-align:middle}
+.dip-paint-style .dip-paint-table tr:nth-child(even) td{background:#e8f3f7!important}
+.dip-paint-style .dip-paint-table th.dip-ready-head{background:linear-gradient(#21a779,#087854)!important;text-align:center}
+.dip-paint-style .dip-paint-table td.dip-ready-cell{background:#e8fff4!important;border-left:2px solid #42c596;border-right:2px solid #42c596;text-align:center;min-width:85px}
+.dip-ready-cell label{display:flex;align-items:center;flex-direction:column;gap:5px;cursor:pointer}.dip-ready-cell input{width:28px;height:28px;accent-color:#069b6b;cursor:pointer}.dip-ready-cell small{color:#597a6c;font-size:12px}
+.dip-paint-style .dip-order-id{white-space:nowrap;color:#087493;font-size:13px;font-weight:800}
+.dip-product{min-width:300px;max-width:520px}.dip-product div{display:flex;align-items:baseline;gap:9px;margin:5px 0}.dip-product em{font-style:normal;background:#345f70;color:white;border-radius:3px;padding:2px 10px;white-space:nowrap;font-size:12px}.dip-product b{font-size:18px;line-height:1.4;overflow-wrap:anywhere}.dip-product .dip-spec{background:linear-gradient(90deg,#fff0bb,#fff7da);border-left:4px solid #e4a300;padding:5px 8px}.dip-product .dip-spec em{background:#d38a00}.dip-product .dip-spec b{font-size:14px}
+.dip-size{min-width:290px}.dip-size-grid{display:flex;align-items:center;gap:7px}.dip-size-grid span{display:flex;flex:1;flex-direction:column;text-align:center;min-width:48px;border:1px solid #86aab7;border-radius:4px;background:linear-gradient(#fff,#eaf4f7);box-shadow:0 2px 0 #b4ccd5;padding:3px}.dip-size-grid small{font-size:11px;color:#4d7182}.dip-size-grid b{font-size:18px;color:#143b4b}.dip-size-grid i{font-style:normal;color:#468397}
+.dip-dates{display:flex;gap:6px;margin-top:9px}.dip-dates span{display:flex;align-items:center;gap:6px;background:#eefaff;border:1px solid #a1c6d3;border-left:4px solid #1887a8;border-radius:4px;padding:7px 5px;white-space:nowrap}.dip-dates span+span{background:#fff9dc;border-left-color:#daa500}.dip-dates small{font-size:10px;color:#426878}.dip-dates b{font-size:12px}
+.dip-qty strong{display:block;white-space:nowrap;text-align:center;background:linear-gradient(#fffaa9,#ffe12f);border:2px solid #d5aa00;box-shadow:0 3px 0 #ad8a00;border-radius:6px;color:#813500;font-size:26px;padding:9px 13px}
+.dip-current{text-align:center}.dip-current span{display:inline-block;min-width:65px;white-space:nowrap;border-radius:22px;background:linear-gradient(#8eacb7,#456674);border:1px solid #d0e2e8;box-shadow:0 2px 5px #9bb4bd;color:white;font-size:18px;font-weight:800;padding:7px 13px}.dip-current span.is-ready{background:linear-gradient(#17a67d,#087054);font-size:15px}
+.dip-type{font-size:16px;font-weight:800;text-align:center;min-width:80px}.dip-owner{white-space:nowrap;font-size:14px}
+</style>
+
 </body>
 </html>
 
