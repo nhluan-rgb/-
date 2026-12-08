@@ -1561,6 +1561,13 @@ html body .app .deadline-tab[data-deadline="confirm"].needs-attention .tab-point
 html body .app .deadline-tab[data-deadline="confirm"].needs-attention .tab-date{border-color:#bd9951!important;background:#29261e!important;color:#ffe7b2!important;box-shadow:none!important}
 </style>
 
+<style>
+.carrier-band{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:6px;padding:5px 10px;border-radius:6px;background:var(--carrier-bg);color:var(--carrier-fg);white-space:nowrap}
+html body .carrier-band.carrier-band small{font-size:12px;font-weight:900;color:var(--carrier-fg)!important;opacity:.85}
+html body .carrier-band.carrier-band b{-webkit-text-fill-color:var(--carrier-fg);font-size:21px!important;font-weight:1000;line-height:1.2;color:var(--carrier-fg)!important;text-shadow:none!important}
+.carrier-band.carrier-none{--carrier-bg:#fff;--carrier-fg:#667;border:2px dashed #99a}
+.print-ship .carrier-band{flex-direction:column;gap:0;white-space:normal;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+</style>
 </head>
 <body>
 <div class="app">
@@ -1811,14 +1818,37 @@ function sizeText(r){
   const vals=keys.map(k=>clean(r[k]));
   return vals.some(Boolean)?vals.map(v=>v||'-').join(' × '):'未登録';
 }
+// 配送便: 種類ごとに色分け [判定文字, 背景色, 文字色] ※上から順に判定
+const CARRIER_COLORS=[
+  ['福山通運','#1450c8','#fff'],
+  ['佐川','#00796b','#fff'],
+  ['スポット','#d81b78','#fff'],
+  ['ヤマックス','#6a1b9a','#fff'],
+  ['チャーター','#c62828','#fff'],
+  ['イトカツ','#5d4037','#fff'],
+  ['北九州','#e65100','#fff'],
+  ['自社便','#2e7d32','#fff'],
+  ['沖縄','#00d5f0','#00262e'],
+  ['店頭','#ffd600','#2b2100'],
+  ['営業配達','#c0ca33','#222600'],
+  ['航空','#111111','#fff'],
+  ['伝票のみ','#9e9e9e','#111']
+];
+function carrierBadge(value){
+  const text=String(value||'').trim();
+  if(!text)return '<span class="carrier-band carrier-none"><small>配送便</small><b>未設定</b></span>';
+  const key=text.normalize('NFKC');
+  const [,bg,fg]=CARRIER_COLORS.find(c=>key.includes(c[0]))||['','#455a64','#fff'];
+  return `<span class="carrier-band" style="--carrier-bg:${bg};--carrier-fg:${fg}"><small>配送便</small><b>${esc(text)}</b></span>`;
+}
 function sizeHtml(r){
   const values=sizeText(r).split(' × ');
-  if(values.length!==4)return `<span class="size-dimensions"><span class="size-dimension"><small>サイズ</small><b>${esc(sizeText(r))}</b></span></span>`;
+  if(values.length!==4)return `<span class="size-dimensions"><span class="size-dimension"><small>サイズ</small><b>${esc(sizeText(r))}</b></span></span>${carrierBadge(r['配送便'])}`;
   const labels=['厚','縦','横','高'];
   const dimensions=`<span class="size-dimensions">${values.map((value,index)=>`${index?'<i class="size-times">×</i>':''}<span class="size-dimension"><small>${labels[index]}</small><b>${esc(value)}</b></span>`).join('')}</span>`;
   const deadline=String(r['製造期限']||'未設定').replaceAll('-','/');
   const ship=String(r['出荷日']||'未設定').replaceAll('-','/');
-  return `${dimensions}<span class="size-date-band"><span class="size-date-item deadline-date"><small>製造期限</small><b>${esc(deadline)}</b></span><span class="size-date-item ship-date"><small>出荷日</small><b>${esc(ship)}</b></span></span>`;
+  return `${dimensions}<span class="size-date-band"><span class="size-date-item deadline-date"><small>製造期限</small><b>${esc(deadline)}</b></span><span class="size-date-item ship-date"><small>出荷日</small><b>${esc(ship)}</b></span></span>${carrierBadge(r['配送便'])}`;
 }
 function procurementBadge(value){
   const text=String(value||'-').trim()||'-';
@@ -1864,7 +1894,7 @@ function groupedRackTable(rows){
   }).map(([job,list])=>{
     const details=[...new Set(list.map(r=>`${String(r['品名']||'').trim()}\n・${String(r['規格']||'').trim()}`))].join('\n');
     const done=completedJobs.has(job);
-    return `<tr class="${done?'done-row':''}" data-job-row="${esc(job)}"><td class="group-check"><input class="job-check" type="checkbox" data-job="${esc(job)}" ${done?'checked':''} aria-label="${esc(job)} 完了"></td><td>${esc(normalizedDate(list[0]['製造期限']).replaceAll('-','/'))}</td><td class="print-job">${esc(job)}</td><td class="print-detail">${esc(details)}</td><td class="print-qty">${fmt(qty(list))}</td><td class="print-ship">${esc(unique(list,'出荷日').join('\n')||'未設定')}</td><td class="print-process">${esc(unique(list,'進捗').join('\n')||'未着手')}</td></tr>`;
+    return `<tr class="${done?'done-row':''}" data-job-row="${esc(job)}"><td class="group-check"><input class="job-check" type="checkbox" data-job="${esc(job)}" ${done?'checked':''} aria-label="${esc(job)} 完了"></td><td>${esc(normalizedDate(list[0]['製造期限']).replaceAll('-','/'))}</td><td class="print-job">${esc(job)}</td><td class="print-detail">${esc(details)}</td><td class="print-qty">${fmt(qty(list))}</td><td class="print-ship">${esc(unique(list,'出荷日').join('\n')||'未設定')}${(unique(list,'配送便').length?unique(list,'配送便'):['']).map(carrierBadge).join('')}</td><td class="print-process">${esc(unique(list,'進捗').join('\n')||'未着手')}</td></tr>`;
   }).join('');
   const range=businessDayRange(10);
   return `<div class="range-note">対象：製造期限 = ${range.start.replaceAll('-','/')} ～ ${range.end.replaceAll('-','/')}（10営業日・明日から／土日＋休日除外）<br>条件：品名に「架台 / 耐震架台」を含む、かつ 錆止めのみ（品番末尾=G または 規格に「さび止め / 錆止め」）<br>除外：キャンセル / 組立 / 完成</div><table class="print-like-table"><colgroup><col style="width:5%"><col style="width:11%"><col style="width:12%"><col style="width:36%"><col style="width:11%"><col style="width:13%"><col style="width:12%"></colgroup><thead><tr><th>完了</th><th>製造期限</th><th>製造指示番号(J6)</th><th>品名 / 規格（まとめ）</th><th>数量合計</th><th>出荷日</th><th>進捗</th></tr></thead><tbody>${body}</tbody></table>`;
