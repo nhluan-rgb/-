@@ -5951,7 +5951,7 @@ function applyCalendarOT(){
   if(!p)p='その他';
   if(!model.capacity.some(c=>c.process===p))model.capacity.push({process:p,capacity:0});
   const d=map[e.date]||(map[e.date]={});d[p]=Math.round(((d[p]||0)+e.hours)*10)/10;
-  (names[e.date+'|'+p]=names[e.date+'|'+p]||[]).push(e.name+' '+e.hours+'h');
+  (names[e.date+'|'+p]=names[e.date+'|'+p]||[]).push(e.name+(e.help?'（応援）':'')+' '+e.hours+'h');
  });
  model.calNames=names;model.overtimeByDate=map;
 }
@@ -6269,6 +6269,10 @@ loadDaily();loadGoogleSheet(false);
 #kcal .kc-quick .qtimes.big button{padding:12px 2px;font-size:18px;font-family:Bahnschrift,"Yu Gothic UI",sans-serif}
 #kcal .kc-quick .qtimes.big button small{display:block;font-size:11px;color:#64748b;font-weight:800}
 #kcal .kc-quick .qtimes.span{grid-template-columns:1fr}
+#kcal .kc-quick .qhelp{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;padding:4px 10px}
+#kcal .kc-quick .qhelp button{padding:7px 2px;border:2px solid var(--p,#0f172a);border-radius:3px;background:#fff;color:#0f172a;font-weight:900;font-size:12px;cursor:pointer}
+#kcal .kc-quick .qhelp button:first-child{grid-column:span 4}
+#kcal .kc-quick .qhelp button.on{background:var(--p,#0f172a);color:#fff}
 #kcal .kc-quick .qtimes.span button{font-size:18px}
 #kcal .kc-quick .qrow label{display:flex;align-items:center;font:900 13px "Yu Gothic UI",sans-serif;color:#334155}
 /* 一覧（日別・承認待ち） */
@@ -6649,6 +6653,7 @@ function boardSvg(role,nat){
   return s+'</svg>';
 }
 /* 工程（担当） */
+const HELP_PROCS=['切断','曲げ','溶接','仕上げ','塗装','組立','設計'];
 const PROC_ORDER=['業務','設計','切断','曲げ','溶接','仕上げ','塗装','組立','その他'];
 const PROC_COLOR={'業務':'#475569','設計':'#0891b2','切断':'#dc2626','曲げ':'#ea580c','溶接':'#1d4ed8','仕上げ':'#16a34a','塗装':'#9333ea','組立':'#a16207','その他':'#64748b'};
 const PROC={'林秀人':'業務','林浩二':'切断','道上':'曲げ','ハイ Hai':'溶接','白濱':'塗装','森田':'組立','石松':'溶接',/* リーダーの所属（グラフ集計用） */
@@ -6788,6 +6793,8 @@ function otQuickHtml(box){
     box.className='kc-quick k-ot';
     let h=otHead(hol?'factory':'fire',n.length===1?esc(n[0]):`${n.length}人まとめて`,`${fmtDate(Q.date)}　${hol?'休日出勤':'残業'}`);
     if(n.length>1)h+=`<div class="qnames">${n.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`;
+    const own=n.length===1?PROC[n[0]]||'':'';
+    h+=`<div class="qtitle">どの工程の残業？<small style="color:#64748b;margin-left:6px">応援のときだけ選ぶ</small></div><div class="qhelp"><button type="button" data-help="" class="on">自分の工程${own?`（${own}）`:''}</button>${HELP_PROCS.filter(p=>p!==own).map(p=>`<button type="button" data-help="${p}" style="--p:${PROC_COLOR[p]}">${p}応援</button>`).join('')}</div>`;
     h+=`<div class="qrow"><input id="kqOtMemo" placeholder="工番・作業内容（任意）" value="${esc(Q.memo)}"></div>`;
     if(!hol){
       h+=`<div class="qtitle">何時まで？<small style="color:#64748b;margin-left:6px">定時 17:30</small></div><div class="qtimes big">${OT_END.map(t=>`<button type="button" data-otend="${t}">${t}<small>+${fmtH((toMin(t)-BASE_END)/60)}h</small></button>`).join('')}</div>
@@ -6834,7 +6841,7 @@ function saveOT(time){
     const ex=state.events.filter(x=>x.name===n&&x.date===Q.date&&isOT(x)&&x.status!=='ng');
     if(ex.some(x=>x.status==='ok')){skip.push(n);continue;}
     ex.forEach(x=>del.push(x.id));
-    add.push({id:newId(),date:Q.date,name:n,type:hol?'hot':'ot',time,memo:Q.memo,status:''});
+    add.push({id:newId(),date:Q.date,name:n,type:hol?'hot':'ot',time,memo:(Q.help&&Q.help!==PROC[n]?`【応援:${Q.help}】`:'')+Q.memo,status:''});
   }
   if(del.length){state.events=state.events.filter(x=>!del.includes(x.id));state.deleted.push(...del);pushSheet({action:'delete',ids:del});}
   if(add.length){state.events.push(...add);pushSheet({action:'add',events:add});}
@@ -6902,7 +6909,8 @@ document.addEventListener('click',ev=>{
     if(Q&&Q.kind){
       const mm=$('kqOtMemo');if(mm)Q.memo=mm.value.trim();
       let x;
-      if((x=t.closest('[data-otend]')))return saveOT(x.dataset.otend);
+      if((x=t.closest('[data-help]'))){Q.help=x.dataset.help;x.parentNode.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===x));return;}
+    if((x=t.closest('[data-otend]')))return saveOT(x.dataset.otend);
       if((x=t.closest('[data-otspan]')))return saveOT(x.dataset.otspan);
       if((x=t.closest('[data-who]'))){Q.by=x.dataset.who;Q.err='';renderQuick();if(Q.pin.length===4)submitLogin();return;}
       if((x=t.closest('[data-pin]')))return pinKey(x.dataset.pin);
@@ -6973,7 +6981,9 @@ document.addEventListener('keydown',ev=>{
 window.addEventListener('resize',()=>{if(Q)placeQuick();});
 document.querySelectorAll('#kcal [data-ic]').forEach(el=>{el.insertAdjacentHTML('afterbegin',I(el.dataset.ic));});
 /* 残業グラフ（overtime-daily-history）へ：承認済みの残業を工程別に渡す */
-window.kcalApprovedOT=()=>state.events.filter(e=>isOT(e)&&e.status==='ok').map(e=>({date:e.date,name:e.name,process:PROC[e.name]||'',role:ROLE_OF[e.name]||'',hours:otHours(e)}));
+const HELP_RE=/^【応援:([^】]+)】/;
+const helpOf=e=>(String(e.memo||'').match(HELP_RE)||[])[1]||'';
+window.kcalApprovedOT=()=>state.events.filter(e=>isOT(e)&&e.status==='ok').map(e=>({date:e.date,name:e.name,process:helpOf(e)||PROC[e.name]||'',help:!!helpOf(e),role:ROLE_OF[e.name]||'',hours:otHours(e)}));
 window.kcalOpen=m=>{open();if(m&&m!==mode){mode=m;sel.clear();armed='';render();}};
 setInterval(updateBadge,5000);/* カードは定期的に描き直されるのでバッジを付け直す */
 loadLocal();updateBadge();fetchShared().then(updateBadge);
