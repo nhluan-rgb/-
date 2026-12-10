@@ -6316,6 +6316,40 @@ loadDaily();loadGoogleSheet(false);
 #kcal .hanko{font-style:normal}
 @media (max-width:1100px){#kcal .kc-body{grid-template-columns:1fr}#kcal .kc-year{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:700px){#kcal .kc-year{grid-template-columns:repeat(2,1fr)}#kcal .kc-day{min-height:72px}#kcal .kc-tools{margin-left:0}}
+/* 残業ボード */
+#kcal .kc-quick.board:not([hidden]){left:0;top:0;width:100%;height:100%;display:flex;flex-direction:column;padding:0;border:0;border-radius:0;box-shadow:none;z-index:20}
+#kcal .kc-quick .bd-h{flex:none;flex-wrap:wrap;gap:14px}
+#kcal .kc-quick .bd-h b{font-size:22px}#kcal .kc-quick .bd-h small{font-size:14px}
+#kcal .bd-tally{display:flex;gap:6px;flex-wrap:wrap;margin-left:10px}
+#kcal .bd-tally span{padding:3px 10px;border-radius:3px;border:2px solid #fff;font-weight:900;font-size:15px;color:#0f172a}
+#kcal .bd-tally span b{display:inline;font-size:18px;margin-right:6px}
+#kcal .bd-by{display:flex;gap:4px;margin-left:auto;background:#fff;border-radius:4px;padding:2px}
+#kcal .bd-by:empty{background:none}
+#kcal .bd-h .qx{margin-left:0}
+#kcal .bd-body{flex:1;min-height:0;overflow:auto;padding:.5em;display:flex;flex-direction:column;gap:.35em;background:#eef1f5}
+#kcal .bd-r{display:grid;grid-template-columns:6.4em minmax(0,1fr);flex:none;background:#fff;border:2px solid var(--pc);border-radius:4px}
+#kcal .kc-quick .bd-p{display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--pc);color:#fff;border:0;padding:.3em;font-size:inherit}
+#kcal .kc-quick .bd-p b{font-size:1.25em;font-weight:900}#kcal .kc-quick .bd-p small{font-size:.8em;font-weight:900;white-space:nowrap}
+#kcal .bd-l{display:grid;grid-template-columns:repeat(auto-fill,minmax(10.2em,1fr));gap:.35em;padding:.35em;align-content:center}
+#kcal .kc-quick .bd-c{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:.3em;text-align:left;padding:.2em .45em;border:2px solid #0f172a;border-radius:3px;color:#0f172a;font-size:inherit;line-height:1.2}
+#kcal .bd-c b{font-size:1.05em;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#kcal .bd-c em{grid-row:span 2;font:900 1.55em/1 Bahnschrift,"Yu Gothic UI",sans-serif;font-style:normal}
+#kcal .bd-c small{font-size:.72em;font-weight:800;white-space:nowrap;overflow:hidden}
+#kcal .bd-c small i{font-style:normal;margin-left:.35em;padding:0 .25em;border-radius:2px;background:#0f172a;color:#fff}
+#kcal .bd-c small i.x{background:#1d4ed8}#kcal .bd-c small i.w{background:#fff;color:#c2410c;border:1px solid #c2410c}
+#kcal .kc-quick .t1,#kcal .bd-tally .t1{background:#fff3e0}
+#kcal .kc-quick .t2,#kcal .bd-tally .t2{background:#fdba74}
+#kcal .kc-quick .t3,#kcal .bd-tally .t3{background:#f87171}
+#kcal .kc-quick .bd-c.wait{border-style:dashed;border-color:#c2410c}
+#kcal .kc-quick .bd-c.ng{background:#e2e8f0;text-decoration:line-through;opacity:.7}
+#kcal .kc-quick .bd-c.pick{background:#1d4ed8;color:#fff;border-color:#0f172a;box-shadow:0 0 0 3px #1d4ed8}
+#kcal .bd-f{flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:8px 12px;border-top:3px solid #0f172a;background:#fff}
+#kcal .bd-msg{font-weight:900;font-size:14px}#kcal .bd-msg b{font-size:20px;color:#1d4ed8;margin-right:3px}
+#kcal .bd-g{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+#kcal .bd-lb{font-weight:900;font-size:13px}
+#kcal .kc-quick .bd-t{border:2px solid #0f172a;border-radius:3px;background:#fff;padding:4px 8px;font:900 17px Bahnschrift,sans-serif;color:#0f172a;box-shadow:2px 2px 0 #0f172a}
+#kcal .bd-t small{display:block;font-size:11px;color:#64748b}
+#kcal .bd-f input{padding:7px;border:2px solid #94a3b8;border-radius:3px;font-weight:800;color-scheme:light}
 </style>
 <div id="kcal" aria-hidden="true">
   <div class="kc-backdrop" data-kc-close></div>
@@ -6693,7 +6727,7 @@ function render(){
   $('kcViewYear').classList.toggle('on',view==='year');$('kcViewMonth').classList.toggle('on',view==='month');
   $('kcal').classList.toggle('ot',mode==='ot');$('kcModeAbs').classList.toggle('on',mode==='abs');$('kcModeOt').classList.toggle('on',mode==='ot');
   renderApv();
-  if(Q)placeQuick();
+  if(Q){Q.kind==='day'?renderQuick():placeQuick();}
 }
 /* 承認ボタン（残業モードだけ表示） */
 function renderApv(){
@@ -6713,6 +6747,7 @@ function openQuick(name,date){armed='';Q={name,date,type:'',time:'',memo:'',step
 function openEdit(id){const e=state.events.find(x=>x.id===id);if(!e)return;Q={edit:e,date:e.date,step:0};render();renderQuick();}
 function closeQuick(){Q=null;$('kcQuick').hidden=true;render();}
 function placeQuick(){
+  if(Q.kind==='day'){const b=$('kcQuick');b.style.left=b.style.top=b.style.transform='';fitBoard();return;}
   const box=$('kcQuick'),cell=document.querySelector(`#kcal .kc-day[data-key="${Q.date}"]`),win=document.querySelector('#kcal .kc-win');
   if(!cell){box.style.left='50%';box.style.top='30%';box.style.transform='translateX(-50%)';return;}
   box.style.transform='';const r=cell.getBoundingClientRect(),w=win.getBoundingClientRect(),bw=box.offsetWidth||320,bh=box.offsetHeight||300;
@@ -6806,15 +6841,7 @@ function otQuickHtml(box){
     }
     return h;
   }
-  if(Q.kind==='day'){
-    const evs=eventsOn(Q.date,'ot'),wait=evs.filter(e=>!e.status);
-    box.className='kc-quick k-ot wide';
-    let h=otHead('fire',`${fmtDate(Q.date)}の残業`,`${evs.filter(e=>e.status!=='ng').length}人${wait.length?`・承認待ち ${wait.length}`:''}`);
-    if(apvLive()&&wait.length)h+=`<div style="padding:8px 10px 0"><button type="button" class="qall" data-o="allday">${I('check')}この日を全部承認（${wait.length}件）</button></div>`;
-    h+=`<div class="ql">${evs.length?evs.map(e=>otItem(e)).join(''):'<div class="qempty">まだ登録がありません<br>名前をこの日へドラッグ</div>'}</div>`;
-    if(!apvLive()&&wait.length)h+=`<div style="padding:10px 10px 0"><button type="button" class="qok" data-o="gologin">${I('lock')}承認する（工場長・副工場長）</button></div>`;
-    return h;
-  }
+  if(Q.kind==='day')return boardHtml(box);
   if(Q.kind==='pend'){
     const list=state.events.filter(e=>isOT(e)&&!e.status).sort((a,b)=>a.date.localeCompare(b.date)||a.name.localeCompare(b.name,'ja'));
     box.className='kc-quick k-ot wide';
@@ -6834,6 +6861,141 @@ function otQuickHtml(box){
     return h;
   }
   return '';
+}
+/* ---- 残業ボード：部署ごとに「誰が何時間」をスクロールなしで表示。時間の変更（延長）は工場長・副工場長のみ ---- */
+const procOf=e=>helpOf(e)||PROC[e.name]||'その他';
+const EXT_RE=/【(?:延長|変更) ([^→】]+)→[^】]+】/;
+const endOf=e=>e.type==='hot'?String(e.time||'').split('-')[1]||'':e.time||'';
+const tierOf=h=>h>2?'t3':h>1?'t2':'t1';
+let boardBusy=false;
+function boardChip(e){
+  const h=otHours(e),help=helpOf(e),ext=String(e.memo||'').match(EXT_RE);
+  const memo=String(e.memo||'').replace(HELP_RE,'').replace(EXT_RE,'');
+  const cls=`bd-c ${tierOf(h)}${e.status==='ng'?' ng':!e.status?' wait':''}${Q.pick.has(e.id)?' pick':''}`;
+  const time=e.type==='hot'?String(e.time||'').replace('-','〜'):'〜'+e.time;
+  return `<button type="button" class="${cls}" data-bsel="${esc(e.id)}" title="${esc(e.name+' '+what(e)+(memo?' / '+memo:''))}"><b>${esc(e.name)}</b><em>${fmtH(h)}h</em><small>${esc(time)}${ext?`<i class="x">延長 ${esc(ext[1])}→</i>`:''}${help?`<i>応援</i>`:''}${!e.status?'<i class="w">待ち</i>':''}</small></button>`;
+}
+function boardHtml(box){
+  box.className='kc-quick k-ot board';
+  if(!Q.pick)Q.pick=new Set();
+  const all=eventsOn(Q.date,'ot'),live=all.filter(e=>e.status!=='ng'),wait=live.filter(e=>!e.status),ng=all.filter(e=>e.status==='ng');
+  Q.pick=new Set([...Q.pick].filter(id=>all.some(e=>e.id===id)));
+  const hol=isOff(dayInfo(parse(Q.date)).type),sum=l=>l.reduce((a,e)=>a+otHours(e),0);
+  const tally={};live.forEach(e=>{const h=fmtH(otHours(e));tally[h]=(tally[h]||0)+1;});
+  const by=[...new Set(live.filter(e=>e.status==='ok').map(e=>e.approver).filter(Boolean))];
+  let h=`<div class="qh bd-h"><span class="qav">${I('fire')}</span><div><b>${fmtDate(Q.date)}の${hol?'休日出勤':'残業'}</b><small>${live.length}人・合計 ${fmtH(sum(live))}h${wait.length?`・承認待ち ${wait.length}`:''}</small></div>
+    <div class="bd-tally">${Object.keys(tally).sort((a,b)=>a-b).map(k=>`<span class="${tierOf(+k)}"><b>${k}h</b>${tally[k]}人</span>`).join('')}</div>
+    <div class="bd-by">${by.map(n=>hanko(n,true)).join('')}</div><button type="button" class="qx" data-q="close" title="閉じる (Esc)">${I('x')}</button></div>`;
+  h+='<div class="bd-body">';
+  const order=PROC_ORDER.concat([...new Set(live.map(procOf))].filter(p=>!PROC_ORDER.includes(p)));
+  for(const p of order){
+    const l=live.filter(e=>procOf(e)===p).sort((a,b)=>otHours(b)-otHours(a)||a.name.localeCompare(b.name,'ja'));
+    if(!l.length)continue;
+    h+=`<div class="bd-r" style="--pc:${PROC_COLOR[p]||'#64748b'}"><button type="button" class="bd-p" data-bproc="${esc(p)}" title="${esc(p)}を全員選択"><b>${esc(p)}</b><small>${l.length}人・${fmtH(sum(l))}h</small></button><div class="bd-l">${l.map(boardChip).join('')}</div></div>`;
+  }
+  if(ng.length)h+=`<div class="bd-r" style="--pc:#94a3b8"><div class="bd-p"><b>却下</b><small>${ng.length}件</small></div><div class="bd-l">${ng.map(boardChip).join('')}</div></div>`;
+  if(!all.length)h+='<div class="qempty">まだ登録がありません<br>名前をこの日へドラッグ</div>';
+  h+='</div>'+boardFoot(all,wait,hol);
+  return h;
+}
+function boardFoot(all,wait,hol){
+  if(boardBusy)return `<div class="bd-f"><span class="bd-msg">保存中です…画面を閉じずにお待ちください</span></div>`;
+  const pick=all.filter(e=>Q.pick.has(e.id)),n=pick.length;
+  const login=`<button type="button" class="qok" data-o="gologin">${I('lock')}延長・承認（工場長・副工場長）</button>`;
+  if(!all.length)return '';
+  let h='<div class="bd-f">';
+  if(!n){
+    if(!apvLive())return h+`<span class="bd-msg">名前をタップして選択</span>${login}</div>`;
+    h+=`<span class="bd-msg">延長する人をタップ（部署名をタップで全員）</span>`;
+    if(wait.length)h+=`<button type="button" class="qall" data-o="allday">${I('check')}全部承認（${wait.length}件）</button>`;
+    return h+'</div>';
+  }
+  h+=`<span class="bd-msg"><b>${n}人</b>選択中</span><button type="button" class="qok" data-o="bclear">解除</button>`;
+  if(!apvLive()){
+    if(pick.every(e=>e.status!=='ok'))h+=`<button type="button" class="qdel" data-o="bdel">削除</button>`;
+    return h+login+'</div>';
+  }
+  if(pick.some(e=>e.status!=='ng')){
+    h+='<span class="bd-g"><span class="bd-lb">終了時刻を変更</span>';
+    if(!hol)h+=OT_END.map(t=>`<button type="button" class="bd-t" data-bend="${t}">${t}<small>${fmtH((toMin(t)-BASE_END)/60)}h</small></button>`).join('')+`<input type="time" id="kqBdEnd" step="300"><button type="button" class="qok" data-o="bend">変更</button>`;
+    else h+=`<input type="time" id="kqBdEnd" step="300" value="17:30"><button type="button" class="qok" data-o="bend">変更</button>`;
+    h+='</span>';
+  }
+  h+='<span class="bd-g">';
+  if(pick.some(e=>!e.status))h+=`<button type="button" class="qall" data-o="bok">${I('check')}承認</button><button type="button" class="qdel" data-o="bng">却下</button>`;
+  if(pick.some(e=>e.status))h+=`<button type="button" class="qok" data-o="bun">承認を取り消す</button>`;
+  return h+`<button type="button" class="qdel" data-o="bdel">削除</button></span></div>`;
+}
+/* 文字の大きさを自動調整して、全員が1画面に入るようにする */
+function fitBoard(){
+  const b=document.querySelector('#kcQuick .bd-body');if(!b)return;
+  let lo=8,hi=22;
+  for(let i=0;i<8;i++){const m=(lo+hi)/2;b.style.fontSize=m+'px';if(b.scrollHeight<=b.clientHeight+1&&b.scrollWidth<=b.clientWidth+1)lo=m;else hi=m;}
+  b.style.fontSize=lo+'px';
+}
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+async function serverIds(){const d=await jsonp(KCAL_SHEETS_URL);return new Set((Array.isArray(d)?d:(d&&d.events)||[]).map(e=>e.id));}
+/* 時間の変更：新しい時刻で追加 → 承認 → 古い登録を削除。途中で失敗したら元の登録を残す */
+async function changeOT(time){
+  if(boardBusy||!apvLive()||!Q||Q.kind!=='day')return;
+  const hol=isOff(dayInfo(parse(Q.date)).type);
+  const olds=state.events.filter(e=>Q.pick.has(e.id)&&e.status!=='ng');
+  const pairs=[];
+  for(const o of olds){
+    const t=o.type==='hot'?`${String(o.time).split('-')[0]}-${time}`:time;
+    if(t===o.time||(!hol&&toMin(time)<=BASE_END)||(hol&&toMin(time)<=toMin(String(o.time).split('-')[0])))continue;
+    const first=(String(o.memo||'').match(EXT_RE)||[])[1]||endOf(o),base=String(o.memo||'').replace(EXT_RE,'');
+    const tag=time===first?'':`【${toMin(time)>toMin(first)?'延長':'変更'} ${first}→${time}】`;
+    pairs.push({o,n:{...o,id:newId(),time:t,memo:base+tag,status:'',approver:''}});
+  }
+  if(!pairs.length){alert('変更する人がいません（同じ時刻、または時刻が正しくありません）');return;}
+  if(!confirm(`${pairs.map(p=>p.o.name).join('、')}\n終了時刻を ${time} に変更しますか？`))return;
+  touchApv();
+  const by=APV.by,pin=APV.pin,oldIds=pairs.map(p=>p.o.id),newIds=pairs.map(p=>p.n.id),okIds=pairs.filter(p=>p.o.status==='ok').map(p=>p.n.id);
+  const finish=()=>{
+    state.events=state.events.filter(e=>!oldIds.includes(e.id)&&!newIds.includes(e.id));state.deleted.push(...oldIds);
+    state.events.push(...pairs.map(p=>({...p.n,status:p.o.status,approver:p.o.status==='ok'?by:''})));
+    if(Q&&Q.kind==='day')Q.pick=new Set();
+    save();
+  };
+  if(!KCAL_SHEETS_URL){finish();render();return;}
+  boardBusy=true;renderQuick();
+  try{
+    pushSheet({action:'add',events:pairs.map(p=>p.n)});
+    let saved=false;
+    for(let i=0;i<8&&!saved;i++){await sleep(1500);const ids=await serverIds();saved=newIds.every(id=>ids.has(id));}
+    if(!saved)throw new Error('add');
+    if(okIds.length){const r=await postJson({action:'approve',ids:okIds,status:'ok',by,pin});if(!r||!r.ok)throw new Error('approve');}
+    pushSheet({action:'delete',ids:oldIds,by,pin});
+    finish();
+  }catch(_){
+    pushSheet({action:'delete',ids:newIds,by,pin});
+    state.events=state.events.filter(e=>!newIds.includes(e.id));save();
+    alert('変更を保存できませんでした。元の時間のままです。ネット接続を確認してもう一度お試しください。');
+  }
+  boardBusy=false;render();fetchShared();
+}
+function boardClick(t){
+  if(!Q||Q.kind!=='day')return false;
+  if(boardBusy)return !t.closest('[data-q="close"]');
+  let x;
+  if((x=t.closest('[data-bsel]'))){const id=x.dataset.bsel;Q.pick.has(id)?Q.pick.delete(id):Q.pick.add(id);touchApv();renderQuick();return true;}
+  if((x=t.closest('[data-bproc]'))){const l=eventsOn(Q.date,'ot').filter(e=>e.status!=='ng'&&procOf(e)===x.dataset.bproc),on=l.every(e=>Q.pick.has(e.id));l.forEach(e=>on?Q.pick.delete(e.id):Q.pick.add(e.id));touchApv();renderQuick();return true;}
+  if((x=t.closest('[data-bend]'))){changeOT(x.dataset.bend);return true;}
+  const o=(x=t.closest('[data-o]'))&&x.dataset.o;
+  if(o==='gologin'){const back=Q;openLogin(()=>{Q=back;render();renderQuick();});return true;}
+  if(o==='bclear'){Q.pick.clear();renderQuick();return true;}
+  if(o==='bend'){const v=$('kqBdEnd').value;if(v)changeOT(v);return true;}
+  const pick=eventsOn(Q.date,'ot').filter(e=>Q.pick.has(e.id));
+  if(o==='bok'||o==='bng'){const ids=pick.filter(e=>!e.status).map(e=>e.id);Q.pick.clear();approveIds(ids,o==='bok'?'ok':'ng');return true;}
+  if(o==='bun'){const ids=pick.filter(e=>e.status).map(e=>e.id);Q.pick.clear();approveIds(ids,'');return true;}
+  if(o==='bdel'){
+    const l=pick.filter(e=>apvLive()||e.status!=='ok');
+    if(!l.length||!confirm(`${l.map(e=>e.name).join('、')}\nの登録を削除しますか？`))return true;
+    const ids=l.map(e=>e.id);state.events=state.events.filter(e=>!ids.includes(e.id));state.deleted.push(...ids);save();
+    pushSheet(Object.assign({action:'delete',ids},apvLive()?{by:APV.by,pin:APV.pin}:{}));touchApv();Q.pick.clear();render();return true;
+  }
+  return false;
 }
 function saveOT(time){
   const m=$('kqOtMemo');if(m)Q.memo=m.value.trim();
@@ -6907,6 +7069,7 @@ document.addEventListener('click',ev=>{
   if(!t.closest('#kcal'))return;
   // クイック窓の中
   if(t.closest('#kcQuick')){
+    if(boardClick(t))return;
     if(Q&&Q.kind){
       const mm=$('kqOtMemo');if(mm)Q.memo=mm.value.trim();
       let x;
