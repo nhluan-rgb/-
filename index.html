@@ -1332,7 +1332,7 @@ async function loadTodayResultSetting(){
   const previousSetting=TODAY_RESULT_SETTING;
   const previousHolidays=JSON.stringify([...COMPANY_HOLIDAYS].sort());
   try{
-    const response=await fetch('setting.json?ts='+Date.now(),{cache:'no-store'});
+    const response=await fetch('setting.json?ts='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout(8000)});
     if(!response.ok)throw new Error('HTTP '+response.status);
     const config=await response.json();
     const configuredDate=String(config?.date||'').trim();
@@ -1374,24 +1374,7 @@ function forcedTodayAchievement(){
   if(TODAY_RESULT_SETTING==='未達成')return 'miss';
   return null;
 }
-const sample=[
-['26-J0056603-001-771','カンサイ　日進商会★','DC0000N','Sﾀﾞｲﾏ ｶﾊﾞｰ',1,'2026-06-18','完成','志田','店頭渡し'],
-['26-J0047415-001-771','イシグロ　福岡','IBG0000C','鉄 防球ガード 焼付',1,'2026-06-17','ｷｬﾝｾﾙ','林(秀)','ヤマックス　ｽﾎﾟｯﾄ便'],
-['26-J0054238-001-771','栗田電機　松山★','SP0000SNP','SUS PBﾄｸ 平',15,'2026-06-17','完成','古川','福山通運　九州発送'],
-['26-J0055121-001-771','日本電設資材　福岡★','ZG0000','ZN 架台',1,'2026-06-17','完成','金光','福山通運　九州発送'],
-['26-J0056156-001-771','富士商会　大村★','ZE2020X2','ZN PB 水切',8,'2026-06-17','完成','金光','佐川急便'],
-['26-J0060451-001-771','ナンリツ　本社営業部★','IE6060SG','鉄 PB 平',2,'2026-07-22','溶接','服部','福山通運　九州発送'],
-['26-J0061120-002-771','岡本電機　福山★','IP1510XG','鉄 PB 水切',3,'2026-07-23','切断','古川','福山通運　九州発送'],
-['26-J0062088-001-771','かごしま電工　南★','SE2020XC','SUS PB 水切 焼付',1,'2026-07-24','塗装','志田','佐川急便'],
-['26-J0062560-001-771','正和電材　佐世保★','ZE1515X2','ZN PB 水切',5,'2026-07-25','未着手','','佐川急便'],
-['26-J0063151-001-771','宮地電機　徳島','DE2015SN','Sﾀﾞｲﾏ PB 平',15,'2026-07-27','CAD/CAM','樋口','福山通運　九州発送'],
-['26-J0063822-001-771','栗田電機　四国中央★','IG0000C','鉄 架台 焼付',1,'2026-07-28','曲げ','森田','福山通運　九州発送'],
-['26-J0064102-003-771','カンサイ　久留米★','ZP0000S','ZN PBﾄｸ 平',7,'2026-07-29','組立','倉重','佐川急便'],
-['26-J0064801-001-771','富士商会　大村★','DC0000N','Sﾀﾞｲﾏ ｶﾊﾞｰ',2,'2026-08-01','仕上','坂元','店頭渡し'],
-['26-J0065210-001-771','日本電設資材　福岡★','ZG0000','ZN 架台',4,'2026-08-04','未着手','','福山通運　九州発送'],
-['26-J0066008-001-771','岡本電機　福山★','IE4040SG','鉄 PB 平',6,'2026-08-07','溶接','山口','福山通運　九州発送']
-].map((r,i)=>({id:r[0],client:r[1],part:r[2],name:r[3],standard:['ｱｰｽ','穴加工','ｺﾞﾑﾊﾟｯｷﾝ付','さび止め','L65×65×6t'][i%5],qty:r[4],due:r[5],status:r[6],owner:r[7],ship:r[8],shipDate:['2026-07-20','2026-07-21','2026-07-22','2026-07-20','2026-07-21'][i%5]}));
-let rows=[...sample]; let fullStats=true,shipFilter='',specifiedShipDate='';
+let rows=[]; let dataReady=false; let fullStats=false,shipFilter='',specifiedShipDate='';
 let standardBreakdownFilter=null;
 let selectedProcess='',selectedDelivery='',selectedMaterial='',currentChartRows=[],currentChartLabel='生産進捗';
 let csvLoading=false;
@@ -2833,7 +2816,7 @@ function updateMonthlyAchievementCalendar(ngCount,allowRecord){
 
 function updateDailyProcessTargets(){
   const box=$('dailyProcessTargets');
-  if(!box)return;
+  if(!box||!dataReady)return;
 
   const now=new Date();
   const today=getShipDates().today;
@@ -4489,7 +4472,7 @@ function renderStandardGame(chartRows,chartCounts,chartLabels,chartTotal,chartDo
   updateStandardClock();
 }
 
-function renderStats(){const heldRows=rows.filter(isHoldRow),activeRows=rows.filter(row=>!isHoldRow(row));let c=false?summary:activeRows.reduce((a,r)=>(a[r.status]=(a[r.status]||0)+1,a),{});let total=false?3602:activeRows.length,done=c['完成']||0,newc=c['未着手']||0,cancel=(c['ｷｬﾝｾﾙ']||0)+(c['キャンセル']||0),active=Math.max(0,total-done-newc-cancel),empty=false?232:activeRows.filter(r=>!r.owner).length,effectiveTotal=Math.max(0,total-cancel),rate=effectiveTotal?done/effectiveTotal*100:0;$('kTotal').textContent=fmt(total);$('kDone').textContent=fmt(done);$('kActive').textContent=fmt(active);$('kNew').textContent=fmt(newc);$('kEmpty').textContent=fmt(empty);$('kRate').textContent=`完了率 ${rate.toFixed(1)}%`;let dates=getShipDates(),chartRows=shipFilter==='hold'?heldRows:shipFilter?(shipFilter==='today-ng'?activeRows.filter(r=>r.shipDate===dates.today&&r.status!=='完成'&&!r.status.includes('ｷｬﾝｾﾙ')&&!r.status.includes('キャンセル')):shipFilter==='overdue'?activeRows.filter(isOverdueItem):activeRows.filter(r=>(shipFilter==='specified'?r.due===specifiedShipDate:shipFilter==='today'?r.due===dates.today:r.shipDate===dates[shipFilter]))):activeRows,chartCounts=chartRows.reduce((a,r)=>(a[r.status]=(a[r.status]||0)+1,a),{}),chartLabels={'today-ng':'本日出荷・未完成','today':'本日製造期限','tomorrow':'明日出荷','overdue':'製造期限切れ','specified':'指定日製造期限','hold':'保留中'},chartTotal=chartRows.length,chartDone=chartCounts['完成']||0,chartNew=chartCounts['未着手']||0,chartCancel=(chartCounts['ｷｬﾝｾﾙ']||0)+(chartCounts['キャンセル']||0),chartActive=Math.max(0,chartTotal-chartDone-chartNew-chartCancel),chartEffective=Math.max(0,chartTotal-chartCancel),chartRate=chartEffective?chartDone/chartEffective*100:0,cp1=chartRate,cp2=cp1+(chartEffective?chartActive/chartEffective*100:0),cp3=cp2+(chartEffective?chartNew/chartEffective*100:0);if(shipFilter==='overdue'){
+function renderStats(){if(!dataReady)return;const heldRows=rows.filter(isHoldRow),activeRows=rows.filter(row=>!isHoldRow(row));let c=false?summary:activeRows.reduce((a,r)=>(a[r.status]=(a[r.status]||0)+1,a),{});let total=false?3602:activeRows.length,done=c['完成']||0,newc=c['未着手']||0,cancel=(c['ｷｬﾝｾﾙ']||0)+(c['キャンセル']||0),active=Math.max(0,total-done-newc-cancel),empty=false?232:activeRows.filter(r=>!r.owner).length,effectiveTotal=Math.max(0,total-cancel),rate=effectiveTotal?done/effectiveTotal*100:0;$('kTotal').textContent=fmt(total);$('kDone').textContent=fmt(done);$('kActive').textContent=fmt(active);$('kNew').textContent=fmt(newc);$('kEmpty').textContent=fmt(empty);$('kRate').textContent=`完了率 ${rate.toFixed(1)}%`;let dates=getShipDates(),chartRows=shipFilter==='hold'?heldRows:shipFilter?(shipFilter==='today-ng'?activeRows.filter(r=>r.shipDate===dates.today&&r.status!=='完成'&&!r.status.includes('ｷｬﾝｾﾙ')&&!r.status.includes('キャンセル')):shipFilter==='overdue'?activeRows.filter(isOverdueItem):activeRows.filter(r=>(shipFilter==='specified'?r.due===specifiedShipDate:shipFilter==='today'?r.due===dates.today:r.shipDate===dates[shipFilter]))):activeRows,chartCounts=chartRows.reduce((a,r)=>(a[r.status]=(a[r.status]||0)+1,a),{}),chartLabels={'today-ng':'本日出荷・未完成','today':'本日製造期限','tomorrow':'明日出荷','overdue':'製造期限切れ','specified':'指定日製造期限','hold':'保留中'},chartTotal=chartRows.length,chartDone=chartCounts['完成']||0,chartNew=chartCounts['未着手']||0,chartCancel=(chartCounts['ｷｬﾝｾﾙ']||0)+(chartCounts['キャンセル']||0),chartActive=Math.max(0,chartTotal-chartDone-chartNew-chartCancel),chartEffective=Math.max(0,chartTotal-chartCancel),chartRate=chartEffective?chartDone/chartEffective*100:0,cp1=chartRate,cp2=cp1+(chartEffective?chartActive/chartEffective*100:0),cp3=cp2+(chartEffective?chartNew/chartEffective*100:0);if(shipFilter==='overdue'){
   const processOrder=['CAD/CAM','切断','曲げ','溶接','塗装','組立','仕上','未着手'];
   const processColors=['#F4C430','#F57C00','#EC6CB9','#E53935','#43A047','#7E57C2','#B0BEC5','#78909C'];
   const processData=processOrder
@@ -4839,7 +4822,7 @@ function applyStandardBreakdown(button){
   if(modalCard){modalCard.scrollTop=0;modalCard.style.transform='translate(0px,0px)'}
   document.body.style.overflow='hidden';
 }
-function render(){renderStats();refreshFilters();renderTable();layoutStandardJSearch();renderStandardJPreview()}
+function render(){if(!dataReady)return;renderStats();refreshFilters();renderTable();layoutStandardJSearch();renderStandardJPreview()}
 function captureUiState(){
   return {
     shipFilter,
@@ -5061,7 +5044,7 @@ async function getCsvGithubUpdatedAt(csvResponse){
       }
 
       const api=`https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/commits?path=${encodeURIComponent(csvPath)}&per_page=1`;
-      const r=await fetch(api,{cache:'no-store',headers:{'Accept':'application/vnd.github+json'}});
+      const r=await fetch(api,{cache:'no-store',signal:AbortSignal.timeout(8000),headers:{'Accept':'application/vnd.github+json'}});
       if(r.ok){
         const commits=await r.json();
         const iso=commits?.[0]?.commit?.committer?.date || commits?.[0]?.commit?.author?.date;
@@ -5088,8 +5071,25 @@ async function getCsvGithubUpdatedAt(csvResponse){
   return null;
 }
 
+function showCsvUpdatedAt(date){
+  if($('updated'))$('updated').textContent=date?date.toLocaleString('ja-JP'):'取得不可';
+  if($('csvUpdated'))$('csvUpdated').textContent=date?date.toLocaleString('ja-JP',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}):'取得不可';
+}
+// 同じ日に読んだデータがあれば、最新が届くまで先に表示する。
+function showCachedCsv(){
+  try{
+    const cache=JSON.parse(localStorage.getItem('scvCache')||'null');
+    if(!cache||cache.day!==getLocalDateKey()||!cache.rows?.length)return;
+    rows=cache.rows;dataReady=true;
+    $('loadingBanner').textContent='前回の数字を表示中… 最新データを読み込んでいます';
+    renderJNumberSearch();render();
+  }catch(err){console.warn('前回データの表示失敗:',err);}
+}
+
 async function loadSharedCsv(showMessage=true){
-  await spLoadPointMaster();
+  // マスターは待たずに読み込み、届いたら再描画する。
+  const before=SP_POINT_MASTER_SOURCE;
+  spLoadPointMaster().then(()=>{if(dataReady&&before!==SP_POINT_MASTER_SOURCE)render();});
   // Không cho nhiều lần tải CSV chạy chồng lên nhau.
   if(csvLoading) return;
   csvLoading=true;
@@ -5104,7 +5104,7 @@ async function loadSharedCsv(showMessage=true){
   const currentScroll=document.querySelector('.table-wrap')?.scrollTop||0;
 
   try{
-    const response=await fetch('SCV.csv?ts='+Date.now(),{cache:'no-store'});
+    const response=await fetch('SCV.csv?ts='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout(25000)});
     if(!response.ok) throw new Error('HTTP '+response.status);
 
     const buffer=await response.arrayBuffer();
@@ -5135,16 +5135,12 @@ async function loadSharedCsv(showMessage=true){
     fullStats=false;
     renderJNumberSearch();
 
-    // GitHub上で SCV.csv が最後に変更された時刻を表示する。
-    // ダッシュボードが30秒ごとに再読込されても、この時刻はCSV自体が更新されない限り変わらない。
-    const csvUpdatedAt=await getCsvGithubUpdatedAt(response);
-    $('updated').textContent=csvUpdatedAt ? csvUpdatedAt.toLocaleString('ja-JP') : '取得不可';
-    if($('csvUpdated')){
-      $('csvUpdated').textContent=csvUpdatedAt
-        ? csvUpdatedAt.toLocaleString('ja-JP',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false})
-        : '取得不可';
-      $('csvUpdateStatus')?.classList.remove('loading','error');
-    }
+    dataReady=true;
+    $('loadingBanner')?.remove();
+    try{localStorage.setItem('scvCache',JSON.stringify({day:getLocalDateKey(),rows:loaded}));}catch(_){}
+
+    // 更新時刻は数字の表示を止めないように後から取得する。
+    getCsvGithubUpdatedAt(response).then(showCsvUpdatedAt);
     updateShipLabels();
 
     // Cập nhật biểu đồ và bảng bằng chính mục đang được chọn tại thời điểm này.
@@ -5171,6 +5167,8 @@ async function loadSharedCsv(showMessage=true){
     }
   }catch(err){
     console.error(err);
+    const banner=$('loadingBanner');
+    if(banner)banner.textContent=dataReady?'⚠ 最新データを取得できません。前回の数字を表示中です（30秒後に再試行）':'⚠ データを読み込めません。30秒後に再試行します';
     $('csvUpdateStatus')?.classList.remove('loading');
     $('csvUpdateStatus')?.classList.add('error');
     if(showMessage){
@@ -5202,12 +5200,15 @@ document.querySelectorAll('[data-ship],[data-quick]').forEach(x=>{
 });
 
 (async()=>{
+  // 後ろのスクリプトが読み込まれる前に実行すると関数が未定義で止まるため待つ。
+  if(document.readyState==='loading')await new Promise(r=>document.addEventListener('DOMContentLoaded',r,{once:true}));
   await loadTodayResultSetting();
   updateShipLabels();
   updateGameClock();
   initJNumberSearch();
   mountBossMissionMessage();
-  render();
+  document.body.insertAdjacentHTML('beforeend','<div id="loadingBanner" style="position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:99999;padding:12px 24px;border-radius:8px;background:#ffcc33;color:#111;font-weight:800;font-size:18px;pointer-events:none">データ読込中…（数字はまだ表示されていません）</div>');
+  showCachedCsv();
   loadSharedCsv(true);
 })();
 loadBonusProgress();
@@ -5375,7 +5376,7 @@ async function spLoadPointMaster(){
   if(SP_POINT_MASTER_PROMISE)return SP_POINT_MASTER_PROMISE;
   SP_POINT_MASTER_PROMISE=(async()=>{
     try{
-      const response=await fetch(encodeURI(SP_POINT_MASTER_FILENAME)+'?ts='+Date.now(),{cache:'no-store'});
+      const response=await fetch(encodeURI(SP_POINT_MASTER_FILENAME)+'?ts='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout(20000)});
       if(!response.ok)throw new Error('master not found');
       const book=XLSX.read(await response.arrayBuffer(),{type:'array',raw:true});
       const sheet=book.Sheets['評価入力'];
@@ -5387,7 +5388,7 @@ async function spLoadPointMaster(){
       const loaded=data.slice(header+1).map(row=>({category:String(row[1]||'').trim(),size:String(row[2]||'').trim(),process:String(row[3]||'').trim(),point:numberOr(row[14],row[11],row[10]),setupPoint:numberOr(row[15],row[13],row[12])})).filter(item=>item.category&&item.size&&item.process&&Number.isFinite(item.point)&&Number.isFinite(item.setupPoint));
       if(!loaded.length)throw new Error('master empty');
       SP_POINT_RULES=loaded;SP_POINT_MASTER_SOURCE='Excelマスター';
-    }catch(error){SP_POINT_MASTER_SOURCE='内蔵マスター';}
+    }catch(error){SP_POINT_MASTER_SOURCE='内蔵マスター';SP_POINT_MASTER_PROMISE=null;}
     return SP_POINT_RULES;
   })();
   return SP_POINT_MASTER_PROMISE;
