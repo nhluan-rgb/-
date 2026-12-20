@@ -2553,7 +2553,9 @@ function updateBonusCampaignPanel(){
     ? `<div class="bonus-result waiting remaining-days-only achieved" role="status" aria-live="polite"><strong>達成！</strong></div>`
     : isNotAchievedDay
     ?`<div class="bonus-result not-achieved" role="status" aria-live="polite"><div class="bonus-failure-message">みんなでここまで頑張ってきたからこそ、あと一歩届かなかったことが悔しい。この悔しさを次の力に変えて、次こそ一緒に達成しよう。</div></div>`
-    : `<div class="bonus-result waiting remaining-days-only"><strong>残り実働 <span>${isPendingDay?1:remainingBonusBusinessDays(now,cycle.end)}</span> 日</strong></div>`;
+    : isPendingDay
+    ? `<div class="bonus-result waiting remaining-days-only"><strong>判定待ち</strong></div>`
+    : `<div class="bonus-result waiting remaining-days-only"><strong>残り実働 <span>${remainingBonusBusinessDays(now,cycle.end)}</span> 日</strong></div>`;
 
   box.innerHTML=`
     <div class="bonus-title">
