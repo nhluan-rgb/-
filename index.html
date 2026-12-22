@@ -1162,7 +1162,7 @@ html body.industrial-shipping .ship-urgent-hold-split .ship-card[data-ship="over
 <body class="industrial-shipping">
 <div class="app">
   <aside class="side"><div class="brand"><div class="mark">K</div><div><b>九州工場</b><small>生産進捗管理</small></div></div><nav class="nav"><button class="active"><span class="ico">▦</span><span class="txt">ダッシュボード</span></button><button><span class="ico">▤</span><span class="txt">製造指示一覧</span></button><button><span class="ico">◫</span><span class="txt">工程ボード</span></button><button><span class="ico">▥</span><span class="txt">納期カレンダー</span></button><button><span class="ico">♙</span><span class="txt">担当者別負荷</span></button></nav><div class="side-foot">最終更新<br><b id="updated">2026/07/20 19:41</b></div></aside>
-  <main class="main"><header class="top"><div class="world-title-row"><h1>新世界</h1></div><div class="csv-update-status" id="csvUpdateStatus" title="SCV.csv のGitHub最終更新時刻"><span class="csv-update-dot"></span><div class="csv-update-copy"><span class="csv-update-label">CSV 最終更新</span><b id="csvUpdated">--/-- --:--:--</b></div></div><div class="actions"><a class="btn" href="painting.html" style="text-decoration:none;background:#6d28d9;color:#fff;border-color:#6d28d9">🎨 塗装工程へ</a><button type="button" class="btn" style="background:#075985;color:white" onclick="bcPreset(1);document.getElementById('bracketCalc').showModal()">△ 三角形ブラケット</button><button type="button" class="btn" style="background:#0f766e;color:white" onclick="document.getElementById('ductCalc').showModal()">ダクトアングル</button><a class="btn" href="welding.html" style="text-decoration:none;background:#263b4a;color:#fff;border-color:#4f7085;box-shadow:0 3px 0 #14232d">🛠 工程管理</a></div></header>
+  <main class="main"><header class="top"><div class="world-title-row"><h1>新世界</h1></div><div class="csv-update-status" id="csvUpdateStatus" title="SCV.csv のGitHub最終更新時刻"><span class="csv-update-dot"></span><div class="csv-update-copy"><span class="csv-update-label">CSV 最終更新</span><b id="csvUpdated">--/-- --:--:--</b></div></div><div class="actions"><a class="btn" href="painting.html" style="text-decoration:none;background:#6d28d9;color:#fff;border-color:#6d28d9">🎨 塗装工程へ</a><button type="button" class="btn" style="background:#075985;color:white" onclick="bcPreset(1);document.getElementById('bracketCalc').showModal()">△ 三角形ブラケット</button><button type="button" class="btn" style="background:#0f766e;color:white" id="openDuctCalc" aria-haspopup="dialog" aria-controls="freeCalc" title="アルミダクトの自由入力">ダクトアングル</button><a class="btn" href="welding.html" style="text-decoration:none;background:#263b4a;color:#fff;border-color:#4f7085;box-shadow:0 3px 0 #14232d">🛠 工程管理</a></div></header>
   <div class="content"><div class="notice" id="notice"><span>ℹ SCV.csv を自動読込しています。30秒ごとに更新します。</span><button onclick="this.parentElement.remove()">×</button></div>
     <section class="ship-summary"><button class="ship-card ng" data-ship="today-ng"><div class="day">⚠ 本日出荷・未完成</div><div class="ship-value" id="shipNg">0件（0点）</div><div class="ship-sub">本日出荷で進捗が「完成」以外</div></button><button class="ship-card" data-ship="today"><div class="day">本日 製造期限</div><div class="ship-value" id="shipToday">0件（0点）</div><div class="ship-sub">製造期限が本日の製造指示</div></button><button class="ship-card" data-ship="tomorrow"><div class="day">明日 出荷</div><div class="ship-value" id="shipTomorrow">0件（0点）</div><div class="ship-sub">クリックして一覧表示</div></button><div class="ship-urgent-hold-split"><button class="ship-card overdue" data-ship="overdue"><div class="day">⚠ 製造期限切れ</div><div class="ship-value" id="shipOverdue">0件（0点）</div><div class="ship-sub">製造期限が本日より前で未完成</div></button><button class="ship-card hold-card" data-ship="hold"><div class="day">保留中</div><div class="ship-value" id="shipHold">0件（0点）</div><div class="ship-sub">保留のみ・全期間</div></button></div><button class="ship-card" data-ship="specified"><div class="day">指定日 製造期限</div><div class="ship-value" id="shipSpecified">0件（0点）</div><div class="ship-sub"><input id="specifiedDate" type="date" style="width:100%;margin-top:4px;border:1px solid var(--line);border-radius:5px;padding:6px" /></div></button></section>
     <section class="kpis"><div class="kpi" style="--k:var(--blue)"><div class="label">製造指示件数</div><div class="value" id="kTotal">3,602</div><div class="sub">九州工場</div></div><div class="kpi" style="--k:var(--green)"><div class="label">完成</div><div class="value" id="kDone">2,661</div><div class="sub" id="kRate">完了率 73.9%</div></div><div class="kpi" style="--k:var(--orange)"><div class="label">進行中</div><div class="value" id="kActive">630</div><div class="sub">各工程で作業中</div></div><div class="kpi" style="--k:#8b98a3"><div class="label">未着手</div><div class="value" id="kNew">218</div><div class="sub">早期着手が必要</div></div><div class="kpi" style="--k:var(--red)"><div class="label">担当者未設定</div><div class="value" id="kEmpty">232</div><div class="sub">要割り当て</div></div></section>
@@ -7510,39 +7510,127 @@ d.addEventListener('change',event=>{
 });
 for(const k of ['7','8','9','4','5','6','1','2','3','.','0','⌫','C','±','次へ']){let b=document.createElement('button');b.type='button';b.textContent=k;b.addEventListener('pointerdown',e=>e.preventDefault());b.onclick=()=>{if(!active)select(inputs[0]);if(k==='次へ'){let i=inputs[(inputs.indexOf(active)+1)%inputs.length];i.focus();select(i);return}if(fresh){buf=['⌫','±'].includes(k)?active.value:'';fresh=false}if(k==='C')buf='';else if(k==='⌫')buf=buf.slice(0,-1);else if(k==='±'){if(false)buf=buf.startsWith('-')?buf.slice(1):'-'+buf}else if(k!=='.'||!buf.includes('.'))buf+=k;active.value=buf;bcUpdate();};document.getElementById('bcKeyButtons').append(b)}
 })();
-</script><dialog id="ductCalc" style="width:min(1200px,95vw);max-height:94vh;border:1px solid #94a3b8;border-radius:14px;background:#f8fafc;color:#17212b;padding:20px"><style>#ductCalc::backdrop{background:#0f172ab8}#ductCalc input,#ductCalc select,#ductCalc button{font:inherit;padding:10px;border:1px solid #94a3b8;border-radius:6px;background:white;color:#17212b;min-width:0}#ductCalc label{display:grid;gap:4px;font-weight:bold}#ductCalc .dg{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px}#ductCalc svg{width:100%;height:auto;background:white;border:1px solid #cbd5e1;border-radius:8px}#ductCalc td,#ductCalc th{padding:8px;text-align:right;border-bottom:1px solid #cbd5e1}#ductCalc td:first-child{text-align:left}</style><button style="float:right" onclick="this.closest('dialog').close()">閉じる ×</button><h2>ダクトアングル切断計算</h2><button type="button" id="freeOpen" style="background:#0f766e;color:#fff;margin-bottom:10px">✏️ 自由入力</button><div class="dg"><label>アングル<select id="da"><option>3×25×25</option><option>3×30×30</option><option>3×40×40</option><option selected>5×40×40</option><option>4×50×50</option><option>6×50×50</option><option>6×65×65</option><option>6×75×75</option><option>9×75×75</option><option>7×90×90</option><option>10×90×90</option><option>7×100×100</option></select></label><label>上側直線<input id="du" type="number" value="100"></label><label>横方向の段差 X (mm)<input id="dx" type="number" value="200"></label><label>縦方向の段差 Y (mm)<input id="dy" type="number" value="200"></label><label>下側直線 S<input id="ds" type="number" value="250"></label><label>板厚 t (mm)<input id="dt" type="number" value="2" min="0" step="0.5"></label></div><div style="display:grid;grid-template-columns:minmax(0,3fr) minmax(150px,1fr);gap:12px;margin-top:12px"><svg id="ductSvg" viewBox="0 0 760 490"></svg><div><div id="ductActive">入力欄を選択</div><div id="ductKeys" style="display:grid;grid-template-columns:repeat(3,1fr);gap:5px"></div></div></div><p id="ductError" style="color:#b91c1c"></p><svg id="ductFlat" viewBox="0 0 760 650"></svg><small>図面寸法はアルミ板の外面。アングルは板の内側に当たるため、板厚tぶん内側へオフセットして計算。上・下の端は90°直角切り、斜材との接合部のみ留め切り。破線＝素材長（切り代なし）。θ＝直角基準。</small></dialog>
-<script>(()=>{const $=id=>document.getElementById(id), root=$('ductCalc'), inputs=[...root.querySelectorAll('input')];let active=inputs[0],fresh=true;const fmt=x=>x.toFixed(1), names=['上','上側','斜材','下側','下','左'];function update(){const [U,X,Y,S,T]=inputs.map(e=>Number(e.value)),W=X+100,H=U+Y+S,a=Number($('da').value.split('×')[1]);const err=$('ductError');$('ductSvg').innerHTML='';$('ductFlat').innerHTML='';if(inputs.some(e=>!e.value)||![U,X,Y,S].every(v=>Number.isFinite(v)&&v>0)||!(Number.isFinite(T)&&T>=0)){err.textContent='寸法を確認';return}const p=[[0,0],[W,0],[W,H-S-Y],[W-X,H-S],[W-X,H],[0,H]], n=p.length;const mk=ps=>ps.map((v,i)=>{let q=ps[(i+1)%n],x=q[0]-v[0],y=q[1]-v[1],l=Math.hypot(x,y);return {l,u:[x/l,y/l],normal:[-y/l,x/l]}}),e0=mk(p),rp=p.map((v,i)=>{const A=e0[(i+n-1)%n].normal,B=e0[i].normal,k=T/(1+A[0]*B[0]+A[1]*B[1]);if(i===1)return [v[0]+B[0]*T,v[1]+B[1]*T];if(i===4)return [v[0]+A[0]*T,v[1]+A[1]*T];return [v[0]+(A[0]+B[0])*k,v[1]+(A[1]+B[1])*k]}),edges=mk(rp);const turns=edges.map((e,i)=>{let prev=edges[(i+n-1)%n].u;return Math.atan2(prev[0]*e.u[1]-prev[1]*e.u[0],prev[0]*e.u[0]+prev[1]*e.u[1])});const d=turns.map(t=>a*Math.tan(t/2));d[1]=0;d[4]=0;turns[1]=0;turns[4]=0;const inner=rp.map((v,i)=>{let e=edges[i===4?3:i];return [v[0]+a*e.normal[0]+d[i]*e.u[0],v[1]+a*e.normal[1]+d[i]*e.u[1]]});const lengths=edges.map((e,i)=>e.l-d[i]-d[(i+1)%n]);if([1,2,3].some(k=>lengths[k]<=0)){err.textContent='辺幅に対して寸法不足';return}err.textContent='';const scale=Math.min(350/X,350/H), ox=100-(W-X)*scale,oy=55;const pt=v=>[ox+v[0]*scale,oy+v[1]*scale], poly=(vs,fill)=>`<polygon points="${vs.map(v=>v.join(',')).join(' ')}" fill="${fill}" stroke="#526779" stroke-width="1"/>`, line=(v,q,c,w=2)=>`<line x1="${v[0]}" y1="${v[1]}" x2="${q[0]}" y2="${q[1]}" stroke="${c}" stroke-width="${w}"/>`, text=(x,y,t,c='#17212b')=>`<text x="${x}" y="${y}" fill="${c}" font-size="15" font-weight="600">${t}</text>`;let svg='<defs><linearGradient id="ductMetal"><stop stop-color="#e2e8f0"/><stop offset="1" stop-color="#91a9bb"/></linearGradient></defs>';for(let i=1;i<=3;i++){let j=(i+1)%n,v=pt(rp[i]),q=pt(rp[j]);svg+=poly([v,q,[q[0]+12,q[1]-9],[v[0]+12,v[1]-9]],'#a3b7c5')}for(let i=1;i<=3;i++){let j=(i+1)%n,v=pt(p[i]),q=pt(p[j]);svg+=poly([v,q,[q[0]+12,q[1]-9],[v[0]+12,v[1]-9]],'#d98a1f')+poly([v,q,pt(rp[j]),pt(rp[i])],'#f5a524')}for(let i=1;i<=3;i++){let j=(i+1)%n;svg+=poly([pt(rp[i]),pt(rp[j]),pt(inner[j]),pt(inner[i])],'url(#ductMetal)')}let i=2,j=3;svg+=line(pt(rp[i]),pt(rp[j]),'#b91c1c',3)+line(pt(inner[i]),pt(inner[j]),'#0369a1',3);for(let k of [i,j])svg+=line(pt(rp[k]),pt(inner[k]),'#9333ea',2);svg+=`<rect x="520" y="50" width="14" height="14" fill="#f5a524" stroke="#526779"/><text x="542" y="62" fill="#17212b" font-size="14" font-weight="600">アルミ板 t=${T}mm</text><rect x="520" y="76" width="14" height="14" fill="#a3b7c5" stroke="#526779"/><text x="542" y="88" fill="#17212b" font-size="14" font-weight="600">アングル</text><text x="520" y="112" fill="#475569" font-size="12">図面寸法＝板の外面</text>`;const P=pt(p[2]),Q=pt(p[3]), dimX=Q[1]+45,dimY=P[0]+85, c='#475569';const dashDim=(v,q)=>`<line x1="${v[0]}" y1="${v[1]}" x2="${q[0]}" y2="${q[1]}" stroke="${c}" stroke-dasharray="4 4"/>`;svg+=dashDim(P,[P[0],dimX])+dashDim(Q,[Q[0],dimX])+line([Q[0],dimX],[P[0],dimX],c,1)+line([Q[0],dimX-5],[Q[0],dimX+5],c,2)+line([P[0],dimX-5],[P[0],dimX+5],c,2)+text((P[0]+Q[0])/2-25,dimX+20,'X '+X)+dashDim(P,[dimY,P[1]])+dashDim(Q,[dimY,Q[1]])+line([dimY,P[1]],[dimY,Q[1]],c,1)+line([dimY-5,P[1]],[dimY+5,P[1]],c,2)+line([dimY-5,Q[1]],[dimY+5,Q[1]],c,2)+text(dimY+10,(P[1]+Q[1])/2,'Y '+Y)+text(P[0]+25,oy+U*scale/2,'上 '+U)+text(Q[0]-85,oy+(U+Y+S/2)*scale,'下 '+S);$('ductSvg').innerHTML=svg;let flat='';for(const [row,k] of [1,2,3].entries()){const l=edges[k].l, d1=d[k],d2=d[(k+1)%n],lo=Math.min(0,d1),hi=Math.max(l,l-d2),blank=hi-lo,sc=Math.min(570/blank,65/a),x=95-lo*sc,y=75+row*210,h=a*sc;const v=[x,y],q=[x+l*sc,y],r=[x+(l-d2)*sc,y+h],z=[x+d1*sc,y+h],left=x+lo*sc,right=x+hi*sc;const dash=(u,v)=>`<line x1="${u[0]}" y1="${u[1]}" x2="${v[0]}" y2="${v[1]}" stroke="#64748b" stroke-width="1.5" stroke-dasharray="5 4"/>`;flat+=text(20,y-52,names[k]+'　切断図')+`<rect x="${left}" y="${y}" width="${right-left}" height="${h}" fill="#f1f5f9"/>`+poly([v,q,r,z],'#b4c6d3')+`<rect x="${left}" y="${y}" width="${right-left}" height="${h}" fill="none" stroke="#64748b" stroke-width="1.5" stroke-dasharray="5 4"/>`+line(v,q,'#b91c1c',3)+line(z,r,'#0369a1',3)+line(v,z,'#9333ea',2)+line(q,r,'#9333ea',2)+dash([left,y-23],[right,y-23])+dash([left,y-28],[left,y])+dash([right,y-28],[right,y])+text((left+right)/2-75,y-30,'切断前 '+fmt(blank)+' mm')+text(95,y-6,'L1 '+fmt(l),'#b91c1c')+text(95,y+h+20,'L2 '+fmt(lengths[k]),'#0369a1')+text(95,y+h+43,'D1 '+fmt(Math.abs(d1))+' / '+fmt(Math.abs(turns[k])*90/Math.PI)+'°','#9333ea')+text(380,y+h+43,'D2 '+fmt(Math.abs(d2))+' / '+fmt(Math.abs(turns[(k+1)%n])*90/Math.PI)+'°','#9333ea');} $('ductFlat').innerHTML=flat;};inputs.forEach(e=>{e.addEventListener('focus',()=>{active=e;fresh=true;$('ductActive').textContent=e.parentNode.firstChild.textContent});e.addEventListener('input',update)});$('da').onchange=update;for(const k of ['7','8','9','4','5','6','1','2','3','.','0','⌫','C','次へ']){let b=document.createElement('button');b.textContent=k;b.type='button';b.onclick=()=>{if(k==='次へ'){active=inputs[(inputs.indexOf(active)+1)%inputs.length];active.focus();return}let v=fresh?'':active.value;fresh=false;if(k==='C')v='';else if(k==='⌫')v=v.slice(0,-1);else v+=k;active.value=v;update()};$('ductKeys').append(b)}update()})();</script>
-<dialog id="freeCalc" style="width:min(1150px,96vw);max-height:94vh;border:1px solid #94a3b8;border-radius:14px;background:#f8fafc;color:#17212b;padding:16px">
-<style>#freeCalc svg{width:100%;background:#fff;border:1px solid #cbd5e1;border-radius:8px;touch-action:none;display:block}#freeCalc button,#freeCalc input{font:inherit;padding:8px 12px;border:1px solid #94a3b8;border-radius:6px;background:#fff;color:#17212b}#freeCalc input{width:100px}#freeCalc .r{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}#freeCalc .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:10px}</style>
-<div class="r"><b>自由入力（3本の線を順番に描く）</b><button type="button" id="fUndo">1本戻す</button><button type="button" id="fClear">全部消す</button><button type="button" id="fLR">⇆ 左右反転</button><button type="button" id="fUD">⇅ 上下反転</button><button type="button" id="fSide">内側⇄外側</button><button type="button" onclick="freeCalc.close()" style="margin-left:auto">閉じる ×</button></div>
-<div class="g"><svg id="fDraw" viewBox="0 0 500 420"></svg><svg id="f3d" viewBox="0 0 500 420"></svg></div>
-<div class="r" style="align-items:flex-start;gap:20px"><div id="fInputs"></div><div id="fKeys" style="display:grid;grid-template-columns:repeat(3,56px);gap:5px"></div></div><p id="fMsg" style="color:#b91c1c;margin:6px 0"></p><svg id="fFlat" viewBox="0 0 760 630"></svg>
-<small>左で線を引くと右に立体図を表示。①は水平・垂直に補正し、③は①と直角。長さは図面寸法（板の外面）を入力。角度は右が0°、下が90°。板厚とアングルはダクトアングル画面の選択値。</small>
+</script>
+<dialog id="freeCalc" aria-labelledby="freeCalcTitle">
+<style>
+#freeCalc{width:min(1150px,96vw);max-height:94vh;border:1px solid #94a3b8;border-radius:14px;background:#f8fafc;color:#17212b;padding:0 16px 16px;overscroll-behavior:contain}
+#freeCalc::backdrop{background:#0f172ab8}
+#freeCalc svg{width:100%;min-width:0;height:auto;background:#fff;border:1px solid #cbd5e1;border-radius:8px;display:block}
+#freeCalc #fDraw{touch-action:none;cursor:crosshair}
+#freeCalc button,#freeCalc input,#freeCalc select{font:inherit;padding:8px 12px;border:1px solid #94a3b8;border-radius:6px;background:#fff;color:#17212b;min-height:42px}
+#freeCalc button,#freeCalc select{cursor:pointer}
+#freeCalc button:hover{background:#f1f5f9;border-color:#475569}
+#freeCalc :focus-visible,#freeCalc #dt.is-active{outline:3px solid #1d6fa5;outline-offset:1px}
+#freeCalc input{width:100px}
+#freeCalc .f-header{display:flex;align-items:center;flex-wrap:wrap;gap:10px 24px;position:sticky;top:0;z-index:1;padding:12px 0;background:#f8fafc;border-bottom:1px solid #cbd5e1}
+#freeCalcTitle{margin:0;font-size:20px;line-height:1.35;color:#17212b}
+#freeCalcTitle span{color:#0f766e;margin-left:10px}
+#freeCalc .f-materials{display:flex;align-items:center;flex-wrap:wrap;gap:8px 20px}
+#freeCalc .f-materials label{display:flex;align-items:center;gap:8px;font-weight:700}
+#freeCalc #da{min-width:164px;font-size:17px;font-weight:700;border:2px solid #0f766e;background:#f0fdfa;color:#115e59}
+#freeCalc #dt{width:86px}
+#freeCalc #fClose{margin-left:auto;white-space:nowrap}
+#freeCalc .r{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+#freeCalc .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:10px}
+#freeCalc #fMsg{margin-left:auto;font-weight:600;color:#b91c1c}
+#freeCalc #fMsg.guide{color:#475569}
+#freeCalc .f-entry{align-items:flex-start;gap:10px 20px}
+#freeCalc #fInputs{min-width:0;flex:1 1 570px}
+#freeCalc #fKeys{display:grid;grid-template-columns:repeat(3,56px);gap:5px}
+#freeCalc #fFlat:empty{display:none}
+#freeCalc #fInputs:empty::before{content:"線を描くと、長さの入力欄が表示されます。";display:block;color:#475569;padding:10px 0}
+#freeCalc small{display:block;margin-top:10px;color:#475569;line-height:1.7}
+@media(max-width:940px){
+  #freeCalc .f-materials{order:1;flex-basis:100%}
+  #freeCalc .f-header{position:static}
+}
+@media(max-width:580px){
+  #freeCalc{padding:0 10px 12px}
+  #freeCalcTitle{font-size:17px}
+  #freeCalc .f-header{gap:8px}
+  #freeCalc .f-materials label{width:100%;justify-content:space-between}
+  #freeCalc #dt{width:164px}
+  #freeCalc #fMsg{margin-left:0}
+}
+@media(max-height:520px){#freeCalc .f-header{position:static}}
+</style>
+<div class="f-header">
+  <h2 id="freeCalcTitle">アルミダクト<span>自由入力</span></h2>
+  <div class="f-materials">
+    <label for="da">アングル<select id="da"><option>3×25×25</option><option>3×30×30</option><option>3×40×40</option><option selected>5×40×40</option><option>4×50×50</option><option>6×50×50</option><option>6×65×65</option><option>6×75×75</option><option>9×75×75</option><option>7×90×90</option><option>10×90×90</option><option>7×100×100</option></select></label>
+    <label for="dt">アルミ板厚 t (mm)<input id="dt" type="number" inputmode="decimal" value="2" min="0" step="0.5" required></label>
+  </div>
+  <button type="button" id="fClose">閉じる ×</button>
+</div>
+<div class="r">
+  <button type="button" id="fUndo">1本戻す</button><button type="button" id="fClear">全部消す</button>
+  <button type="button" id="fLR">⇆ 左右反転</button><button type="button" id="fUD">⇅ 上下反転</button>
+  <button type="button" id="fSide">内側⇄外側</button>
+  <span id="fMsg" role="status"></span>
+</div>
+<div class="g"><svg id="fDraw" viewBox="0 0 500 420" aria-label="作図エリア"></svg><svg id="f3d" viewBox="0 0 500 420" aria-label="立体図"></svg></div>
+<div class="r f-entry"><div id="fInputs"></div><div id="fKeys"></div></div>
+<svg id="fFlat" viewBox="0 0 760 630" aria-label="切断図"></svg>
+<small>寸法はアルミ板の外面を基準にします。①は水平または垂直、③は①と直角になります。②はX・Yから角度を自動計算します。アングルや板厚を変更すると、立体図と切断図が更新されます。</small>
 </dialog>
-<script>(()=>{const $=i=>document.getElementById(i),dr=$('fDraw'),v3=$('f3d');let S=[],start=null,side=1,flip=1,act=[0,'len'],buf=null;
+<script>(()=>{const $=i=>document.getElementById(i),dr=$('fDraw'),v3=$('f3d');
+const dialog=$('freeCalc'),angle=$('da'),plate=$('dt'),msg=$('fMsg');
+let S=[],start=null,side=1,flip=1,act=[0,'len'],buf=null;
 const rad=Math.PI/180,pos=(s,e)=>{const p=s.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const q=p.matrixTransform(s.getScreenCTM().inverse());return[q.x,q.y]},dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
 const ln=(a,b,c,w=3)=>`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${c}" stroke-width="${w}"/>`,tx=(x,y,t,c='#17212b')=>`<text x="${x}" y="${y}" fill="${c}" font-size="15" font-weight="600">${t}</text>`,pg=(p,f,o=1)=>`<polygon points="${p.join(' ')}" fill="${f}" fill-opacity="${o}" stroke="#526779"/>`;
-function drawPad(cur){let s='';S.forEach((l,i)=>{s+=ln(l.a,l.b,'#0369a1')+tx((l.a[0]+l.b[0])/2+8,(l.a[1]+l.b[1])/2,'①②③'[i])});if(cur)s+=ln(start,cur,'#d98a1f');if(!S.length&&!cur)s+=tx(150,210,'ここに線を3本引く','#64748b');dr.innerHTML=s}
+function drawPad(cur){let s='';S.forEach((l,i)=>{s+=ln(l.a,l.b,'#0369a1')+tx((l.a[0]+l.b[0])/2+8,(l.a[1]+l.b[1])/2,'①②③'[i])});if(cur)s+=ln(start,cur,'#d98a1f');if(!S.length&&!cur)s+='<text x="250" y="210" text-anchor="middle" font-size="17" font-weight="600" fill="#475569">ここに線を3本、順番に描いてください</text>';dr.innerHTML=s}
 dr.onpointerdown=e=>{if(S.length<3){start=pos(dr,e);dr.setPointerCapture(e.pointerId)}};
 dr.onpointermove=e=>{if(start)drawPad(pos(dr,e))};
 dr.onpointerup=e=>{if(!start)return;let a=start,b=pos(dr,e);start=null;if(dist(a,b)<20)return drawPad();
 if(S.length){const p=S[S.length-1];if(S.length==1&&Math.min(dist(p.a,a),dist(p.a,b))<Math.min(dist(p.b,a),dist(p.b,b)))[p.a,p.b]=[p.b,p.a];if(dist(p.b,b)<dist(p.b,a))[a,b]=[b,a]}
+if(act[1]==='t'){act=[0,'len'];buf=null}
 S.push({a,b});build()};
 dr.onpointercancel=()=>{start=null;drawPad()};
-/* 手書きの向きを5°単位に補正し、線をつなぐ */
-function build(){let end=null;S.forEach(l=>{if(l.len===undefined||l.auto){l.ang=Math.round(Math.atan2(l.b[1]-l.a[1],l.b[0]-l.a[0])/rad/5)*5;l.len=Math.max(10,Math.round(dist(l.a,l.b)/10)*10);if(l===S[0])l.ang=Math.round(l.ang/90)*90;if(l===S[2])l.sg=Math.sin((l.ang-S[0].ang)*rad)>=0?1:-1}
-if(l===S[2]&&!l.free)l.ang=((S[0].ang+90*l.sg+540)%360)-180;
+/* ①は水平・垂直、②はX・Yから角度を自動計算、③は①と直角 */
+function build(){let end=null;S.forEach((l,i)=>{if(l.ang===undefined){const dx=l.b[0]-l.a[0],dy=l.b[1]-l.a[1],r=v=>Math.max(10,Math.round(Math.abs(v)/10)*10);l.ang=Math.atan2(dy,dx)/rad;
+if(i==0)l.ang=Math.round(l.ang/90)*90;if(i==1){l.X=r(dx);l.Y=r(dy)}else l.len=r(dist(l.a,l.b));if(i==2)l.sg=Math.sin((l.ang-S[0].ang)*rad)>=0?1:-1}
+if(i==1){const sx=Math.cos(l.ang*rad)<-1e-9?-1:1,sy=Math.sin(l.ang*rad)<-1e-9?-1:1;l.ang=Math.atan2(sy*l.Y,sx*l.X)/rad;l.len=Math.hypot(l.X,l.Y)}
+if(i==2)l.ang=((S[0].ang+90*l.sg+540)%360)-180;
 const a=end||l.a,d=dist(l.a,l.b);l.a=a;end=l.b=[a[0]+d*Math.cos(l.ang*rad),a[1]+d*Math.sin(l.ang*rad)]});
-$('fInputs').innerHTML=S.map((l,i)=>`<div class="r">${'①②③'[i]} ${[['len','長さ','mm'],['ang','角度','°']].map(([k,n,un])=>{const on=act[0]==i&&act[1]==k;return`${n}<input type="text" inputmode="decimal" data-i="${i}" data-k="${k}" value="${on&&buf!==null?buf:l[k]}"${on?' style="outline:3px solid #1d6fa5"':''}>${un}`}).join('　')}</div>`).join('');drawPad();calc()}
-function setVal(i,k,v){const x=Number(v);if(v===''||!Number.isFinite(x)||!S[i])return;S[i][k]=x;if(i==2&&k=='ang')S[i].free=true}
-$('fInputs').onfocusin=e=>{const{i,k}=e.target.dataset;act=[Number(i),k];buf=null;$('fInputs').querySelectorAll('input').forEach(x=>x.style.outline=x===e.target?'3px solid #1d6fa5':'')};
-$('fInputs').onchange=e=>{const{i,k}=e.target.dataset;buf=null;setVal(Number(i),k,e.target.value);build()};
-['7','8','9','4','5','6','1','2','3','±','0','.','C','⌫','次へ'].forEach(key=>{const b=document.createElement('button');b.type='button';b.textContent=key;b.onclick=()=>{let[i,k]=act;if(!S[i])return;
-if(key=='次へ'){const n=(i*2+(k=='ang')+1)%(S.length*2);act=[n>>1,n%2?'ang':'len'];buf=null;return build()}
-let v=buf===null?'':buf;if(key=='C')v='';else if(key=='⌫')v=(buf===null?String(S[i][k]):v).slice(0,-1);else if(key=='±'){v=buf===null?String(S[i][k]):v;v=v[0]=='-'?v.slice(1):'-'+v}else if(key!='.'||!v.includes('.'))v+=key;
-buf=v;setVal(i,k,v);build()};$('fKeys').append(b)});
-function calc(){v3.innerHTML='';$('fFlat').innerHTML='';$('fMsg').textContent='';if(S.length<3){$('fMsg').textContent=`あと${3-S.length}本描いてください`;return}
-const T=Math.max(0,Number($('dt').value)||0),[at,a]=$('da').value.split('×').map(Number);
+plate.classList.toggle('is-active',act[1]==='t');
+const box=$('fInputs'),field=(i,k,n)=>`${n}<input type="text" inputmode="decimal" data-i="${i}" data-k="${k}">mm`;
+if(box.dataset.n!=S.length){box.dataset.n=S.length;box.innerHTML=S.map((l,i)=>`<div class="r">${'①②③'[i]} ${i==1?field(1,'X','X')+'　'+field(1,'Y','Y')+'<span id="fAng2"></span>':field(i,'len','長さ')}</div>`).join('')}
+box.querySelectorAll('input').forEach(x=>{const{i,k}=x.dataset,on=act[0]==i&&act[1]==k;x.value=on&&buf!==null?buf:S[i][k];x.style.outline=on?'3px solid #1d6fa5':''});
+if(S[1])$('fAng2').textContent=`→ 角度 ${(Math.atan2(S[1].Y,S[1].X)/rad).toFixed(1)}°（自動）　斜めの長さ ${S[1].len.toFixed(1)}`;drawPad();calc()}
+function setVal(i,k,v){const x=Number(v);if(x>0&&S[i])S[i][k]=x}
+const pick=e=>{const{i,k}=e.target.dataset;if(!k||(act[0]==i&&act[1]==k))return;act=[Number(i),k];buf=null;build()};
+$('fInputs').onfocusin=pick;$('fInputs').onclick=pick;
+$('fInputs').oninput=e=>{const{i,k}=e.target.dataset;act=[Number(i),k];buf=e.target.value;setVal(Number(i),k,buf);build()};
+// アルミ板厚も寸法と同じテンキーで入力できる。
+angle.addEventListener('change',calc);
+plate.addEventListener('focus',()=>{act=[-1,'t'];buf=null;build()});
+plate.addEventListener('input',()=>{if(act[1]==='t')buf=plate.value;calc()});
+['7','8','9','4','5','6','1','2','3','C','0','.','⌫'].forEach(key=>{
+  const b=document.createElement('button');b.type='button';b.textContent=key;
+  b.onclick=()=>{
+    const [i,k]=act,editingPlate=k==='t';
+    if(!editingPlate&&!S[i])return;
+    let v=buf??'';
+    if(key==='C')v='';
+    else if(key==='⌫')v=(buf??(editingPlate?plate.value:String(S[i][k]))).slice(0,-1);
+    else if(key!=='.'||!v.includes('.'))v+=key;
+    buf=v;
+    if(editingPlate){
+      plate.value=v.endsWith('.')?v.slice(0,-1):v;
+      calc();
+    }else{setVal(i,k,v);build()}
+  };
+  $('fKeys').append(b);
+});
+function calc(){
+v3.innerHTML='';$('fFlat').innerHTML='';msg.textContent='';msg.classList.remove('guide');
+const T=plate.valueAsNumber,a=Number(angle.value.split('×')[1]);
+if(!Number.isFinite(T)||T<0){msg.textContent='アルミ板厚を0以上の数値で入力してください';return}
+if(S.length<3){
+  msg.classList.add('guide');msg.textContent=`あと${3-S.length}本描いてください`;
+  v3.innerHTML='<text x="250" y="210" text-anchor="middle" font-size="17" font-weight="600" fill="#64748b">立体図</text>';
+  return;
+}
 const turn=(i)=>((S[i].ang-S[i-1].ang)%360+540)%360-180;side=(Math.sign(turn(1)+turn(2))||Math.sign(turn(1))||1)*flip;
 const u=S.map(l=>[Math.cos(l.ang*rad),Math.sin(l.ang*rad)]),n=u.map(d=>[-d[1]*side,d[0]*side]),P=[[0,0]];
 S.forEach((l,i)=>P.push([P[i][0]+u[i][0]*l.len,P[i][1]+u[i][1]*l.len]));
@@ -7553,8 +7641,8 @@ const L=u.map((d,i)=>({l:dot(R[i],R[i+1],d),l2:dot(I[i],I[i+1],d),d1:dot(R[i],I[
 if(L.some(x=>x.l<=0||x.l2<=0)){$('fMsg').textContent='アングル幅に対して寸法不足';return}
 show3d(O,R,I,T);
 $('fFlat').innerHTML=L.map((g,k)=>{const lo=Math.min(0,g.d1),hi=Math.max(g.l,g.l-g.d2),sc=Math.min(570/(hi-lo),65/a),x=95-lo*sc,y=75+k*210,h=a*sc,v=[x,y],q=[x+g.l*sc,y],r=[x+(g.l-g.d2)*sc,y+h],z=[x+g.d1*sc,y+h],f=n=>n.toFixed(1);
-return tx(20,y-52,'①②③'[k]+'　切断図')+`<rect x="${x+lo*sc}" y="${y}" width="${(hi-lo)*sc}" height="${h}" fill="#f1f5f9" stroke="#64748b" stroke-dasharray="5 4"/>`+pg([v,q,r,z],'#b4c6d3')+ln(v,q,'#b91c1c')+ln(z,r,'#0369a1')+tx(250,y-20,'切断前 '+f(hi-lo)+' mm')+tx(95,y-6,'L1 '+f(g.l),'#b91c1c')+tx(95,y+h+20,'L2 '+f(g.l2),'#0369a1')+tx(95,y+h+43,`D1 ${f(Math.abs(g.d1))} / ${g.t[0]}°`,'#9333ea')+tx(380,y+h+43,`D2 ${f(Math.abs(g.d2))} / ${g.t[1]}°`,'#9333ea')}).join('')}
-/* ダクトアングル画面と同じ描き方 */
+return tx(20,y-52,'①②③'[k]+'　切断図')+`<rect x="${x+lo*sc}" y="${y}" width="${(hi-lo)*sc}" height="${h}" fill="#f1f5f9" stroke="#64748b" stroke-dasharray="5 4"/>`+pg([v,q,r,z],'#b4c6d3')+ln(v,q,'#b91c1c')+ln(z,r,'#0369a1')+tx(250,y-20,'切断前 '+f(hi-lo)+' mm')+tx(95,y-6,'L1 '+f(g.l),'#b91c1c')+tx(95,y+h+20,'L2 '+f(g.l2),'#0369a1')+tx(95,y+h+43,`D1 ${f(Math.abs(g.d1))} / ${+g.t[0].toFixed(1)}°`,'#9333ea')+tx(380,y+h+43,`D2 ${f(Math.abs(g.d2))} / ${+g.t[1].toFixed(1)}°`,'#9333ea')}).join('')}
+/* アルミ板とアングルの立体図 */
 function show3d(O,R,I,T){const xs=O.map(p=>p[0]),ys=O.map(p=>p[1]),x0=Math.min(...xs),y0=Math.min(...ys),w=Math.max(...xs)-x0,h=Math.max(...ys)-y0,sc=Math.min(300/(w||1),230/(h||1));
 const pt=p=>[250+(p[0]-x0-w/2)*sc,190+(p[1]-y0-h/2)*sc],up=p=>[p[0]+12,p[1]-9],o=O.map(pt),k=T?Math.max(1,7/(T*sc)):1,r0=R.map(pt),r=r0.map((p,i)=>[o[i][0]+(p[0]-o[i][0])*k,o[i][1]+(p[1]-o[i][1])*k]),q=I.map(pt).map((p,i)=>[p[0]+r[i][0]-r0[i][0],p[1]+r[i][1]-r0[i][1]]),E=[0,1,2];
 let g='<defs><linearGradient id="fMetal"><stop stop-color="#e2e8f0"/><stop offset="1" stop-color="#91a9bb"/></linearGradient></defs>';
@@ -7562,13 +7650,24 @@ E.forEach(i=>g+=pg([r[i],r[i+1],up(r[i+1]),up(r[i])],'#a3b7c5'));
 E.forEach(i=>g+=pg([o[i],o[i+1],up(o[i+1]),up(o[i])],'#d98a1f')+pg([o[i],o[i+1],r[i+1],r[i]],'#f5a524'));
 E.forEach(i=>g+=pg([r[i],r[i+1],q[i+1],q[i]],'url(#fMetal)'));
 g+=ln(r[1],r[2],'#b91c1c')+ln(q[1],q[2],'#0369a1')+ln(r[1],q[1],'#9333ea',2)+ln(r[2],q[2],'#9333ea',2);
-S.forEach((l,i)=>{const a=o[i],b=o[i+1],d=[Math.cos(l.ang*rad),Math.sin(l.ang*rad)],n=[d[1]*side,-d[0]*side],m=v=>[v[0]+n[0]*38,v[1]+n[1]*38];
+S.forEach((l,i)=>{if(i==1)return;const a=o[i],b=o[i+1],d=[Math.cos(l.ang*rad),Math.sin(l.ang*rad)],n=[d[1]*side,-d[0]*side],m=v=>[v[0]+n[0]*38,v[1]+n[1]*38];
 g+=`<path d="M${a}L${m(a)}L${m(b)}L${b}" fill="none" stroke="#475569" stroke-dasharray="4 4"/>`+`<text x="${(m(a)[0]+m(b)[0])/2+n[0]*22}" y="${(m(a)[1]+m(b)[1])/2+n[1]*16+5}" text-anchor="middle" font-size="15" font-weight="600">${'①②③'[i]} ${l.len}</text>`});
-const d=S[1];v3.innerHTML=g+tx(12,400,`橙＝アルミ板 t=${T}mm（外側・太く表示）　灰＝アングル（内側）`)+tx(12,22,`② X ${Math.abs(d.len*Math.cos(d.ang*rad)).toFixed(1)}　Y ${Math.abs(d.len*Math.sin(d.ang*rad)).toFixed(1)}`,'#475569')}
+const d=S[1],A=o[1],B=o[2],N=[Math.sin(d.ang*rad)*side,-Math.cos(d.ang*rad)*side],
+ly=N[1]<0?Math.min(A[1],B[1])-38:Math.max(A[1],B[1])+38,lx=N[0]<0?Math.min(A[0],B[0])-38:Math.max(A[0],B[0])+38,dash=(p,q)=>`<path d="M${p}L${q}" stroke="#475569" stroke-dasharray="4 4"/>`;
+g+=dash(A,[A[0],ly])+dash(B,[B[0],ly])+ln([A[0],ly],[B[0],ly],'#475569',1)+dash(A,[lx,A[1]])+dash(B,[lx,B[1]])+ln([lx,A[1]],[lx,B[1]],'#475569',1)
++`<text x="${(A[0]+B[0])/2}" y="${ly+(N[1]<0?-8:20)}" text-anchor="middle" font-size="15" font-weight="600">X ${d.X}</text><text x="${lx+(N[0]<0?-8:8)}" y="${(A[1]+B[1])/2}" text-anchor="${N[0]<0?'end':'start'}" font-size="15" font-weight="600">Y ${d.Y}</text>`;
+v3.innerHTML=g+tx(12,400,`橙＝アルミ板 t=${T}mm（強調表示）　灰＝アングル ${angle.value}`)}
 $('fUndo').onclick=()=>{S.pop();act=[0,'len'];buf=null;build()};$('fClear').onclick=()=>{S=[];act=[0,'len'];buf=null;build()};$('fSide').onclick=()=>{flip=-flip;calc()};
 const mirror=lr=>{S.forEach(l=>{[l.a,l.b]=[l.a,l.b].map(p=>lr?[500-p[0],p[1]]:[p[0],420-p[1]]);l.ang=(((lr?180-l.ang:-l.ang)%360+540)%360)-180;if(l.sg)l.sg=-l.sg});buf=null;build()};
 $('fLR').onclick=()=>mirror(true);$('fUD').onclick=()=>mirror(false);
-$('freeOpen').onclick=()=>{$('freeCalc').showModal();build()};})();</script>
+$('openDuctCalc').addEventListener('click',()=>{
+  if(act[1]==='t'){act=[0,'len'];buf=null}
+  build();
+  dialog.showModal();
+  dialog.scrollTop=0;
+});
+$('fClose').addEventListener('click',()=>dialog.close());
+})();</script>
 </body>
 </html>
 
