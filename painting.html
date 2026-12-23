@@ -1820,20 +1820,24 @@ function sizeText(r){
 }
 // 配送便: 種類ごとに色分け [判定文字, 背景色, 文字色] ※上から順に判定
 const CARRIER_COLORS=[
-  ['福山通運','#1450c8','#fff'],
-  ['佐川','#00796b','#fff'],
+  ['福山通運','linear-gradient(90deg,#d7141a 0 14px,#fff 14px 18px,#00783c 18px)','#fff'],
+  ['佐川','#005bac','#fff'],
   ['スポット','#d81b78','#fff'],
-  ['ヤマックス','#6a1b9a','#fff'],
+  ['ヤマックス','#f57c00','#fff'],
   ['チャーター','#c62828','#fff'],
   ['イトカツ','#5d4037','#fff'],
-  ['北九州','#e65100','#fff'],
-  ['自社便','#2e7d32','#fff'],
+  ['北九州','#6a1b9a','#fff'],
+  ['自社便','#7b1f3a','#fff'],
   ['沖縄','#00d5f0','#00262e'],
   ['店頭','#ffd600','#2b2100'],
   ['営業配達','#c0ca33','#222600'],
   ['航空','#111111','#fff'],
   ['伝票のみ','#9e9e9e','#111']
 ];
+function carrierLogo(key){
+  const name=Object.keys(CARRIER_LOGOS).find(n=>key.includes(n));
+  return name?`<img class="carrier-logo" src="${CARRIER_LOGOS[name]}" alt="" onerror="this.remove()">`:'';
+}
 function carrierBadge(value){
   const text=String(value||'').trim();
   if(!text)return '<span class="carrier-band carrier-none"><small>配送便</small><b>未設定</b></span>';
