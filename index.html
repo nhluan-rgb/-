@@ -7328,16 +7328,35 @@ renderStandardJPreview();
 </script>
 <dialog id="bracketCalc" style="width:min(1250px,96vw);max-height:94vh;border:1px solid #94a3b8;border-radius:14px;padding:24px;color:#17212b;background:#f8fafc"><style>#bracketCalc::backdrop{background:#0f172ab8}#bracketCalc .bcgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}#bracketCalc label{display:grid;gap:5px;font-weight:bold}#bracketCalc input,#bracketCalc select{width:100%;padding:10px;border:1px solid #94a3b8;border-radius:6px;background:white}#bracketCalc .bcresult{background:white;border:1px solid #cbd5e1;border-radius:8px;padding:15px}#bracketCalc output{display:block;font-size:32px;font-weight:900;color:#075985}
 #bracketCalc label[hidden]{display:none}
+#bracketCalc .bcgrid input,#bracketCalc .bcgrid select{height:44px;padding:0 10px;min-width:0}
+#bracketCalc .bcgrid input,#bracketCalc .bcgrid select{font-family:"Yu Gothic UI",Meiryo,"Noto Sans CJK JP",sans-serif}
+#bracketCalc .bcgrid{margin-bottom:10px}
 #bcVisual > :first-child{min-width:0}
 #bcJointMode{min-width:0;font-size:15px;font-weight:600;color:#064e49}
 #bcModeRow{min-width:0}
 #bcCutMode{color:#00685b;font-weight:700;font-size:14px}
 #bcKeySide{display:grid;gap:10px;min-width:0;align-content:start}
-#bcJointDetail{border:1px solid #cbd5e1;background:#fff;border-radius:9px;overflow:hidden;min-width:0}
-#bcJointDetail[hidden]{display:none}
+#bcTopDetail,#bcJointDetail{border:1px solid #cbd5e1;background:#fff;border-radius:9px;overflow:hidden;min-width:0}
+#bcTopDetail[hidden],#bcJointDetail[hidden]{display:none}
 #bcPostCutDia{border-top:1px solid #dbe4eb}
-#bcJointView,#bcPostCutDia{display:block;width:100%;height:auto;font-family:"Yu Gothic UI",Meiryo,sans-serif;font-variant-numeric:tabular-nums}
-@media(max-width:760px){#bcJointDetail{width:min(100%,360px);justify-self:center;grid-row:1}}
+#bcTopCutDia,#bcJointView,#bcPostCutDia{display:block;width:100%;height:auto;font-family:"Yu Gothic UI",Meiryo,sans-serif;font-variant-numeric:tabular-nums}
+/* 両側に部材があるときは A と S の切断図を続けて表示。 */
+#bcVisual.bcBoth #bcJointDetail{display:flex;flex-direction:column}
+#bcVisual.bcBoth #bcPostCutDia{order:-1;border-top:0;border-bottom:1px solid #dbe4eb}
+/* 広い画面ではテンキーを右上に固定したまま、中央に両方の切断図を並べる。 */
+@media(min-width:1150px){
+  #bcVisual.bcBoth{grid-template-columns:minmax(0,1fr) clamp(250px,21vw,284px) 300px!important;gap:10px!important}
+  #bcVisual.bcBoth > :first-child{grid-area:1/1/3/2}
+  #bcVisual.bcBoth #bcKeySide,#bcVisual.bcBoth #bcJointDetail{display:contents}
+  #bcVisual.bcBoth #bcKeys{grid-area:1/3}
+  #bcVisual.bcBoth #bcTopDetail{grid-area:1/2}
+  #bcVisual.bcBoth #bcPostCutDia{grid-area:2/2}
+  #bcVisual.bcBoth #bcJointView{grid-area:2/3}
+  #bcVisual.bcBoth #bcPostCutDia,#bcVisual.bcBoth #bcJointView{background:white;border:1px solid #cbd5e1;border-radius:9px;overflow:hidden}
+}
+@media(max-width:760px){
+  #bcTopDetail,#bcJointDetail{width:min(100%,360px);justify-self:center;order:-1}
+}
 #bcStock{margin-top:8px;border:1px solid #cbd5e1;border-radius:8px;background:white;color:#172b3a;font-size:15px;font-variant-numeric:tabular-nums;overflow:hidden}
 #bcStock[hidden]{display:none}
 #bcStock .bcStockHead{display:flex;align-items:baseline;justify-content:space-between;gap:4px 18px;flex-wrap:wrap;padding:10px 16px;background:#f1f5f9;border-bottom:1px solid #dbe4eb;font-size:14px;color:#475569}
@@ -7365,6 +7384,9 @@ renderStandardJPreview();
   <svg id="bcCutDia" viewBox="0 0 760 200" role="img" aria-label="切断図　左が上端、右が下端"></svg>
 </section>
 <svg hidden id="bcFlat" viewBox="0 0 600 105" style="width:100%;background:white;border:1px solid #cbd5e1;border-radius:8px" aria-label="展開図" display="none"></svg></div><div id="bcKeySide"><div id="bcKeys" style="background:#e2e8f0;padding:12px;border-radius:10px"><b id="bcKeyLabel">入力欄を選択</b><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:8px" id="bcKeyButtons"></div></div>
+<section id="bcTopDetail" hidden aria-label="上端の接合部">
+  <svg id="bcTopCutDia" viewBox="0 0 300 266" role="img" aria-label="横材 A の切断図"></svg>
+</section>
 <section id="bcJointDetail" hidden aria-label="下端の接合部">
   <svg id="bcJointView" viewBox="0 0 300 256" role="img" aria-label="下端詳細"></svg>
   <svg id="bcPostCutDia" viewBox="0 0 300 220" role="img" aria-label="縦材 S の切断図"></svg>
@@ -7547,22 +7569,40 @@ function bcPostGeometry(lower,s) {
   const offset=miter?lower.drop:0;
   const straight=offset*t/w;
   if (![outer,inner,offset,straight].every(Number.isFinite) || outer<=0 || inner<=0) return null;
-  return {s,w,t,steel,miter,outer,inner,offset,straight,angle:miter?lower.angle:0};
+  return {size:s,w,t,steel,miter,outer,inner,offset,straight,angle:miter?lower.angle:0};
 }
 
-function bcDrawPostCut(post) {
-  const drawing=document.getElementById('bcPostCutDia');
-  document.getElementById('bcCutTitle').textContent=post?'斜材の切断図':'切断図';
-  if (!post) {
+// A は左の縦材の右面から測る。上端の内側交点は立体図・斜材と共通。
+// 留め切りの差は w*tan(斜材と水平のなす角/2) で、下端の D2 とは異なる。
+function bcTopGeometry({a,w,t,steel,x,y,l,innerStartX}) {
+  if (a<=w) return null;
+  const outer=a-w, inner=innerStartX-w;
+  const offset=w*y/(l+x);
+  const angle=Math.atan2(y,x)*90/Math.PI;
+  return {size:a,w,t,steel,miter:true,outer,inner,offset,straight:offset*t/w,angle,
+          tooShort:inner<=1e-9};
+}
+
+// 斜材側を基準に共通の作図を行う。A は斜材側が右、S は左。
+function bcDrawMemberCut(member,isTop) {
+  const key=isTop?'bcTop':'bcPost';
+  const drawing=document.getElementById(key+'CutDia');
+  const title=isTop?'横材 A の切断図':'縦材 S の切断図';
+  if (!member) {
     drawing.replaceChildren();
-    drawing.setAttribute('aria-label','縦材 S の切断図');
+    drawing.setAttribute('aria-label',title);
     return;
   }
-  const {s,w,t,steel,miter,outer,inner,offset,straight,angle}=post;
+  const {size,w,t,steel,miter,outer,inner,offset,straight,angle}=member;
   const ink='#18384d', red='#b42d27', blue='#046699', plum='#7929b2', green='#006857', gray='#526576';
   const mm=n=>n>0 && n<0.05?'0.1未満':n.toFixed(1);
-  const txt=(x,y,str,fs=14,c=ink,anchor='middle',weight=700)=>
-    `<text x="${x}" y="${y}" font-size="${fs}" font-weight="${weight}" text-anchor="${anchor}" fill="${c}">${str}</text>`;
+  // A の図形だけ左右を反転し、文字は元の向きで描く。
+  let mirrored=false;
+  const txt=(x,y,str,fs=14,c=ink,anchor='middle',weight=700)=>{
+    const upright=mirrored?` transform="translate(${2*x} 0) scale(-1 1)"`:'';
+    if (mirrored && anchor!=='middle') anchor=anchor==='start'?'end':'start';
+    return `<text x="${x}" y="${y}" font-size="${fs}" font-weight="${weight}" text-anchor="${anchor}" fill="${c}"${upright}>${str}</text>`;
+  };
   const line=(x1,y1,x2,y2,c,sw=1.2,dash='')=>
     `<path d="M${x1} ${y1}L${x2} ${y2}" fill="none" stroke="${c}" stroke-width="${sw}" ${dash?`stroke-dasharray="${dash}"`:''}/>`;
   const dim=(a,b,y,c)=>line(a,y,b,y,c)+line(a,y-4,a,y+4,c)+line(b,y-4,b,y+4,c);
@@ -7575,30 +7615,49 @@ function bcDrawPostCut(post) {
   const below=miter && span<158;
   const label=miter?'留め切り '+angle.toFixed(2)+'°':'水平切り';
   let g=`<rect width="300" height="31" fill="#e7f5f1"/>`;
-  g+=txt(11,21,'縦材 S の切断図',14,green,'start')+txt(289,21,label,13,green,'end');
-  const equation=`切断前　${s} − ${w} ＝ ${mm(outer)} mm`;
+  g+=txt(11,21,title,14,green,'start')+txt(289,21,member.tooShort?'留め切り不可':label,13,member.tooShort?red:green,'end');
+  const equation=`${member.tooShort?'外側':'切断前'}　${size} − ${w} ＝ ${mm(outer)} mm`;
   g+=txt(150,54,equation,equation.length>23?13:15);
-  g+=txt(8,75,'上端（斜材側）',12,gray,'start')+txt(292,75,'下端（底材側）',12,gray,'end');
+  if (member.tooShort) {
+    // 留め線が左の縦材に達する場合、加工できない寸法を切断指示として出さない。
+    const start=224-150*outer/offset;
+    g+=`<rect x="20" y="82" width="${start-20}" height="82" fill="#d4e2eb" stroke="#536b7b"/>
+        <rect x="${start}" y="82" width="${224-start}" height="82" fill="#e7f5f1" stroke="#087f70"/>
+        <path d="M${start} 82 L${start} ${82+82*outer/offset} L74 164 H${start} Z" fill="#f7c7b7"/>`;
+    g+=line(224,82,74,164,red,2.3,'5 3')+line(start,75,start,173,ink,1.2,'3 2');
+    g+=txt(150,198,'留め切りに必要な差 '+mm(offset)+' mm',14,red);
+    g+=txt(150,220,'左の縦材にかかります。A を広げてください。',12,red);
+    drawing.setAttribute('viewBox','0 0 300 236');
+    drawing.setAttribute('aria-label',`${title}。留め切り不可。外側 ${mm(outer)} mm。左の縦材にかかるため、A を広げてください。`);
+    drawing.innerHTML=g;
+    return;
+  }
+  g+=txt(8,75,isTop?'左端（縦材側）':'上端（斜材側）',12,gray,'start')+
+     txt(292,75,isTop?'右端（斜材側）':'下端（底材側）',12,gray,'end');
+  if (isTop) {
+    g+='<g transform="translate(300 0) scale(-1 1)">';
+    mirrored=true;
+  }
   if (schematic) g+=txt(150,75,'模式図',11,gray,'middle',500);
   g+=txt((left+right)/2,94,'外側 '+mm(outer),15,red);
   g+=dim(left,right,100,red)+line(left,100,left,top,gray,1,'2 2')+line(right,100,right,top,gray,1,'2 2');
   if (miter) {
-    g+=`<defs><pattern id="bcPostScrap" width="6" height="6" patternUnits="userSpaceOnUse">
+    g+=`<defs><pattern id="${key}Scrap" width="6" height="6" patternUnits="userSpaceOnUse">
        <rect width="6" height="6" fill="#fff3ef"/><path d="M0 6L6 0" stroke="#ecbcae" stroke-width="1"/>
        </pattern></defs>
-       <polygon points="${left},${band} ${stop},${band} ${mark},${bottom} ${left},${bottom}" fill="url(#bcPostScrap)"/>`;
+       <polygon points="${left},${band} ${stop},${band} ${mark},${bottom} ${left},${bottom}" fill="url(#${key}Scrap)"/>`;
     g+=line(left,band,left,bottom,'#8a9ba7',1,'3 2')+line(left,bottom,mark,bottom,'#8a9ba7',1,'3 2');
   }
   // 赤は外側、青は内側。板厚帯を残し、紫の斜線は板厚線で止める。
   g+=`<polygon points="${stop},${band} ${right},${band} ${right},${bottom} ${mark},${bottom}" fill="#d4e3ed"/>
-      <rect id="bcPostBand" x="${left}" y="${top}" width="${span}" height="${band-top}" fill="#abdece" stroke="#4f8377" stroke-width=".8"/>`;
+      <rect id="${key}Band" x="${left}" y="${top}" width="${span}" height="${band-top}" fill="#abdece" stroke="#4f8377" stroke-width=".8"/>`;
   g+=line(left,top,right,top,red,2.6)+line(mark,bottom,right,bottom,blue,2.8);
   g+=line(right,top,right,bottom,ink,1.8);
   g+=txt(left-6,band+1,'t '+t,12,green,'end');
   g+=line(right+7,top,right+7,bottom,ink)+line(right+4,top,right+10,top,ink)+line(right+4,bottom,right+10,bottom,ink);
   g+=txt(right+27,(top+bottom)/2-2,'幅',12,ink)+txt(right+27,(top+bottom)/2+14,w,13,ink);
   if (miter) {
-    g+='<g id="bcPostCutPath">'+line(mark,bottom,stop,band,plum,2.5)+line(stop,band,left,band,green,3)+'</g>';
+    g+=`<g id="${key}CutPath">`+line(mark,bottom,stop,band,plum,2.5)+line(stop,band,left,band,green,3)+'</g>';
     g+=`<circle cx="${stop}" cy="${band}" r="2.7" fill="${green}" stroke="#fff" stroke-width=".8"/>
         <circle cx="${mark}" cy="${bottom}" r="3" fill="${plum}" stroke="#fff" stroke-width=".9"/>`;
     // 直線部の引出線は板厚線と斜線の交点から出す。
@@ -7627,15 +7686,30 @@ function bcDrawPostCut(post) {
     g+=`<path d="M${x+3} ${top-2} l-5 ${height*0.48} l6 3 l-6 ${height*0.52}" fill="none" stroke="#fff" stroke-width="5"/>
         <path d="M${x+3} ${top-2} l-5 ${height*0.48} l6 3 l-6 ${height*0.52}" fill="none" stroke="#64748b" stroke-width="1"/>`;
   }
-  drawing.setAttribute('viewBox',`0 0 300 ${bottom+(below?70:46)}`);
-  const cut=miter?`上端から ${mm(offset)} mm の位置から板厚 ${t} mm まで斜めに切り、端まで直線 ${mm(straight)} mm。下端は直角切り。`:'両端とも直角切り。';
-  drawing.setAttribute('aria-label',`縦材 S の切断図。L${steel}、${label}。切断前 ${mm(outer)} mm。左が上端、右が下端。外側 ${mm(outer)} mm、内側 ${mm(inner)} mm。${cut}`);
+  let viewHeight=bottom+(below?70:46);
+  if (isTop) {
+    g+='</g>';
+    mirrored=false;
+    g+=`<rect x="0" y="${viewHeight}" width="300" height="30" fill="#f1f5f9"/>`;
+    g+=txt(12,viewHeight+20,'横材 L'+steel,13,ink,'start')+
+       txt(288,viewHeight+20,'内外差 '+mm(offset)+' mm',13,plum,'end');
+    viewHeight+=30;
+  }
+  drawing.setAttribute('viewBox',`0 0 300 ${viewHeight}`);
+  const cutEnd=isTop?'右端':'上端', squareEnd=isTop?'左端':'下端';
+  const cut=miter?`${cutEnd}から ${mm(offset)} mm の位置から板厚 ${t} mm まで斜めに切り、端まで直線 ${mm(straight)} mm。${squareEnd}は直角切り。`:'両端とも直角切り。';
+  const direction=isTop?'左が縦材側、右が斜材側':'左が上端、右が下端';
+  drawing.setAttribute('aria-label',`${title}。L${steel}、${label}。切断前 ${mm(outer)} mm。${direction}。外側 ${mm(outer)} mm、内側 ${mm(inner)} mm。${cut}`);
   drawing.innerHTML=g;
 }
 
-function bcDrawJoint(lower, s) {
+function bcDrawJoint(lower, s, upper=null) {
   const post=bcPostGeometry(lower,s);
-  bcDrawPostCut(post);
+  document.getElementById('bcVisual').classList.toggle('bcBoth',!!(upper && post));
+  document.getElementById('bcTopDetail').hidden=!upper;
+  document.getElementById('bcCutTitle').textContent=(post||upper)?'斜材の切断図':'切断図';
+  bcDrawMemberCut(upper,true);
+  bcDrawMemberCut(post,false);
   const panel=document.getElementById('bcJointDetail');
   const drawing=document.getElementById('bcJointView');
   panel.hidden=!post;
@@ -7739,10 +7813,12 @@ function bcAutoFlange(presetA,resetS=false) {
   const [t,w1,w2] = get('Steel').value.split('×').map(Number);
   const w = get('Leg').value === '1' ? w2 : w1;
   get('LegRow').hidden = w1 === w2;
-  // 立ち上がりを指定しているときだけ、鋼材を替えても接合高さを維持する。
+  // 横材・縦材がある側は、鋼材を替えても指定した外寸を維持する。
+  const width = Number(get('A').value);
+  const keepWidth = !resetS && bcPreviousWidth!==null && width>bcPreviousWidth && width>w;
   const height = Number(get('S').value);
   const keepHeight = !resetS && bcPreviousWidth!==null && height>bcPreviousWidth && height>w;
-  get('A').value = presetA ?? w;
+  get('A').value = presetA ?? (keepWidth ? width : w);
   if (!keepHeight) get('S').value = w;
   bcPreviousWidth = w;
   get('F').value = w;
@@ -7821,12 +7897,15 @@ function bcUpdate(){
   el('Error').textContent=lower.clash?'縦アングルが左側の部材と重なります。下幅 B または山形鋼のサイズを確認してください。':
     !stockModel?'内側の交点が取れません。寸法を確認してください。':
     !fit?'フランジが短すぎます。':'';
-  if (stockModel && lower.withPost) {
-    el('CutMode').textContent=lower.miter?'下端　留め切り':'下端　水平切り';
-    el('CutMode').hidden=false;
-  }
+  const horizontal=stockModel?bcTopGeometry({a,w,t,steel:el('Steel').value,x,y,l,innerStartX}):null;
+  const withTop=horizontal && !horizontal.tooShort;
+  const jointLabels=[];
+  if (withTop) jointLabels.push('上端　留め切り');
+  if (stockModel && lower.withPost) jointLabels.push(lower.miter?'下端　留め切り':'下端　水平切り');
+  el('CutMode').textContent=jointLabels.join('　／　');
+  el('CutMode').hidden=!jointLabels.length;
   bcDrawStock(stockModel);
-  bcDrawJoint(stockModel?lower:null,s);
+  bcDrawJoint(stockModel?lower:null,s,horizontal);
 
 const frameWidth=lower.withPost ? 314 : 350;
 let sc=Math.min(frameWidth/b,220/h),X=(lower.withPost?86:105)+(frameWidth-b*sc)/2,Y=265,P=(xx,yy)=>[X+xx*sc,Y-yy*sc],p=P(0,h),q=P(a,h),z=P(b,s),u=P(b,0),o=P(0,0),depth=(el('Leg').value==='1'?w1:w2)*sc,dx=depth*.45,dy=-depth*.30,pt=v=>v.join(','),shift=v=>[v[0]+dx,v[1]+dy],out='';const label=(xx,yy,v,c='#17212b')=>`<text x="${xx}" y="${yy}" fill="${c}" font-size="12" font-weight="bold" text-anchor="middle">${v}</text>`;out='<defs><linearGradient id="bcMetal"><stop stop-color="#edf4f8"/><stop offset=".45" stop-color="#a4b9c8"/><stop offset="1" stop-color="#718a9d"/></linearGradient></defs>';const iv=P(innerStartX,innerTopY), ij=P(innerEndX,lower.endY), corner=P(w,w), upper=P(w,h-w);
@@ -7834,7 +7913,15 @@ const withPost=lower.withPost && !!stockModel;
 const sDim=u[0]+(withPost?Math.max(25,dx+7):25);
 // θ2 は斜材の内側辺と切断線の延長とのなす角。
 const lowerRef=withPost?P(w,lower.endY-(lower.miter?(innerEndX-w)*lower.halfSlope:0)):corner;
-const lowerBase=P(b,w);const poly=(vs,fill)=>`<polygon points="${vs.map(pt).join(' ')}" fill="${fill}" stroke="#536b7b"/>`;out+=poly([p,q,shift(q),shift(p)],'#a8bdca')+poly([q,z,shift(z),shift(q)],'#a8bdca');
+const lowerBase=P(b,w);const poly=(vs,fill)=>`<polygon points="${vs.map(pt).join(' ')}" fill="${fill}" stroke="#536b7b"/>`;
+const wallTop=P(w,h);
+if (withTop) {
+  out+=poly([p,wallTop,shift(wallTop),shift(p)],'#a8bdca')+
+       poly([wallTop,q,shift(q),shift(wallTop)],'#98d5c8');
+} else {
+  out+=poly([p,q,shift(q),shift(p)],'#a8bdca');
+}
+out+=poly([q,z,shift(z),shift(q)],'#a8bdca');
 if (withPost) {
   const seatLeft=P(lower.postX,lower.endY);
   out+=poly([lowerBase,u,shift(u),shift(lowerBase)],'#8ba3b4')
@@ -7852,7 +7939,15 @@ const qt=bandPoint(q,0), zt=bandPoint(z,0);
 const qi=bandPoint(q,stockModel?.top.atThickness ?? 0);
 const zi=bandPoint(z,-(stockModel?.bottom.atThickness ?? 0));
 if(stockModel){
-  out+=poly([p,q,qt,qi,iv,...(leftY>h-w?[upper]:[]),corner,o],'url(#bcMetal)');
+  if (withTop) {
+    out+=poly([p,wallTop,corner,o],'url(#bcMetal)')+
+      `<g id="bcHorizontal"><title>横材 A　L${horizontal.steel}</title>`+
+      poly([wallTop,q,iv,upper],'#91d6c6')+
+      `<path d="M${pt(wallTop)} L${pt(q)} L${pt(iv)} L${pt(upper)} Z" fill="none" stroke="#006b58" stroke-width="1.4"/></g>`;
+  } else {
+    out+=poly([p,q,qt,qi,iv,...(leftY>h-w?[upper]:[]),corner,o],'url(#bcMetal)');
+  }
+  const topEdge=withTop?[]:[qt];
   if (withPost) {
     // 縦材の外側は S、内側は選択した接合方法で求めた高さ。
     const foot=P(lower.postX,w), seatLeft=P(lower.postX,lower.endY);
@@ -7860,12 +7955,12 @@ if(stockModel){
       +`<g id="bcUpright"><title>縦材 L${lower.steel}</title>`+
       poly([foot,lowerBase,z,seatLeft],'#91d6c6')+
       `<path d="M${pt(foot)} L${pt(seatLeft)} L${pt(z)} L${pt(lowerBase)}" fill="none" stroke="#006b58" stroke-width="1.4"/></g>`
-      +poly([q,z,zi,ij,iv,qi,qt],'url(#bcMetal)');
+      +poly([q,z,zi,ij,iv,qi,...topEdge],'url(#bcMetal)');
   } else {
     out+=poly([o,corner,ij,zi,zt,z,u],'url(#bcMetal)')
-       +poly([q,z,zt,zi,ij,iv,qi,qt],'url(#bcMetal)');
+       +poly([q,z,zt,zi,ij,iv,qi,...topEdge],'url(#bcMetal)');
   }
-}else{out+=poly([p,q,z,u,o],'url(#bcMetal)')+label(300,310,'内側なし','#b91c1c');}out+=`<path d="M${pt(q)} L${pt(z)}" stroke="#b91c1c" stroke-width="2.5"/>`;if(stockModel){out+=`<path d="M${pt(iv)} L${pt(ij)}" stroke="#0369a1" stroke-width="2.5"/><circle cx="${iv[0]}" cy="${iv[1]}" r="3" fill="#0369a1"/><circle cx="${ij[0]}" cy="${ij[1]}" r="3" fill="#0369a1"/>`;}const dim=(x1,y1,x2,y2,c='#536b7b')=>`<path d="M${x1} ${y1} L${x2} ${y2}" stroke="${c}" stroke-width="1"/><circle cx="${x1}" cy="${y1}" r="2" fill="${c}"/><circle cx="${x2}" cy="${y2}" r="2" fill="${c}"/>`;out+=dim(X-28,p[1],X-28,Y)+label(X-55,(p[1]+Y)/2,'H '+h)+dim(X,Y+24,u[0],Y+24)+label((X+u[0])/2,Y+42,'B '+b)+dim(X,p[1]-20,q[0],p[1]-20)+label((X+q[0])/2,p[1]-26,'A '+a)+dim(sDim,z[1],sDim,Y,'#087f70')+label(withPost?sDim:sDim+28,withPost?Y+17:(z[1]+Y)/2,'S '+s,'#087f70')+label(490,75,'L1 '+l.toFixed(1)+' mm','#b91c1c')+label(490,105,'L2 '+(Number.isFinite(inner)?inner.toFixed(1)+' mm':'—'),'#0369a1');
+}else{out+=poly([p,q,z,u,o],'url(#bcMetal)')+label(300,310,'内側なし','#b91c1c');}out+=`<path d="M${pt(q)} L${pt(z)}" stroke="#b91c1c" stroke-width="2.5"/>`;if(stockModel){out+=`<path d="M${pt(iv)} L${pt(ij)}" stroke="#0369a1" stroke-width="2.5"/><circle cx="${iv[0]}" cy="${iv[1]}" r="3" fill="#0369a1"/><circle cx="${ij[0]}" cy="${ij[1]}" r="3" fill="#0369a1"/>`;}const dim=(x1,y1,x2,y2,c='#536b7b')=>`<path d="M${x1} ${y1} L${x2} ${y2}" stroke="${c}" stroke-width="1"/><circle cx="${x1}" cy="${y1}" r="2" fill="${c}"/><circle cx="${x2}" cy="${y2}" r="2" fill="${c}"/>`;out+=dim(X-28,p[1],X-28,Y)+label(X-55,(p[1]+Y)/2,'H '+h)+dim(X,Y+24,u[0],Y+24)+label((X+u[0])/2,Y+42,'B '+b)+dim(X,p[1]-20,q[0],p[1]-20,withTop?'#087f70':'#536b7b')+label((X+q[0])/2,p[1]-26,'A '+a,withTop?'#087f70':'#17212b')+dim(sDim,z[1],sDim,Y,'#087f70')+label(withPost?sDim:sDim+28,withPost?Y+17:(z[1]+Y)/2,'S '+s,'#087f70')+label(490,75,'L1 '+l.toFixed(1)+' mm','#b91c1c')+label(490,105,'L2 '+(Number.isFinite(inner)?inner.toFixed(1)+' mm':'—'),'#0369a1');
 const fmt=v=>Number.isFinite(v)?v.toFixed(1)+' mm':'—';
 if(stockModel){
  const mark=(outer,base,hit,inside,n)=>`
@@ -7873,7 +7968,7 @@ if(stockModel){
    <path d="M${pt(hit)} L${pt(inside)}" stroke="#7e22ce" stroke-width="1.4" stroke-dasharray="4 3"/>
    <circle cx="${outer[0]}" cy="${outer[1]}" r="3" fill="#b91c1c"/>
    <path d="M${(hit[0]+inside[0])/2} ${(hit[1]+inside[1])/2} L448 ${n===1?205:245}" stroke="#7e22ce" stroke-width=".8" fill="none"/>`;
- out+=mark(q,qt,qi,iv,1)+mark(z,withPost?z:zt,zi,ij,2);
+ out+=mark(q,withTop?q:qt,qi,iv,1)+mark(z,withPost?z:zt,zi,ij,2);
  // Interior angles at the actual endpoints of the blue edge.
  const topHorizontal=leftY>h-w;
  const angleMark=(v,ref,other,name,tx,ty)=>{
@@ -7895,15 +7990,28 @@ if(stockModel){
 }
 out+=label(490,205,'D1 '+fmt(Number.isFinite(inner)?upperSet:NaN),'#7e22ce')+label(490,245,'D2 '+fmt(Number.isFinite(inner)?lowerSet:NaN),'#7e22ce');
 if(withPost) {
-  out+=label(490,276,'縦材 L'+lower.steel,'#006b58');
+  if (withTop) {
+    out+=label(490,276,'A　留め切り '+horizontal.angle.toFixed(2)+'°','#97450b');
+  } else {
+    out+=label(490,276,'縦材 L'+lower.steel,'#006b58');
+  }
   if (lower.miter) {
-    out+=label(490,296,'留め切り '+lower.angle.toFixed(2)+'°','#97450b');
+    out+=label(490,296,(withTop?'S　':'')+'留め切り '+lower.angle.toFixed(2)+'°','#97450b');
     svg.setAttribute('aria-label',`立体寸法図　縦材 L${lower.steel}、留め切り。外側 S ${s} mm、内側 ${fmt(lower.endY)}`);
   } else {
+    if (withTop) out+=label(490,296,'S　水平切り','#97450b');
     svg.setAttribute('aria-label',`立体寸法図　縦材 L${lower.steel}、斜材下端は高さ ${s} mm で水平接合`);
   }
 } else {
   svg.setAttribute('aria-label','立体寸法図');
+}
+if (withTop) {
+  if (!withPost) {
+    out+=label(490,276,'横材 L'+horizontal.steel,'#006b58')+
+         label(490,296,'留め切り '+horizontal.angle.toFixed(2)+'°','#97450b');
+  }
+  svg.setAttribute('aria-label',svg.getAttribute('aria-label')+
+    `　横材 L${horizontal.steel}、外側 A ${a} mm、留め切り ${horizontal.angle.toFixed(2)}°`);
 }
 svg.innerHTML=out;
 // 旧来の曲げ補正後の参考値は、両端を残す素材長とは別に管理する。
