@@ -7996,6 +7996,7 @@ function bcPreset(n) {
   if (example) get('Steel').value='5×40×40';
   get('JointMode').value='miter';
   get('BendTop').checked=get('BendBottom').checked=true;
+  delete get('3d').dataset.post; delete get('3d').dataset.base;
   get('H').value=example?200:n===1?500:1615;
   get('B').value=example?200:250;
   document.getElementById('bracketCalc').dispatchEvent(new Event('bcPresetChanged'));
@@ -8151,26 +8152,34 @@ const bandPoint = (start, distance) => [
 const qt=bandPoint(q,0), zt=bandPoint(z,0);
 const qi=bandPoint(q,stockModel?.top.atThickness ?? 0);
 const zi=bandPoint(z,-(stockModel?.bottom.atThickness ?? 0));
+// アングル立ち辺の向き。内向きは三角の内側に立ち辺を描く（寸法計算は変えない）。
+const flange=svg.dataset, strip=(v1,v2)=>poly([v1,v2,shift(v2),shift(v1)],'#f4b860');
+// 横材が内向きのときは縦材を横材の上に載せる（45°留めにしない）。
+// 縦材だけ内向きのときは逆に、横材を縦材の側面に突き当てる。
+const postTail=flange.base==='in'?[corner,P(0,w)]:flange.post==='in'?[corner,P(w,0),o]:[corner,o];
+const baseHead=flange.base==='in'?[o,P(0,w),corner]:flange.post==='in'?[P(w,0),corner]:[o,corner];
+if(flange.post==='in') out+=strip(corner,upper);
+if(flange.base==='in') out+=strip(corner,lowerBase);
 if(stockModel){
   if (withTop) {
-    out+=poly([p,wallTop,corner,o],'url(#bcMetal)')+
+    out+=poly([p,wallTop,...postTail],'url(#bcMetal)')+
       `<g id="bcHorizontal"><title>横材 A　L${horizontal.steel}</title>`+
       poly([wallTop,q,iv,upper],'#91d6c6')+
       `<path d="M${pt(wallTop)} L${pt(q)} L${pt(iv)} L${pt(upper)} Z" fill="none" stroke="#006b58" stroke-width="1.4"/></g>`;
   } else {
-    out+=poly([p,q,qt,qi,iv,...(leftY>h-w?[upper]:[]),corner,o],'url(#bcMetal)');
+    out+=poly([p,q,qt,qi,iv,...(leftY>h-w?[upper]:[]),...postTail],'url(#bcMetal)');
   }
   const topEdge=withTop?[]:[qt];
   if (withPost) {
     // 縦材の外側は S、内側は選択した接合方法で求めた高さ。
     const foot=P(lower.postX,w), seatLeft=P(lower.postX,lower.endY);
-    out+=poly([o,corner,lowerBase,u],'url(#bcMetal)')
+    out+=poly([...baseHead,lowerBase,u],'url(#bcMetal)')
       +`<g id="bcUpright"><title>縦材 L${lower.steel}</title>`+
       poly([foot,lowerBase,z,seatLeft],'#91d6c6')+
       `<path d="M${pt(foot)} L${pt(seatLeft)} L${pt(z)} L${pt(lowerBase)}" fill="none" stroke="#006b58" stroke-width="1.4"/></g>`
       +poly([q,z,zi,ij,iv,qi,...topEdge],'url(#bcMetal)');
   } else {
-    out+=poly([o,corner,ij,zi,zt,z,u],'url(#bcMetal)')
+    out+=poly([...baseHead,ij,zi,zt,z,u],'url(#bcMetal)')
        +poly([q,z,zt,zi,ij,iv,qi,...topEdge],'url(#bcMetal)');
   }
 }else{out+=poly([p,q,z,u,o],'url(#bcMetal)')+label(240,138,'内側なし','#b91c1c');}out+=`<path d="M${pt(q)} L${pt(z)}" stroke="#b91c1c" stroke-width="2.5"/>`;if(stockModel){out+=`<path d="M${pt(iv)} L${pt(ij)}" stroke="#0369a1" stroke-width="2.5"/><circle cx="${iv[0]}" cy="${iv[1]}" r="3" fill="#0369a1"/><circle cx="${ij[0]}" cy="${ij[1]}" r="3" fill="#0369a1"/>`;}const dim=(x1,y1,x2,y2,c='#536b7b')=>`<path d="M${x1} ${y1} L${x2} ${y2}" stroke="${c}" stroke-width="1"/><circle cx="${x1}" cy="${y1}" r="2" fill="${c}"/><circle cx="${x2}" cy="${y2}" r="2" fill="${c}"/>`;
@@ -8190,6 +8199,19 @@ out+='<g id="bcDimB">'+dim(bStart,Y+24,u[0],Y+24,bColor)+
 out+=dim(X,p[1]-20,q[0],p[1]-20,withTop?'#087f70':'#536b7b')+
      label((X+q[0])/2,p[1]-26,'A '+a,withTop?'#087f70':'#17212b')+
      dim(sDim,z[1],sDim,Y,'#087f70')+label(Math.min(sDim,471),Y+17,'S '+s,'#087f70');
+// 曲げない端は、突き当ての切り口の線と「曲げなし」を表示する。
+if(stockModel) for(const [none,from,to,dx2,dy2] of [[a===w&&!stockModel.bends.top.active,q,iv,48,14],[s===w&&!stockModel.bends.bottom.active,z,ij,34,-30]]) {
+  if(!none)continue;
+  const tx=from[0]+dx2, ty=from[1]+dy2;
+  out+='<g class="bcNoBend"><path d="M'+pt(from)+' L'+pt(to)+'" stroke="#dc2626" stroke-width="4"/>'+
+    '<path d="M'+pt(from)+' L'+tx+' '+(ty-5)+'" stroke="#dc2626" stroke-width="1.2" fill="none"/>'+
+    '<rect x="'+tx+'" y="'+(ty-17)+'" width="72" height="24" rx="4" fill="#dc2626"/>'+
+    '<text x="'+(tx+36)+'" y="'+ty+'" font-size="15" font-weight="bold" fill="#fff" text-anchor="middle">曲げなし</text></g>';
+}
+// 縦材・横材をクリックすると向きを切り替える。
+for(const [key,name,pts,tx,ty] of [['post','縦材',[p,P(w,h),...postTail],14,22],['base','横材',[...baseHead,lowerBase,u],14,42]])
+  out+='<g data-flange="'+key+'" style="cursor:pointer"><title>クリックで'+name+'の向きを切替</title><polygon points="'+pts.map(pt).join(' ')+'" fill="transparent"/>'+
+    '<text x="'+tx+'" y="'+ty+'" font-size="15" font-weight="bold" fill="#8a4b00">'+name+'：'+(flange[key]==='in'?'内向き':'外向き')+' ⇄</text></g>';
 // 幅が狭い時だけ寸法欄を図の下に置く。曲げと切断角は別の欄にする。
 const {text:info,rect:box,line:rule}=bcWorkTools();
 const compact=(el('Job').clientWidth||800)<550;
@@ -8279,6 +8301,14 @@ bcSyncDrawing(svg,out);
 })();
 document.getElementById('bcSteel').value='5×40×40';bcAutoFlange();</script><script>
 (()=>{const d=document.getElementById('bracketCalc'), inputs=[...d.querySelectorAll('input[type=number]')];let active=null,fresh=true;const names={bcH:'全高 H',bcB:'下幅 B',bcA:'上幅 A',bcS:'下端高さ S',bcF:'上側フランジ',bcR:'内R',bcK:'K係数',bcBD:'曲げ伸び値合計'};function select(i){active=i;fresh=true;inputs.forEach(x=>x.classList.toggle('bcSelected',x===i));document.getElementById('bcKeyLabel').textContent=document.getElementById(i.id+'Label')?.textContent || names[i.id]+' (mm)'}inputs.forEach(i=>{i.addEventListener('focus',()=>select(i));i.addEventListener('click',()=>select(i));});let buf='';
+document.getElementById('bc3d').addEventListener('click',e=>{
+  const hit=e.target.closest('[data-flange]'); if(!hit)return;
+  const data=e.currentTarget.dataset, key=hit.dataset.flange;
+  data[key]=data[key]==='in'?'out':'in';
+  // 内向きの端は曲げなしが既定（チェックで戻せる）。縦材＝上端、横材＝下端。
+  document.getElementById(key==='post'?'bcBendTop':'bcBendBottom').checked=data[key]!=='in';
+  bcUpdate();
+});
 document.getElementById('bcAutoBD').addEventListener('click',()=>{
   document.getElementById('bcBD').value='';
   fresh=true;buf='';bcUpdate();
