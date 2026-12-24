@@ -7489,6 +7489,7 @@ renderStandardJPreview();
   <div id="bcJob">
     <p id="bcError" role="alert" style="color:#b91c1c;font-weight:bold"></p>
     <svg id="bc3d" viewBox="0 0 760 320" role="img" aria-label="立体寸法図"></svg>
+    <div id="bcEnds" role="group" aria-label="折り返しの有無" style="display:flex;flex-wrap:wrap;gap:8px;margin:8px 0;font-weight:700;color:#25465c"><label style="display:flex;align-items:center;gap:8px;padding:8px 14px;border:1px solid #a8baca;border-radius:7px;background:#fff;cursor:pointer"><input type="checkbox" id="bcBendTop" checked onchange="bcUpdate()" style="width:20px;height:20px;margin:0">上端を曲げる</label><label style="display:flex;align-items:center;gap:8px;padding:8px 14px;border:1px solid #a8baca;border-radius:7px;background:#fff;cursor:pointer"><input type="checkbox" id="bcBendBottom" checked onchange="bcUpdate()" style="width:20px;height:20px;margin:0">下端を曲げる</label></div>
     <section id="bcStock" aria-label="斜材の加工寸法" aria-live="polite" aria-atomic="true">
       <svg id="bcCutDia" viewBox="0 0 800 306" role="img" aria-label="斜材"></svg>
     </section>
@@ -7505,8 +7506,8 @@ renderStandardJPreview();
 <div class="bcgrid" hidden style="display:none"><div class="bcresult">切断前の素材<output id="bcCut">—</output></div><div class="bcresult">曲げ補正後の展開長（参考・要実測）<output id="bcDeveloped">—</output></div><div class="bcresult">外側斜辺<output id="bcOuter">—</output></div><div class="bcresult">内側斜辺（参考）<output id="bcInner">—</output></div><div class="bcresult">板厚 / 使用辺幅<output id="bcWidth">—</output></div><div class="bcresult">鉛直からの角度<output id="bcAngle">—</output></div><div class="bcresult">上端 / 下端 曲げ角度（曲げ量）<output id="bcBends">—</output></div><div class="bcresult">曲げ伸び値（合計）<output id="bcStretch">—</output></div><div class="bcresult">補正前の全長<output id="bcTotal">—</output></div></div></dialog><script>
 // 斜材の外側辺を基準に、平らな状態を 0° とした回転角で計算する。
 // 上端は水平な返し、下端は鉛直な返し。切断面の内角 θ1・θ2 とは区別する。
-function bcBendPlan({x,y,w,t,a,s,f,r,k,manual,subtractThickness}) {
-  const upper=a===w, lower=s===w;
+function bcBendPlan({x,y,w,t,a,s,f,r,k,manual,subtractThickness,bendTop=true,bendBottom=true}) {
+  const upper=a===w&&bendTop, lower=s===w&&bendBottom;
   const inset=subtractThickness?t:0;
   function makeEnd(active,theta,size) {
     if (!active) return {active:false,theta:0,face:0,setback:0,auto:0,deduction:0};
@@ -7994,6 +7995,7 @@ function bcPreset(n) {
   get('HOuter').checked=true;
   if (example) get('Steel').value='5×40×40';
   get('JointMode').value='miter';
+  get('BendTop').checked=get('BendBottom').checked=true;
   get('H').value=example?200:n===1?500:1615;
   get('B').value=example?200:250;
   document.getElementById('bracketCalc').dispatchEvent(new Event('bcPresetChanged'));
@@ -8046,9 +8048,11 @@ function bcUpdate(typing=false){
     if(el('S').classList.contains('bcSelected'))bcSetText(el('KeyLabel'),el('SLabel').textContent);
   }
   const put=(id,v,u=' mm')=>el(id).textContent=Number.isFinite(v)?v.toFixed(1)+u:'—';
-  const hasUpper=a===w,hasLower=s===w,anyBend=hasUpper||hasLower;
+  // 曲げは A・S が辺幅と同じ端だけ可能。チェックを外した端は曲げない。
+  el('BendTop').disabled=a!==w; el('BendBottom').disabled=s!==w;
+  const hasUpper=a===w&&el('BendTop').checked,hasLower=s===w&&el('BendBottom').checked,anyBend=hasUpper||hasLower;
   const subtractThickness=el('TabRule').value!=='full';
-  const setup=[el('Steel').value,h,b,a,s,f,w,t,r,k,subtractThickness,directB,directH,mode].join('|');
+  const setup=[el('Steel').value,h,b,a,s,f,w,t,r,k,subtractThickness,directB,directH,mode,hasUpper,hasLower].join('|');
   // 条件が変わったとき、前の合計指定を別の製品に引き継がない。
   const changed=bcLastBendSetup!==setup||!anyBend;
   const manual=changed||el('BD').value===''?null:num('BD');
@@ -8088,7 +8092,7 @@ function bcUpdate(typing=false){
   const upperSet=((innerStartX-a)*x+(h-innerTopY)*y)/l;
   const lowerSet=lower.setback;
   put('Inner',inner);
-  const bends=bcBendPlan({x,y,w,t,a,s,f,r,k,manual,subtractThickness});
+  const bends=bcBendPlan({x,y,w,t,a,s,f,r,k,manual,subtractThickness,bendTop:hasUpper,bendBottom:hasLower});
 
   if (anyBend && !changed && el('BD').validity?.badInput) bends.error='伸び値の入力を確認してください。';
   const stockModel=bcStockGeometry(l,inner,upperSet,lowerSet,w,t,bends);
