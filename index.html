@@ -7326,225 +7326,111 @@ renderStandardJPreview();
   window.addEventListener('scroll',()=>hide(),{passive:true});
 })();
 </script>
-<dialog id="bracketCalc" class="bcShop" aria-labelledby="bcTitle" style="width:min(1250px,96vw);max-height:94vh;border:1px solid #94a3b8;border-radius:14px;padding:24px;color:#17212b;background:#f8fafc"><style>#bracketCalc::backdrop{background:#0f172ab8}#bracketCalc .bcgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}#bracketCalc label{display:grid;gap:5px;font-weight:bold}#bracketCalc input,#bracketCalc select{width:100%;padding:10px;border:1px solid #94a3b8;border-radius:6px;background:white}#bracketCalc .bcresult{background:white;border:1px solid #cbd5e1;border-radius:8px;padding:15px}#bracketCalc output{display:block;font-size:32px;font-weight:900;color:#075985}
-#bracketCalc label[hidden]{display:none}
-#bracketCalc .bcgrid input,#bracketCalc .bcgrid select{height:44px;padding:0 10px;min-width:0}
-#bracketCalc .bcgrid input,#bracketCalc .bcgrid select{font-family:"Yu Gothic UI",Meiryo,"Noto Sans CJK JP",sans-serif}
-#bracketCalc .bcgrid{margin-bottom:10px}
-#bcVisual > :first-child{min-width:0}
-#bcJointMode{min-width:0;font-size:15px;font-weight:600;color:#064e49}
-#bcModeRow{min-width:0}
-#bcCutMode{color:#00685b;font-weight:700;font-size:14px}
-#bcKeySide{display:grid;gap:10px;min-width:0;align-content:start}
-#bcTopDetail,#bcJointDetail{border:1px solid #cbd5e1;background:#fff;border-radius:9px;overflow:hidden;min-width:0}
-#bcTopDetail[hidden],#bcJointDetail[hidden]{display:none}
-#bcPostCutDia{border-top:1px solid #dbe4eb}
-#bcTopCutDia,#bcJointView,#bcPostCutDia{display:block;width:100%;height:auto;font-family:"Yu Gothic UI",Meiryo,sans-serif;font-variant-numeric:tabular-nums}
-/* 両側に部材があるときは A と S の切断図を続けて表示。 */
-#bcVisual.bcBoth #bcJointDetail{display:flex;flex-direction:column}
-#bcVisual.bcBoth #bcPostCutDia{order:-1;border-top:0;border-bottom:1px solid #dbe4eb}
-/* 広い画面ではテンキーを右上に固定したまま、中央に両方の切断図を並べる。 */
-@media(min-width:1150px){
-  #bcVisual.bcBoth{grid-template-columns:minmax(0,1fr) clamp(250px,21vw,284px) 300px!important;gap:10px!important}
-  #bcVisual.bcBoth > :first-child{grid-area:1/1/3/2}
-  #bcVisual.bcBoth #bcKeySide,#bcVisual.bcBoth #bcJointDetail{display:contents}
-  #bcVisual.bcBoth #bcKeys{grid-area:1/3}
-  #bcVisual.bcBoth #bcTopDetail{grid-area:1/2}
-  #bcVisual.bcBoth #bcPostCutDia{grid-area:2/2}
-  #bcVisual.bcBoth #bcJointView{grid-area:2/3}
-  #bcVisual.bcBoth #bcPostCutDia,#bcVisual.bcBoth #bcJointView{background:white;border:1px solid #cbd5e1;border-radius:9px;overflow:hidden}
-}
-@media(max-width:760px){
-  #bcTopDetail,#bcJointDetail{width:min(100%,360px);justify-self:center;order:-1}
-}
-#bcStock{margin-top:8px;border:1px solid #cbd5e1;border-radius:8px;background:white;color:#172b3a;font-size:15px;font-variant-numeric:tabular-nums;overflow:hidden}
-#bcStock[hidden]{display:none}
-#bcStock .bcStockHead{display:flex;align-items:baseline;justify-content:space-between;gap:4px 18px;flex-wrap:wrap;padding:10px 16px;background:#f1f5f9;border-bottom:1px solid #dbe4eb;font-size:14px;color:#475569}
-#bcStock .bcStockHead h3{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px;font-size:17px;color:#162f40;line-height:1.4;margin:0}
-#bcStockSteel{font-size:15px;font-weight:600;color:#465f70}
-#bcEndMargin{font-size:16px;margin-left:6px;color:#006857}
-#bcCutDia{display:block;width:100%;height:auto;font-family:"Yu Gothic UI",Meiryo,sans-serif}
-#bcError:empty{display:none}
-#bracketCalc .bcgrid :disabled{opacity:.62;background:#e7edf1;color:#475569;cursor:not-allowed}
-#bcBD::placeholder{color:#006b58;font-weight:750;opacity:1}
-#bracketCalc #bcBD.bcOverride{color:#913b00;background:#fff3dc;border-color:#d2913d}
-#bcBendFoot,#bcBendHelp{font-size:13px;line-height:1.55;color:#425669;margin:0;padding:6px 14px}
-#bcBendFoot{border-top:1px solid #dce5ed;background:#f6f9fb}
-#bcBendHelp{background:#fff}
-#bcBendHelp summary{font-weight:700;color:#145471;cursor:pointer}
-#bcBendHelp p{margin:5px 0}
-#bcBendFoot[hidden],#bcBendHelp[hidden],#bcAutoBD[hidden]{display:none}
-#bcAutoBD{cursor:pointer;font:inherit;font-size:13px;font-weight:bold;padding:3px 10px;color:#075985;background:#fff;border:1px solid #729bb2;border-radius:5px}
-#bcStockStatus{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
-@media(max-width:760px){
-  #bcStockStatus{display:block;position:static;clip-path:none;width:auto;height:auto;padding:8px 9px;background:#e5f5ef;color:#005447;font-size:15px;font-weight:800;white-space:normal}
-  #bcStock .bcStockHead{padding:8px}
-  #bcBendFoot,#bcBendHelp{padding:6px 9px;font-size:12px}
-}
-#bracketCalc .bcgrid #bcTabRule{font-size:15px;padding-inline:7px}
-#bracketCalc #bcBD,#bracketCalc #bcTabRule{font-weight:700}
-@media(max-width:980px){
-  #bcVisual{grid-template-columns:minmax(0,1fr) 195px!important}
-  #bcStock .bcStockHead{padding:7px 10px}
-}
-@media(max-width:760px){
-  #bracketCalc{padding:12px!important}
-  #bracketCalc .bcgrid{grid-template-columns:repeat(2,minmax(0,1fr));font-size:14px;gap:8px}
-  #bcVisual{grid-template-columns:minmax(0,1fr)!important}
-  #bcStock .bcStockHead{font-size:13px}
-}
-
-/* 寸法基準は幅と高さで独立。選択した寸法線と数値の色をそろえる。 */
-#bracketCalc{font-family:"Yu Gothic UI",Meiryo,"Noto Sans CJK JP",sans-serif}
-#bcTitleRow{display:flex;align-items:center;gap:10px;margin:0 0 14px;flex-wrap:wrap}
-#bcTitleRow h2{margin:0 auto 0 0;font-size:22px;line-height:1.4;letter-spacing:.015em}
-#bcTitleRow .btn{border:1px solid #a8baca;border-radius:7px;padding:8px 13px;font-size:15px;font-weight:700;min-height:40px;color:#30485b}
-#bcTitleRow #bcExample{background:#eff7ff;border-color:#6ca4c8;color:#075985}
-#bcTitleRow .btn:hover,#bcTitleRow #bcExample:hover{background:#dcebf6}
-#bcTitleRow #bcClose{color:#fff;background:#203d52;border-color:#203d52}
-#bcTitleRow #bcClose:hover{background:#0a587e}
-#bcBasis{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:12px 20px;align-items:center;padding:10px 14px;background:white;border:1px solid #c5d4e0;border-radius:9px;margin-bottom:14px}
-#bcBasis .bcAxis{display:flex;align-items:center;gap:9px;white-space:nowrap}
-#bcBasis .bcAxis>b{font-size:15px;color:#233e53}
-#bcBasis .bcOptions{display:inline-flex;align-items:stretch;gap:2px;background:#e8eff5;padding:3px;border-radius:7px}
+<dialog id="bracketCalc" aria-labelledby="bcTitle" style="width:min(1250px,96vw);max-height:94vh;border:1px solid #94a3b8;border-radius:14px;padding:14px;color:#17212b;background:#f8fafc"><style>
+#bracketCalc::backdrop{background:#0f172ab8}
+#bracketCalc{font-family:"Yu Gothic UI",Meiryo,"Noto Sans CJK JP",sans-serif;font-variant-numeric:tabular-nums;overflow:auto;overscroll-behavior:contain}
+#bracketCalc,#bracketCalc *{box-sizing:border-box}
+#bracketCalc [hidden],#bracketCalc:not(.bcTune) #bcBendSettings{display:none!important}
+#bracketCalc :is(select,button,input){font:inherit;color:inherit;min-width:0}
+#bracketCalc button{cursor:pointer;border:1px solid #a8baca;border-radius:7px;background:white;font-size:14px;line-height:1.3;padding:8px 12px;color:#25465c;font-weight:700;white-space:nowrap;min-height:38px}
+#bracketCalc button:hover{background:#e6f3fc}
+#bracketCalc button:active{background:#cae5f3}
+#bcTitleRow{display:flex;flex-wrap:wrap;align-items:center;gap:7px 10px;margin:0 0 10px}
+#bcTitleRow h2{margin:0 auto 0 0;line-height:1.25;font-size:21px;white-space:nowrap;letter-spacing:.01em}
+#bcBasis,#bcActions,#bcBasis .bcAxis{display:flex;align-items:center;gap:7px}
+#bcBasis{gap:16px;margin-right:auto}
+#bcBasis .bcAxis>b{font-size:14px;color:#29465b;white-space:nowrap}
+#bcBasis .bcOptions{display:inline-flex;align-items:stretch;gap:2px;background:#e5edf4;padding:3px;border-radius:7px}
 #bcBasis .bcOptions label{display:block;position:relative;cursor:pointer}
-#bcBasis .bcOptions input{position:absolute;inset:0;padding:0;margin:0;opacity:0;width:100%;height:100%;cursor:pointer}
-#bcBasis .bcOptions label span{display:block;border-radius:5px;padding:8px 15px;font-size:15px;line-height:1.35;font-weight:700;text-align:center;color:#40596e}
+#bcBasis .bcOptions input{position:absolute;inset:0;opacity:0;padding:0;margin:0;width:100%;height:100%;cursor:pointer}
+#bcBasis .bcOptions label span{display:block;border-radius:5px;padding:8px 12px;line-height:1.3;font-weight:700;text-align:center;font-size:14px;color:#37526a;white-space:nowrap}
 #bcBasis .bcOptions label:hover span{background:#d3e3f0}
-#bcBasis .bcOptions input:checked+span{color:white;background:#245473;box-shadow:0 1px 2px #0f243033}
-#bcBasis .bcOptions input[value="span"]:checked+span{background:#007364}
+#bcBasis .bcOptions input:checked+span,#bracketCalc #bcSettings[aria-expanded=true]{color:#fff;background:#245473}
+#bcBasis .bcOptions input[value=span]:checked+span{background:#007364}
 #bcBasis .bcOptions input:focus-visible+span{outline:3px solid #e17e1a;outline-offset:2px}
-#bcSummary{display:grid;grid-template-columns:1fr 1fr auto;align-items:center;gap:6px 14px;border-left:1px solid #dae4ed;padding-left:18px;font-variant-numeric:tabular-nums}
-#bcSummary div{min-width:0;line-height:1.25}
-#bcSummary small{display:block;margin-bottom:3px;font-size:12px;color:#4b6376;font-weight:700}
-#bcSummary strong{display:block;font-size:16px;line-height:1.35;color:#1d405b;overflow-wrap:anywhere}
-#bcSummary .isSpan strong,#bracketCalc .bcgrid .bcEffective{color:#00685b}
-#bracketCalc .bcgrid input.bcEffective:not(.bcSelected){background:#f3fcf9;border-color:#479c92}
-#bcSummary .bcL1{white-space:nowrap;text-align:right}
-#bcSummary .bcL1 strong{font-size:22px;line-height:1.1;color:#ae2e27}
-#bcSummary .bcL1 small{color:#8e312e}
-#bracketCalc .bcgrid label{min-width:0;align-content:end}
-#bracketCalc .bcgrid input,#bracketCalc .bcgrid select{font-variant-numeric:tabular-nums}
-#bcError{margin:0 0 12px}
-@media(max-width:1130px){
-  #bcBasis{grid-template-columns:auto auto minmax(0,1fr);padding:9px;column-gap:10px}
-  #bcBasis .bcAxis{gap:6px}
-  #bcBasis .bcOptions label span{padding:9px 10px;font-size:14px}
-  #bcSummary{padding-left:10px;column-gap:8px}
-  #bcSummary strong{font-size:14px}
-  #bcSummary .bcL1 strong{font-size:19px}
-}
-@media(max-width:950px){
-  #bcBasis{grid-template-columns:1fr 1fr;gap:9px 16px}
-  #bcBasis .bcAxis{justify-content:center}
-  #bcBasis .bcOptions{flex:1;max-width:235px}
-  #bcBasis .bcOptions label:first-child{flex:1}
-  #bcBasis .bcOptions label:last-child{flex:1.3}
-  #bcSummary{grid-column:1/-1;border-left:0;border-top:1px solid #dae4ed;padding:7px 0 0;grid-template-columns:1fr 1fr auto}
-  #bcTitleRow{gap:8px}
-  #bcTitleRow h2{font-size:19px}
-}
-@media(max-width:760px){
-  #bcTitleRow{display:grid;grid-template-columns:1fr 1fr auto;margin-bottom:10px}
-  #bcTitleRow h2{grid-column:1/3;font-size:clamp(14px,3.9vw,19px);letter-spacing:0}
-  #bcTitleRow #bcClose{grid-area:1/3}
-  #bcTitleRow #bcExample{grid-area:2/1}
-  #bcTitleRow #bcReset{grid-area:2/2/3/4}
-  #bcTitleRow .btn{font-size:13px;min-height:37px;padding:7px 8px}
-  #bcBasis{padding:8px;margin-bottom:11px;column-gap:8px}
-  #bcBasis .bcAxis{display:grid;gap:4px;grid-template-columns:1fr}
-  #bcBasis .bcAxis>b{font-size:14px}
-  #bcBasis .bcOptions{max-width:none}
-  #bcBasis .bcOptions label span{font-size:13px;padding:9px 2px}
-  #bcSummary strong{font-size:13px}
-  #bcSummary .bcL1 strong{font-size:17px}
-  #bcSummary small{font-size:11px}
-  #bracketCalc .bcgrid{font-size:13px}
-  #bracketCalc .bcgrid input,#bracketCalc .bcgrid select{font-size:16px}
-}
-/* 加工指示と寸法図は同じ入力値を使用する。 */
-#bcViewSwitch{display:flex;align-items:stretch;padding:3px;gap:2px;background:#e3ebf1;border-radius:8px}
-#bcViewSwitch button,#bcSettings{border:0;cursor:pointer;border-radius:6px;background:transparent;color:#365066;font-size:15px;font-weight:750;line-height:1.35;padding:9px 18px;white-space:nowrap}
-#bcViewSwitch button[aria-pressed="true"]{color:white;background:#183e58;box-shadow:0 1px 3px #183e5826}
-#bcSettings{background:#eef5f9;color:#164a6a;border:1px solid #9db4c5;justify-self:end;padding:9px 14px}
-#bcSettings[aria-expanded=true]{color:#fff;background:#245473}
+#bracketCalc #bcClose{color:#fff;background:#203d52;border-color:#203d52}
+#bracketCalc #bcClose:hover{background:#0a587e}
 #bcSettings:after{content:' ▾'}
 #bcSettings[aria-expanded=true]:after{content:' ▴'}
-#bracketCalc #bcAutoBD{align-self:end;min-height:44px}
-#bracketCalc #bcSettings[hidden],#bcWorkSheet [hidden],#bcWorkSheet[hidden],#bcWorkError[hidden],
-#bracketCalc:not(.bcShop) :is(#bcWorkSheet,#bcWorkError,#bcSettings,.bcWorkPins),
-#bracketCalc.bcShop:not(.bcTune) #bcBendSettings,
-#bracketCalc.bcShop :is(#bcStock,#bcSummary,#bcExample,#bcTopDetail,#bcJointDetail,.bcFullMarks),
-#bracketCalc.bcShop #bcVisual.bcBoth #bcJointDetail{display:none!important}
-#bracketCalc.bcShop{padding:18px!important}
-#bracketCalc.bcShop #bcTitleRow{margin-bottom:10px}
-#bracketCalc.bcShop #bcBasis{margin-bottom:10px;padding:7px 10px}
-#bracketCalc.bcShop #bcBasic{grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
-#bracketCalc.bcShop #bcBasic label{font-size:14px;gap:4px}
-#bracketCalc.bcShop #bcBasic :is(input,select){font-size:19px;font-weight:750;color:#18374e;height:44px}
-#bracketCalc.bcShop #bcBasic .bcEffective{color:#006857}
-#bracketCalc.bcShop #bcBasic #bcJointMode{font-size:16px}
-#bracketCalc.bcShop #bcBendSettings{grid-template-columns:repeat(auto-fit,minmax(165px,1fr));padding:12px;background:#edf3f7;border-radius:8px}
-#bracketCalc.bcShop #bcBendSettings label{font-size:14px}
-#bracketCalc.bcShop #bcVisual{display:grid;grid-template-columns:minmax(0,1fr) clamp(234px,22vw,285px)!important;grid-template-rows:auto 1fr;align-items:start;gap:10px!important}
-#bracketCalc.bcShop #bcVisual > :first-child,#bracketCalc.bcShop #bcKeySide{display:contents}
-#bracketCalc.bcShop #bcKeys{grid-area:1/2;padding:10px!important}
-#bracketCalc.bcShop #bc3d{grid-area:2/2;display:block}
-#bracketCalc.bcShop #bcKeyButtons button{min-height:42px}
-#bcWorkSheet,#bcWorkError{grid-area:1/1/3/2;min-width:0}
-#bcWorkSheet{display:grid;gap:10px;align-content:start;grid-template-columns:minmax(0,1fr)}
-#bcWorkPieces{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;align-items:start}
-#bcWorkPieces.bcPair{grid-template-columns:repeat(2,minmax(0,1fr))}
-#bcWorkSheet svg{width:100%;height:auto;display:block;border-radius:9px;border:1px solid #bacbd7;background:white;overflow:hidden;font-variant-numeric:tabular-nums;font-family:"Yu Gothic UI",Meiryo,"Noto Sans CJK JP",sans-serif}
-#bcWorkError{font-weight:800;font-size:18px;padding:20px;color:#a12222;background:#fff2e9;border:1px solid #ffc4af;border-radius:8px}
-@media(max-width:1000px){
-  #bracketCalc.bcShop #bcBasic{grid-template-columns:repeat(3,minmax(0,1fr))}
-  #bracketCalc.bcShop #bcTitleRow h2{font-size:18px}
-  #bracketCalc.bcShop #bcBasic :is(input,select){font-size:17px}
-  #bracketCalc.bcShop #bcVisual{grid-template-columns:minmax(0,1fr) 203px!important}
-  #bcViewSwitch button{padding:9px 12px}
+#bracketCalc .bcgrid{display:grid;gap:9px;grid-template-columns:repeat(auto-fit,minmax(138px,1fr));margin-bottom:10px}
+#bracketCalc .bcgrid label{display:grid;align-content:end;gap:4px;font-size:14px;font-weight:700;color:#284154;min-width:0;line-height:1.35}
+#bracketCalc .bcgrid :is(select,input){height:42px;width:100%;padding:0 9px;border:1px solid #99adbf;border-radius:6px;color:#18374e;background:white;font-size:18px;font-weight:700}
+#bracketCalc .bcgrid :is(.bcEffective, input.bcEffective){color:#00685b}
+#bracketCalc .bcgrid input.bcEffective{background:#f2fcf9;border-color:#479c92}
+#bracketCalc .bcgrid input.bcSelected{outline:3px solid #0284c7;background:#eff6ff}
+#bracketCalc .bcgrid #bcJointMode{font-size:16px}
+#bracketCalc #bcBendSettings{grid-template-columns:repeat(auto-fit,minmax(164px,1fr));border-radius:8px;padding:10px;background:#e7eff5}
+#bracketCalc #bcBendSettings :is(input,select){font-size:15px}
+#bracketCalc .bcgrid :disabled{opacity:.62;background:#e7edf1;color:#475569}
+#bracketCalc #bcBD.bcOverride{color:#913b00;background:#fff3dc;border-color:#d2913d}
+#bcBD::placeholder{color:#006b58;font-weight:700;opacity:1}
+#bracketCalc #bcAutoBD{align-self:end;min-height:42px}
+#bcError:empty{display:none}
+#bcError{background:#fff1e9;padding:10px 15px;border-radius:6px;margin:0 0 9px}
+#bcVisual{display:grid;gap:10px;grid-template-columns:minmax(0,1fr) clamp(238px,22vw,284px);align-items:start}
+#bcJob,#bcKeySide{min-width:0;display:grid;gap:9px;grid-template-columns:minmax(0,1fr)}
+#bcJob>*,#bcKeySide>*{min-width:0}
+#bcVisual svg{display:block;width:100%;height:auto;font-family:"Yu Gothic UI",Meiryo,"Noto Sans CJK JP",sans-serif;font-variant-numeric:tabular-nums;background:#fff;border-radius:9px;border:1px solid #bacbd7;overflow:hidden}
+#bcVisual #bc3d{height:clamp(260px,calc(94vh - 490px),385px);max-height:46vw}
+#bcVisual #bc3d:empty{display:none}
+#bcKeys{background:#e2eaf1;padding:9px;border-radius:9px}
+#bcKeyLabel{font-size:14px;line-height:1.3;color:#224156}
+#bcKeyButtons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:7px}
+#bracketCalc #bcKeyButtons button{padding:2px 4px;min-height:clamp(41px,5.35vh,55px);font-size:21px;color:#142e43;border-color:#9aafbf}
+#bracketCalc #bcKeyButtons button:last-child{background:#245473;color:white}
+#bracketCalc #bcKeyButtons button:last-child:hover{background:#19415e}
+#bcWorkPieces{display:grid;grid-template-columns:minmax(0,1fr);gap:9px}
+@media(max-width:1170px){
+ #bracketCalc{padding:12px!important}
+ #bcTitleRow h2{font-size:18px}
+ #bcTitleRow{gap:6px}
+ #bracketCalc #bcActions button{padding:7px 9px;font-size:13px}
+ #bcBasis{gap:9px}
+ #bcBasis .bcOptions label span{padding:8px 9px}
+ #bracketCalc .bcgrid :is(input,select){font-size:16px}
 }
-@media(max-width:950px) and (min-width:761px){
-  #bracketCalc.bcShop #bcBasis{grid-template-columns:1fr 1fr auto;gap:6px}
-  #bracketCalc.bcShop #bcBasis .bcOptions{max-width:189px}
+@media(max-width:1050px){
+ #bcTitleRow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px}
+ #bcBasis{grid-area:2/1/3/3}
+ #bcVisual{grid-template-columns:minmax(0,1fr) 224px}
+ #bcVisual #bc3d{height:auto;max-height:345px}
+ #bracketCalc #bcBasic{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
-@media(max-width:760px){
-  #bracketCalc.bcShop{padding:10px!important}
-  #bracketCalc #bcViewSwitch{grid-row:3;grid-column:1/-1}
-  #bcViewSwitch button{flex:1}
-  #bracketCalc.bcShop #bcViewSwitch{grid-area:2/1/3/3}
-  #bracketCalc.bcShop #bcReset{grid-area:2/3;font-size:12px}
-  #bracketCalc.bcShop #bcTitleRow{grid-template-columns:minmax(0,1fr) auto auto;gap:5px}
-  #bracketCalc.bcShop #bcTitleRow h2{font-size:clamp(14px,4.2vw,18px)}
-  #bracketCalc.bcShop #bcClose{justify-self:end}
-  #bracketCalc.bcShop #bcSettings{grid-column:1/-1;width:100%;padding:6px 8px;font-size:14px}
-  #bracketCalc.bcShop #bcBasis{gap:7px;padding:6px}
-  #bracketCalc.bcShop #bcVisual{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:8px!important;grid-template-rows:auto auto}
-  #bcWorkSheet,#bcWorkError{grid-area:1/1/2/3}
-  #bracketCalc.bcShop #bcKeys{grid-area:2/2}
-  #bracketCalc.bcShop #bc3d{grid-area:2/1}
-  #bracketCalc.bcShop #bcBasic,#bracketCalc.bcShop #bcBendSettings{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
-  #bracketCalc.bcShop #bcBasic label,#bracketCalc.bcShop #bcBendSettings label{font-size:13px}
-  #bracketCalc.bcShop #bcBasic :is(input,select){font-size:16px;height:40px}
-  #bracketCalc.bcShop #bcKeyButtons button{min-height:42px;font-size:19px;padding:1px}
+@media(max-width:780px){
+ #bracketCalc{padding:10px!important}
+ #bcVisual{grid-template-columns:minmax(0,1fr);gap:8px}
+ #bcKeySide{display:contents}
+ #bcKeys{order:3}
+ #bcWorkPieces{order:2;grid-template-columns:repeat(auto-fit,minmax(min(245px,100%),1fr))}
+ #bcWorkPieces svg{max-width:425px;justify-self:center}
+ #bcVisual #bc3d{max-height:none}
+ #bcJob{gap:7px}
+ #bracketCalc #bcKeyButtons button{min-height:43px}
+ #bracketCalc .bcgrid label{font-size:13px}
 }
-@media(max-width:540px){
-  #bracketCalc.bcShop #bcKeys{grid-area:2/1/3/3}
-  #bracketCalc.bcShop #bc3d{grid-area:3/1/4/3}
-  #bcViewSwitch button{padding:9px 5px;font-size:13px}
-  #bracketCalc.bcShop #bcReset{padding:6px}
+@media(max-width:620px){
+ #bcTitleRow{display:flex;gap:6px;align-items:center}
+ #bcTitleRow h2{font-size:clamp(15px,4.6vw,18px)}
+ #bcActions{display:contents}
+ #bcBasis{order:4;display:grid;grid-template-columns:1fr 1fr;width:100%;gap:8px}
+ #bcBasis .bcAxis{align-items:stretch;display:grid;gap:2px}
+ #bcBasis .bcAxis>b{font-size:13px}
+ #bcBasis .bcOptions label:first-child{flex:1}
+ #bcBasis .bcOptions label:last-child{flex:1.4}
+ #bcBasis .bcOptions label span{padding:8px 0;font-size:13px}
+ #bracketCalc #bcActions button{padding:6px;font-size:12px;min-height:34px}
+ #bcExample,#bcReset{order:3;flex:1}
+ #bcExample{margin-left:1px}
+ #bcActions #bcClose{order:1}
+ #bcTitleRow:before{content:'';order:2;flex:1 0 100%;height:0;margin-block:-3px}
+ #bcActions #bcSettings{order:3;flex:1}
+ #bracketCalc #bcBasic,#bracketCalc #bcBendSettings{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ #bracketCalc .bcgrid :is(input,select){height:38px;padding:0 6px}
+ #bracketCalc #bcBendSettings :is(input,select){font-size:14px}
 }
 </style>
 <header id="bcTitleRow">
   <h2 id="bcTitle">三角形ブラケット</h2>
-  <div id="bcViewSwitch" role="group" aria-label="表示切替">
-    <button id="bcViewWork" type="button" aria-pressed="true">加工指示</button>
-    <button id="bcViewFull" type="button" aria-pressed="false">詳細図</button>
-  </div>
-  <button class="btn" type="button" id="bcExample" onclick="bcPreset('example')" title="L5×40×40・有効幅 200 mm・全高 200 mm">図面例 200 × 200</button>
-  <button class="btn" type="button" id="bcReset" onclick="bcPreset(1)">標準寸法</button>
-  <button class="btn" type="button" id="bcClose" onclick="this.closest('dialog').close()">閉じる ×</button>
-</header>
 <div id="bcBasis">
   <div class="bcAxis" role="radiogroup" aria-labelledby="bcBTitle">
     <b id="bcBTitle">幅 B</b>
@@ -7560,48 +7446,40 @@ renderStandardJPreview();
       <label title="斜材の両端の高低差を入力"><input type="radio" name="bcHeightBasis" id="bcHSpan" value="span"><span>有効寸法</span></label>
     </div>
   </div>
+</div>
+<div id="bcActions">
   <button type="button" id="bcSettings" aria-expanded="false" aria-controls="bcBendSettings">曲げ設定</button>
-  <div id="bcSummary" aria-live="polite" aria-atomic="true">
+  <button class="btn" type="button" id="bcExample" onclick="bcPreset('example')" title="L5×40×40・有効幅 200 mm・全高 200 mm">図面例</button>
+  <button class="btn" type="button" id="bcReset" onclick="bcPreset(1)">標準寸法</button>
+  <button class="btn" type="button" id="bcClose" onclick="this.closest('dialog').close()">閉じる ×</button>
+</div>
+</header>
+  <div id="bcSummary" hidden aria-live="polite" aria-atomic="true">
     <div><small id="bcRunLabel">水平距離（B − A）</small><strong id="bcRun">—</strong></div>
     <div><small id="bcRiseLabel">高低差（H − S）</small><strong id="bcRise">—</strong></div>
     <div class="bcL1"><small>外側斜辺 L1</small><strong id="bcL1Value">—</strong></div>
   </div>
-</div>
+
 <div class="bcgrid" id="bcBasic"><label>山形鋼<select id="bcSteel" onchange="bcAutoFlange()"><option value="3×25×25">L3×25×25</option><option value="3×30×30">L3×30×30</option><option value="3×40×40">L3×40×40</option><option value="5×40×40">L5×40×40</option><option value="4×50×50">L4×50×50</option><option value="6×50×50">L6×50×50</option><option value="6×65×65">L6×65×65</option><option value="6×75×75">L6×75×75</option><option value="9×75×75">L9×75×75</option><option value="7×90×90">L7×90×90</option><option value="10×90×90">L10×90×90</option><option value="7×100×100">L7×100×100</option></select></label><label><span id="bcHLabel">全高 H (mm)</span><input id="bcH" type="number" step="any" value="500" min="0"></label><label><span id="bcBLabel">下幅 B (mm)</span><input id="bcB" type="number" step="any" value="250" min="0"></label><label>上幅 A (mm)<input id="bcA" type="number" step="any" value="50" min="0"></label><label><span id="bcSLabel">下側フランジ S (mm)</span><input id="bcS" type="number" step="any" value="50" min="0"></label><label id="bcModeRow" hidden>下端の接合<select id="bcJointMode" onchange="bcUpdate()"><option value="miter" selected>留め切り</option><option value="flat">水平切り</option></select></label><label id="bcLegRow" hidden>不等辺の面<select id="bcLeg" onchange="bcAutoFlange()"><option value="0">第1辺</option><option value="1">第2辺</option></select></label></div>
 <div class="bcgrid" id="bcBendSettings"><label>上側フランジ F (mm)<input id="bcF" type="number" step="any" value="50" min="0"></label><label>内R (mm・空欄＝板厚)<input id="bcR" type="number" step="0.1" min="0" placeholder="板厚と同じ"></label><label>K係数（仮定）<input id="bcK" type="number" step="0.01" value="0.33" min="0" max="1"></label><label><span id="bcBDLabel">曲げ伸び値（合計 mm）</span><input id="bcBD" type="number" min="0" step="any" placeholder="自動計算" title="空欄で角度別に自動計算。合計を手入力すると自動値を上書きします。" autocomplete="off"></label>
 <label>折り返しの基準<select id="bcTabRule" title="伸び値を引く前の各フランジの寸法"><option value="lessT" selected>幅 − 板厚（従来）</option><option value="full">外寸（幅そのまま）</option></select></label>    <button type="button" id="bcAutoBD" hidden>伸び値を自動に戻す</button></div>
-<p id="bcError" role="alert" style="color:#b91c1c;font-weight:bold"></p><div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,300px);gap:12px;align-items:start" id="bcVisual"><div>
-<p id="bcWorkError" role="alert" hidden></p>
-<section id="bcWorkSheet" aria-label="加工指示" hidden>
-  <svg id="bcWorkCut" role="img" aria-label="斜材"></svg>
-  <div id="bcWorkPieces" hidden>
-    <svg id="bcWorkTop" role="img" aria-label="横材 A" hidden></svg>
-    <svg id="bcWorkPost" role="img" aria-label="縦材 S" hidden></svg>
+<p id="bcError" role="alert" style="color:#b91c1c;font-weight:bold"></p>
+<div id="bcVisual">
+  <div id="bcJob">
+    <svg id="bc3d" viewBox="0 0 760 320" role="img" aria-label="立体寸法図"></svg>
+    <section id="bcStock" hidden aria-label="斜材の加工寸法" aria-live="polite" aria-atomic="true">
+      <svg id="bcCutDia" role="img" aria-label="斜材"></svg>
+    </section>
   </div>
-</section>
-<svg id="bc3d" viewBox="0 0 447 320" style="width:100%;background:white;border:1px solid #cbd5e1;border-radius:8px" aria-label="立体寸法図"></svg>
-<section id="bcStock" hidden aria-label="斜材の切断寸法">
-  <header class="bcStockHead">
-    <h3><span id="bcCutTitle">切断図</span> <span id="bcStockSteel"></span><span id="bcCutMode" hidden></span></h3>
-    <div id="bcMarginRow" hidden><span id="bcMarginLabel"></span><b id="bcEndMargin"></b></div>
-  </header>
-  <div id="bcStockStatus" role="status" aria-live="polite"></div>
-  <svg id="bcCutDia" viewBox="0 0 760 200" role="img" aria-label="切断図　左が上端、右が下端"></svg>
-  <p id="bcBendFoot" hidden></p>
-  <details id="bcBendHelp" hidden>
-    <summary>曲げ角・伸び値・曲げ芯の計算方法</summary>
-    <p id="bcBendFormula"></p>
-    <p id="bcBendNote"></p>
-  </details>
-</section>
-<svg hidden id="bcFlat" viewBox="0 0 600 105" style="width:100%;background:white;border:1px solid #cbd5e1;border-radius:8px" aria-label="展開図" display="none"></svg></div><div id="bcKeySide"><div id="bcKeys" style="background:#e2e8f0;padding:12px;border-radius:10px"><b id="bcKeyLabel">入力欄を選択</b><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:8px" id="bcKeyButtons"></div></div>
-<section id="bcTopDetail" hidden aria-label="上端の接合部">
-  <svg id="bcTopCutDia" viewBox="0 0 300 266" role="img" aria-label="横材 A の切断図"></svg>
-</section>
-<section id="bcJointDetail" hidden aria-label="下端の接合部">
-  <svg id="bcJointView" viewBox="0 0 300 256" role="img" aria-label="下端詳細"></svg>
-  <svg id="bcPostCutDia" viewBox="0 0 300 220" role="img" aria-label="縦材 S の切断図"></svg>
-</section></div></div><style>#bcKeyButtons button{min-height:48px;font-size:23px;font-weight:bold;border:1px solid #94a3b8;border-radius:7px;background:white;cursor:pointer}#bracketCalc input.bcSelected{outline:3px solid #0284c7;background:#eff6ff}@media(max-width:650px){#bcVisual{grid-template-columns:1fr!important}}</style><div class="bcgrid" hidden style="display:none"><div class="bcresult">切断前の素材<output id="bcCut">—</output></div><div class="bcresult">曲げ補正後の展開長（参考・要実測）<output id="bcDeveloped">—</output></div><div class="bcresult">外側斜辺<output id="bcOuter">—</output></div><div class="bcresult">内側斜辺（参考）<output id="bcInner">—</output></div><div class="bcresult">板厚 / 使用辺幅<output id="bcWidth">—</output></div><div class="bcresult">鉛直からの角度<output id="bcAngle">—</output></div><div class="bcresult">上端 / 下端 曲げ角度（曲げ量）<output id="bcBends">—</output></div><div class="bcresult">曲げ伸び値（合計）<output id="bcStretch">—</output></div><div class="bcresult">補正前の全長<output id="bcTotal">—</output></div></div></dialog><script>
+  <div id="bcKeySide">
+    <div id="bcKeys"><b id="bcKeyLabel">入力欄を選択</b><div id="bcKeyButtons"></div></div>
+    <div id="bcWorkPieces" hidden>
+      <svg id="bcTopCutDia" role="img" aria-label="横材 A" hidden></svg>
+      <svg id="bcPostCutDia" role="img" aria-label="縦材 S" hidden></svg>
+    </div>
+  </div>
+</div>
+<div class="bcgrid" hidden style="display:none"><div class="bcresult">切断前の素材<output id="bcCut">—</output></div><div class="bcresult">曲げ補正後の展開長（参考・要実測）<output id="bcDeveloped">—</output></div><div class="bcresult">外側斜辺<output id="bcOuter">—</output></div><div class="bcresult">内側斜辺（参考）<output id="bcInner">—</output></div><div class="bcresult">板厚 / 使用辺幅<output id="bcWidth">—</output></div><div class="bcresult">鉛直からの角度<output id="bcAngle">—</output></div><div class="bcresult">上端 / 下端 曲げ角度（曲げ量）<output id="bcBends">—</output></div><div class="bcresult">曲げ伸び値（合計）<output id="bcStretch">—</output></div><div class="bcresult">補正前の全長<output id="bcTotal">—</output></div></div></dialog><script>
 // 斜材の外側辺を基準に、平らな状態を 0° とした回転角で計算する。
 // 上端は水平な返し、下端は鉛直な返し。切断面の内角 θ1・θ2 とは区別する。
 function bcBendPlan({x,y,w,t,a,s,f,r,k,manual,subtractThickness}) {
@@ -7698,118 +7576,156 @@ function bcWorkTools() {
   return {ink,gray,metal,cut,fold,teal,mm,degrees,rect,line,dot,text,scrap,measure};
 }
 
+// 端から曲げ芯まで = tab、切欠きの交点から曲げ芯まで = toFold。
+// どちらも丸める前の展開座標を使う。折り返しが無い側には曲げ寸法を出さない。
 function bcWorkDiagonal(svg,model,joint,upper,narrow) {
   const {ink,gray,metal,cut,fold,teal,mm,degrees,rect,line,dot,text,scrap,measure}=bcWorkTools();
-  const {blank,w,t,left,top,bottom,bends}=model;
-  const W=narrow?412:800, half=W/2, H=narrow?68:60;
+  const {blank,w,t,left,top,bottom,bends,inner}=model;
+  const W=narrow?420:800,half=W/2,H=narrow?63:49,rowH=narrow?78:49;
   const steel='L'+document.getElementById('bcSteel').value;
-  const status=!bends.count?'':bends.correction===0?'補正なし':bends.override?(bends.count===2?'手入力・芯要確認':'手入力・差引済'):'伸び値差引済';
   const full='切断長 '+mm(blank)+' mm';
+  const status=!bends.count?'':bends.correction===0?'補正なし':
+    '伸び値 '+bends.correction.toFixed(2)+' mm 差引済';
+  const note=bends.override?(bends.count===2?'手入力・芯要確認':'手入力'):'';
   let g=scrap('bcJobWaste')+rect(0,0,W,H,ink);
-  g+=text(18,narrow?25:37,'斜材',narrow?16:20,'#ffffff','start',800);
-  g+=text(narrow?18:82,narrow?51:37,steel,narrow?15:18,'#caddf0','start');
-  if(narrow) {
-    g+=text(W-16,22,'切断長'+(status?'　'+status:''),13,'#cde4f2','end');
-    g+=text(W-16,55,mm(blank)+' mm',30,'#fff','end',850);
+  const pale='#cde4f2',white='#fff',mint='#acf4df';
+  if(narrow){
+    g+=text(13,23,'斜材　'+steel,15,pale,'start')+text(W-13,23,status,14,mint,'end');
+    g+=text(13,52,'切断長',17,pale,'start')+text(88,53,mm(blank)+' mm',26,white,'start',850);
+    if(note)g+=text(W-13,51,note,14,'#ffe59e','end');
   } else {
-    const gap=mm(blank).length*10.7+13;
-    g+=text(416-gap,37,'切断長',17,'#caddf0','end')+text(416,43,mm(blank),36,'#fff','middle',850)+text(416+gap,38,'mm',18,'#fff','start');
-    if(status)g+=text(W-18,36,status,15,bends.override?'#ffe59e':'#b5f5df','end');
+    g+=text(17,31,'斜材',18,white,'start')+text(73,31,steel,17,pale,'start');
+    g+=text(270,31,'切断長',17,pale,'start')+text(341,35,mm(blank)+' mm',30,white,'start',850);
+    g+=text(W-16,note?20:30,status,16,mint,'end');
+    if(note)g+=text(W-16,40,note,14,'#ffe59e','end');
   }
-  const desc=[],rowH=narrow?101:77;
-  const x0=narrow?29:52, x1=W-x0, scale=(x1-x0)/blank;
-  const X=v=>x0+(v-left)*scale;
-  const y0=H+rowH+59, height=Math.min(narrow?88:100,Math.max(narrow?54:65,w*scale));
-  const y1=y0+height, yt=y0+Math.max(6,height*t/w);
-  for (const [index,end] of [top,bottom].entries()){
-    const rhs=index===1,base=rhs?half:0;
-    const name=rhs?'下端（右）':'上端（左）', ref=rhs?'右端から':'左端から';
-    const member=rhs?(joint?.withPost?joint:null):upper;
-    const active=end.part.active, offset=mm(end.tab), deg=degrees(end.part);
-    const cutName=member?(member.miter?'留め切り '+member.angle.toFixed(2)+'°':'水平切り'):'';
-    const bg=active?'#fff1de':'#f0f5f9';
-    g+='<g id="bcJobEnd'+(index+1)+'">'+rect(base,H,half,rowH,bg);
-    const ax=base+(narrow?11:19);
+  const A=H+rowH;
+  const x0=narrow?32:52,x1=W-x0,scale=(x1-x0)/blank,X=n=>x0+(n-left)*scale;
+  const y0=A+(bends.count?(narrow?91:85):14),ht=Math.min(narrow?80:82,Math.max(narrow?57:59,w*scale));
+  const y1=y0+ht,band=y0+Math.max(6,ht*t/w);
+  const xL=X(top.stopX),xR=X(bottom.stopX),uL=X(top.startX),uR=X(bottom.startX);
+  const fL=X(top.foldX),fR=X(bottom.foldX);
+  const ends=[top,bottom],desc=[];
+  for (const [i,end] of ends.entries()) {
+    const base=half*i,pad=narrow?12:15,ax=base+pad,bx=base+half-pad;
+    const name=i?'下端（右）':'上端（左）',ref=i?'右端から':'左端から';
+    const active=end.part.active,deg=degrees(end.part),tab=mm(end.tab);
+    const member=i?(joint?.withPost?joint:null):upper;
+    const type=member?(member.miter?'留め切り '+member.angle.toFixed(2)+'°':'水平切り'):'';
+    g+='<g id="bcJobEnd'+(i+1)+'">'+rect(base,H,half,rowH,active?'#edf6f3':'#f2f5f9');
     if(active){
-      g+=text(ax,H+24,name,narrow?14:15,gray,'start');
-      g+=text(base+half-(narrow?11:19),H+24,'▼ 曲げ',narrow?14:16,fold,'end',800);
-      g+=text(ax,H+(narrow?54:57),ref,narrow?13:16,ink,'start');
-      g+=text(ax+(narrow?63:82),H+(narrow?55:59),offset,narrow?23:27,fold,'start',850);
-      g+=text(ax+(narrow?64:83)+offset.length*(narrow?13.6:16.1)+4,H+(narrow?54:58),'mm',14,fold,'start');
-      g+=text(base+half-(narrow?12:18),H+(narrow?89:59),deg,narrow?25:28,fold,'end',850);
-      desc.push(name+'　'+ref+' '+offset+' mm で '+deg+' 曲げ');
+      if(narrow) {
+        g+=text(ax,H+22,ref,14,ink,'start')+text(bx,H+25,tab+' mm',20,teal,'end',800);
+        g+=text(ax,H+58,i?'下端曲げ':'上端曲げ',15,gray,'start')+text(bx,H+60,deg,23,teal,'end',850);
+      } else {
+        g+=text(ax,H+31,ref,16,ink,'start')+text(ax+76,H+33,tab+' mm',22,teal,'start',800);
+        g+=text(bx-110,H+31,i?'下端曲げ':'上端曲げ',16,ink,'end')+text(bx,H+33,deg,23,teal,'end',850);
+      }
+      desc.push(name+' '+ref+' '+tab+' mm で '+deg+' 曲げ、交点から曲げ芯まで '+mm(end.toFold)+' mm');
     } else {
-      g+=text(ax,H+24,name,narrow?14:15,gray,'start');
-      if(cutName){
-        g+=text(base+half-(narrow?10:19),H+24,'曲げなし',narrow?13:15,gray,'end');
-        g+=text(base+half/2,H+(narrow?67:58),cutName,narrow?18:23,cut,'middle',800);
-      } else g+=text(base+half/2,H+(narrow?67:58),'曲げなし',narrow?19:23,gray);
-      desc.push(name+'　曲げなし '+cutName);
+      g+=text(ax,H+(narrow?24:31),name,narrow?14:16,gray,'start');
+      if(type)g+=text(narrow?bx:ax+102,H+(narrow?24:31),'曲げなし',narrow?13:15,gray,narrow?'end':'start');
+      g+=text(narrow?base+half/2:bx,H+(narrow?60:32),type||'曲げなし',narrow?18:20,type?cut:gray,narrow?'middle':'end',800);
+      desc.push(name+' 曲げなし '+type);
     }
     g+='</g>';
   }
-  g+=line(half,H,half,H+rowH,'#c0ced9',1.3);
-  const xL=X(top.stopX),xR=X(bottom.stopX),uL=X(top.startX),uR=X(bottom.startX);
-  g+=rect(x0,y0,x1-x0,height,'url(#bcJobWaste)')+
-     '<polygon points="'+xL+','+yt+' '+xR+','+yt+' '+uR+','+y1+' '+uL+','+y1+'" fill="'+metal+'"/>'+
-     rect(x0,y0,x1-x0,yt-y0,'#a9d9ce')+line(x0,y0,x1,y0,ink,2.2)+
-     line(x0,yt,x1,yt,'#8cabb7',.9)+line(uL,y1,uR,y1,ink,2);
-  for(const [index,end] of [top,bottom].entries()){
-    const dir=index?-1:1,edge=X(end.edge),hit=X(end.stopX),start=X(end.startX);
-    const endBase=dir*(end.startX-end.edge);
-    g+=line(edge,y0,edge,y1,gray,1.2,'4 3')+line(edge,y1,start,y1,gray,1,'4 3');
-    g+=line(edge,yt,hit,yt,cut,2.6)+line(hit,yt,start,y1,cut,3);
-    // オレンジの三角は折り返し芯。紫の寸法はすべて同じ側の実端が基準。
-    if(end.part.active) {
-      const center=X(end.foldX);
-      g+=line(center,y0-9,center,yt+4,fold,2.6)+
-        '<path d="M'+(center-7)+' '+(y0-14)+' h14 l-7 10 Z" fill="'+fold+'"/>';
+  g+=line(half,H,half,A,'#c4d5df',1.3);
+  const spanLabel=(bends.count===2?'曲げ芯間':'曲げ芯～反対端')+' '+mm(bottom.foldX-top.foldX);
+  const dim=(a,b,y,c)=>line(a,y,b,y,c,1.3)+line(a,y-4,a,y+4,c)+line(b,y-4,b,y+4,c);
+  if(bends.count) {
+    const y=A+28,red='#9d392e';
+    g+=dim(fL,fR,y,red)+text(Math.max(half*.65,Math.min(half*1.35,(fL+fR)/2)),y-7,spanLabel,narrow?15:16,red);
+    for(const end of ends) {
+      const f=X(end.foldX),edge=X(end.edge);
+      if(end.part.active)g+=dim(edge,f,y,teal)+line(f,y+4,f,y0,teal,1,'3 3');
+      g+=line(edge,y+4,edge,y0,'#94aabc',1,'3 3');
     }
-    g+=measure(edge,hit,yt,-1,dir,end.straight,narrow?16:19,y0-21)+
-       measure(edge,start,y1,1,dir,endBase,narrow?16:19);
   }
-  const mid=(xL+xR+uL+uR)/4;
-  if(Math.min(xR-xL,uR-uL)>130) g+=text(mid,yt+(y1-yt)/2+5,'端からの寸法 (mm)',narrow?12:14,gray,'middle',600);
-  g+=text(x0-6,y0+7,'t'+t,narrow?11:14,teal,'end');
-  g+=line(x1+7,y0,x1+7,y1,gray)+line(x1+3,y0,x1+11,y0,gray)+line(x1+3,y1,x1+11,y1,gray)+
-    text(x1+(narrow?18:26),(y0+y1)/2+5,w,narrow?12:15,ink);
-  svg.setAttribute('viewBox','0 0 '+W+' '+Math.ceil(y1+60));
-  svg.setAttribute('aria-label','斜材 '+steel+'　'+full+'　'+status+'。'+desc.join('。')+'。'+
-    [top,bottom].map((end,i)=>(i?'右':'左')+'端から切欠きの上点 '+mm(end.straight)+' mm、下点 '+mm(Math.abs(end.startX-end.edge))+' mm').join('。'));
+  g+=rect(x0,y0,x1-x0,ht,'url(#bcJobWaste)')+
+    '<polygon points="'+xL+','+band+' '+xR+','+band+' '+uR+','+y1+' '+uL+','+y1+'" fill="'+metal+'"/>'+
+    rect(x0,y0,x1-x0,band-y0,'#a9d9ce')+line(x0,y0,x1,y0,ink,2)+
+    line(x0,band,x1,band,'#8cabb7',1)+line(uL,y1,uR,y1,'#046698',2.6);
+  const midY=band+(y1-band)*.53;
+  const room=Math.min(xR-xL,uR-uL);
+  const insideLabels=room>(narrow?170:246);
+  let annotations='';
+  for(const [i,end] of ends.entries()){
+    const dir=i?-1:1,edge=X(end.edge),hit=X(end.stopX),start=X(end.startX);
+    const low=dir*(end.startX-end.edge),center=X(end.foldX);
+    g+=line(edge,y0,edge,y1,gray,1.2,'4 3')+line(edge,y1,start,y1,gray,1,'4 3');
+    g+=line(edge,band,hit,band,cut,2.3)+line(hit,band,start,y1,cut,2.8);
+    if(end.part.active){
+      const amber='#c9530a',dy=y0-10,bw=narrow?183:205,bh=narrow?34:33;
+      const dx=Math.min(half-bw-9,Math.max(narrow?17:102,(i?W-hit:hit)+(narrow?12:27)));
+      const px=i?W-dx-bw:dx,py=A+37;
+      const jointX=Math.max(px+10,Math.min(px+bw-10,(center+hit)/2+dir*10));
+      const value=mm(end.toFold);
+      // 引出線の起点は紫色の切断線と板厚の交点、終点は曲げ芯。
+      g+='<g id="bcToFold'+(i+1)+'"><title>交点から曲げ芯まで '+value+' mm</title>'+
+        line(center,dy-2,center,band+3,amber,2)+line(hit,dy,hit,band,amber,1.4,'2 2')+
+        dim(center,hit,dy,amber)+line(center,band,hit,band,amber,3)+
+        line((center+hit)/2,dy,jointX,py+bh,amber,1.6)+
+        '<path d="M'+(center-4)+' '+(y0-5)+'h8l-4 6Z" fill="'+amber+'"/>'+
+        rect(px,py,bw,bh,'#fff0d6',5)+text(px+10,py+22,'曲げ芯まで',narrow?14:16,fold,'start')+
+        text(px+bw-41,py+24,value,value.length>4?18:22,fold,'end',850)+
+        text(px+bw-9,py+22,'mm',14,fold,'end')+'</g>';
+    }
+    g+=dot(hit,band,3.5);
+    if(insideLabels) {
+      const tx=hit+(start-hit)*.56+dir*17;
+      g+=line(hit+dir*3,band+4,tx-dir*4,midY,cut,1.2,'3 2')+
+        text(tx,midY+5,'端まで '+mm(end.straight),narrow?13:16,cut,i?'end':'start');
+    }
+    annotations+=measure(edge,start,y1,1,dir,low,narrow?15:17,y1+15);
+  }
+  g+=text(x0-7,y0+7,'t'+t,narrow?12:14,teal,'end')+
+    line(x1+6,y0,x1+6,y1,gray)+line(x1+2,y0,x1+10,y0,gray)+line(x1+2,y1,x1+10,y1,gray)+
+    text(x1+(narrow?19:26),(y0+y1)/2+5,w,narrow?12:15,ink);
+  const bottomWidth=narrow?15:17;
+  const space=ends.map((end,index)=>{
+    const value=Math.abs(end.startX-end.edge);
+    const width=mm(value).length*bottomWidth*.59;
+    const extra=value*scale>width+18?0:width+17;
+    return (index?uR:uL)+(index?-extra:extra);
+  });
+  if(space[1]-space[0]>114) {
+    g+=dim(uL,uR,y1+15,'#03699a')+
+       text((space[0]+space[1])/2,y1+19+bottomWidth,'L2 '+mm(inner),bottomWidth,'#03699a');
+  } else if(room>(narrow?135:170)&&!insideLabels) {
+    g+=text((xL+xR+uL+uR)/4,midY+5,'L2 '+mm(inner),bottomWidth,'#03699a');
+  }
+  g+=annotations;
+  if(!insideLabels) {
+    for(const [i,end] of ends.entries())g+=text(i?W-16:16,y1+65,(i?'右端まで ':'左端まで ')+mm(end.straight)+' mm',15,cut,i?'end':'start');
+  }
+  svg.setAttribute('viewBox','0 0 '+W+' '+Math.ceil(y1+(insideLabels?46:78)));
+  svg.setAttribute('aria-label','斜材 '+steel+'　'+full+(status?'　'+status:'')+(note?'。'+note:'')+'。'+desc.join('。')+'。'+
+    (bends.count?spanLabel+' mm。':'')+ends.map((end,i)=>(i?'右':'左')+'端から切欠きの上点 '+mm(end.straight)+' mm、下点 '+mm(Math.abs(end.startX-end.edge))+' mm').join('。'));
   svg.innerHTML=g;
 }
 
 // 横材は右、縦材は左が斜材側。寸法は切断する端から表示。
-function bcWorkMember(svg,member,isA,small){
+function bcWorkMember(svg,member,isA){
   svg.toggleAttribute('hidden',!member);
   if(!member) {svg.replaceChildren();svg.setAttribute('aria-label','');return;}
   const {ink,gray,metal,cut,teal,mm,rect,line,text,scrap,measure}=bcWorkTools();
   const {outer,inner,t,w,miter,angle,straight,offset}=member;
   const title=isA?'横材 A':'縦材 S';
   const side=isA?'右端':'上端',type=miter?'留め切り '+angle.toFixed(2)+'°':'両端 直角切り';
-  const W=small?400:800, base=small?0:338, free=W-base;
-  const y=small?146:59, h=Math.min(94,Math.max(60,270*w/outer)),foot=y+h;
+  const W=366,free=W;
+  const y=miter?123:96,h=Math.min(94,Math.max(60,270*w/outer)),foot=y+h;
   const pattern=isA?'bcScrapAWork':'bcScrapSWork';
   const band=y+Math.max(6,h*t/w);
   const width=Math.max(62,Math.min(free-96,outer*h/w));
-  const x=base+(free-width)/2, right=x+width, edge=isA?right:x, end=isA?x:right,dir=isA?-1:1;
+  const x=(free-width)/2, right=x+width, edge=isA?right:x, end=isA?x:right,dir=isA?-1:1;
   const k=Math.min(h/w,width/outer);
   const hit=edge+dir*straight*k, start=edge+dir*offset*k;
   let g=scrap(pattern)+rect(0,0,W,foot+55,'#fff');
-  if(small){
-    g+=rect(0,0,W,57,'#e8eff5')+text(16,36,title,19,ink,'start',800)+
-      text(W-17,37,'切断長  '+mm(outer)+' mm',22,ink,'end',850);
-    g+=text(16,86,isA?'左端':'上端',15,gray,'start')+text(W-16,86,isA?'右端':'下端',15,gray,'end');
-    g+=text(W/2,86,type,18,miter?cut:teal);
-  } else {
-    const cy=(foot+55)/2;
-    g+=rect(0,0,base,foot+55,'#f1f5f9')+line(base,0,base,foot+55,'#cbd8e1');
-    g+=text(21,cy-47,title,20,ink,'start',800);
-    g+=text(21,cy-3,'切断長',17,gray,'start')+text(base-22,cy,mm(outer)+' mm',29,ink,'end',850);
-    g+=line(21,cy+16,base-21,cy+16,'#c9d7e1');
-    g+=text(21,cy+50,miter?side:'両端',17,gray,'start')+
-      text(base-22,cy+50,miter?type:'直角切り',23,miter?cut:teal,'end',800);
-  }
+  g+=rect(0,0,W,48,'#e6eff5')+text(13,31,title,19,ink,'start',800)+
+     text(W-13,32,'切断長  '+mm(outer)+' mm',22,ink,'end',850);
+  g+=text(13,74,isA?'左端':'上端',16,gray,'start')+text(W-13,74,isA?'右端':'下端',16,gray,'end');
+  g+=text(W/2,74,type,19,miter?cut:teal);
   g+=rect(x,y,width,h,'url(#'+pattern+')')+
     '<polygon points="'+hit+','+band+' '+end+','+band+' '+end+','+foot+' '+start+','+foot+'" fill="'+metal+'"/>'+
     rect(x,y,width,band-y,'#a9d9ce')+line(x,band,right,band,'#8cabb7',1)+line(x,y,right,y,ink,2)+
@@ -7818,11 +7734,12 @@ function bcWorkMember(svg,member,isA,small){
     g+=line(edge,y,edge,foot,gray,1.2,'4 3')+line(edge,foot,start,foot,gray,1,'3 3')+
       line(edge,band,hit,band,cut,2.4)+line(hit,band,start,foot,cut,3);
     g+=measure(edge,hit,band,-1,dir,straight,18)+measure(edge,start,foot,1,dir,offset,18);
-    if(Math.abs(start-end)>99)g+=text((start+end)/2,(foot+band)/2+6,'内 '+mm(inner),16,ink);
+    if(Math.abs(start-end)>92)g+=text((start+end)/2,(foot+band)/2+6,'内 '+mm(inner),17,ink);
+    else g+=text(isA?14:W-14,foot+37,'内 '+mm(inner),17,ink,isA?'start':'end');
   } else {
     g+=line(edge,y,edge,foot,ink,2);
   }
-  if(!small)g+=text(edge-dir*12,(y+foot)/2+5,side,15,gray,isA?'start':'end');
+  if(!miter && member.overhang>1e-8)g+=text(W/2,foot+33,'張り出し '+mm(member.overhang)+' mm',17,'#a7510a','middle');
   svg.setAttribute('viewBox','0 0 '+W+' '+Math.ceil(foot+55));
   svg.setAttribute('aria-label',title+'　切断長 '+mm(outer)+' mm。'+(miter?side+' '+type+'。端から上点 '+mm(straight)+' mm、下点 '+mm(offset)+' mm。':type));
   svg.innerHTML=g;
@@ -7831,231 +7748,74 @@ function bcWorkMember(svg,member,isA,small){
 let bcCurrentJob=null;
 function bcRenderJobs(){
   const get=id=>document.getElementById('bc'+id);
-  const panel=get('WorkSheet'), issue=get('WorkError');
-  const invalid=!!bcCurrentJob?.upper?.tooShort;
-  issue.hidden=!invalid;
-  issue.textContent=invalid?'A 寸法不足 ・ 留め切り不可':'';
-  panel.hidden=!bcCurrentJob || invalid;
-  if(panel.hidden){
-    for(const key of ['WorkCut','WorkTop','WorkPost']) {
-      const obj=get(key);obj.replaceChildren();obj.setAttribute('aria-label','');
+  const sheet=get('Stock'), pieces=get('WorkPieces');
+  sheet.hidden=!bcCurrentJob;
+  if(!bcCurrentJob){
+    pieces.hidden=true;
+    for(const key of ['CutDia','TopCutDia','PostCutDia']){
+      const svg=get(key);svg.replaceChildren();svg.setAttribute('aria-label','');
     }
     return;
   }
   const {model,lower,upper,post}=bcCurrentJob;
-  const width=panel.clientWidth||800, narrow=width<590;
-  const pair=!!(upper&&post)&&width>=680;
-  get('WorkPieces').classList.toggle('bcPair',pair);
-  get('WorkPieces').hidden=!upper&&!post;
-  bcWorkDiagonal(get('WorkCut'),model,lower,upper,narrow);
-  bcWorkMember(get('WorkTop'),upper,true,narrow||pair);
-  bcWorkMember(get('WorkPost'),post,false,narrow||pair);
+  pieces.hidden=!upper&&!post;
+  bcWorkDiagonal(get('CutDia'),model,lower,upper,(sheet.clientWidth||800)<590);
+  bcWorkMember(get('TopCutDia'),upper,true);
+  bcWorkMember(get('PostCutDia'),post,false);
 }
 
-function bcSetWorkView(shop,settings=false){
-  const get=id=>document.getElementById('bc'+id);
+function bcBendSettings(open){
   const dialog=document.getElementById('bracketCalc');
-  dialog.classList.toggle('bcShop',shop);
-  dialog.classList.toggle('bcTune',settings);
-  get('ViewWork').setAttribute('aria-pressed',String(shop));
-  get('ViewFull').setAttribute('aria-pressed',String(!shop));
-  get('Settings').setAttribute('aria-expanded',String(settings));
-  get('3d').setAttribute('viewBox',shop?'0 0 447 320':'0 0 600 320');
-  dialog.dispatchEvent(new Event('bcPresetChanged'));
-  if(shop)bcRenderJobs();
+  dialog.classList.toggle('bcTune',open);
+  document.getElementById('bcSettings').setAttribute('aria-expanded',String(open));
 }
 (function(){
   const get=id=>document.getElementById('bc'+id);
   const dialog=document.getElementById('bracketCalc');
-  get('ViewWork').addEventListener('click',()=>bcSetWorkView(true));
-  get('ViewFull').addEventListener('click',()=>bcSetWorkView(false));
-  get('Settings').addEventListener('click',()=>bcSetWorkView(true,!dialog.classList.contains('bcTune')));
-  dialog.addEventListener('close',()=>{bcSetWorkView(true);dialog.scrollTop=0;});
+  get('Settings').addEventListener('click',()=>{
+    bcBendSettings(!dialog.classList.contains('bcTune'));
+    dialog.dispatchEvent(new Event('bcPresetChanged'));
+  });
+  dialog.addEventListener('close',()=>{
+    bcBendSettings(false);
+    dialog.dispatchEvent(new Event('bcPresetChanged'));
+    dialog.scrollTop=0;
+  });
   if(typeof ResizeObserver==='function'){
-    let width=0;
+    let width=800;
     new ResizeObserver(entries=>{
-      const nw=Math.round(entries[0].contentRect.width);
-      if(nw>0&&nw!==width){width=nw;bcRenderJobs()}
-    }).observe(get('WorkSheet'));
+      const w=Math.round(entries[0].contentRect.width);
+      if(w>0&&w!==width){
+        const changed=(w<550)!==(width<550);
+        width=w;
+        if(changed) bcUpdate(); else bcRenderJobs();
+      }
+    }).observe(get('Job'));
   }
 })();
 
 function bcDrawStock(model,lower=null,s=0,upper=null) {
-  bcCurrentJob=model?{model,lower,upper,post:bcPostGeometry(lower,s)}:null;
+  const get=id=>document.getElementById('bc'+id);
+  if(upper?.tooShort) {
+    get('Error').textContent='A 寸法不足 ・ 留め切り不可';
+    model=null;
+  }
+  const post=bcPostGeometry(lower,s);
+  if(post&&!post.miter)post.overhang=lower.overhang;
+  bcCurrentJob=model?{model,lower,upper,post}:null;
   bcRenderJobs();
-  const get = id => document.getElementById('bc' + id);
-  const stock = get('Stock'), drawing = get('CutDia');
-  const mm = n => (Math.abs(n) < 0.05 ? 0 : n).toFixed(1);
-  const num2=n=>n.toFixed(2), deg=part=>num2(part.theta*180/Math.PI)+'°';
-  stock.hidden = !model;
-  const hasTop=!!model?.bends.top.active, hasBottom=!!model?.bends.bottom.active;
-  const hasFold = hasTop || hasBottom;
-  get('MarginRow').hidden = !hasFold;
-  get('BendHelp').hidden = !hasFold;
-  if (!hasFold) get('BendHelp').open = false;
-  get('BendFoot').hidden = !hasFold;
-  get('MarginLabel').textContent = !hasFold?'':'折り返し（控除前）';
-  if (!model) {
-    drawing.replaceChildren();
-    drawing.setAttribute('aria-label','切断図');
-    for (const k of ['EndMargin','StockSteel','BendNote','BendFormula','BendFoot','StockStatus']) get(k).textContent = '';
-    for (const k of ['Cut','Developed','Total','Stretch','Bends']) get(k).textContent='—';
-    get('Flat').replaceChildren();
+  if(!model){
+    for(const key of ['Cut','Developed','Total','Stretch','Bends'])get(key).textContent='—';
     return;
   }
-  const {length,inner,w,t,blank,gross,core,baseLeft,baseRight,left,right,top,bottom,bends} = model;
-  const {top:up,bottom:down,correction,override}=bends;
-  const source=(override?'合計を手入力':'角度から自動計算')+'・'+(bends.subtractThickness?'幅 − 板厚':'外寸');
-  const status=!hasFold?'折り返しなし':correction===0?'控除なし（0 mm）':'曲げ伸び値 差し引き済み';
-  const activation=part=>part.active?deg(part):'なし';
-  const describe=(name,part)=>name+(part.active?'　曲げ '+deg(part)+' ／ 伸び '+num2(part.deduction)+' mm':'　折り返しなし');
-  const basis=bends.subtractThickness?'板厚を除く':'外寸';
-  const sizes=[hasTop?'上 '+bcDimensionText(up.face):'',hasBottom?'下 '+bcDimensionText(down.face):''].filter(Boolean).join(' ／ ');
-  get('StockSteel').textContent='L'+get('Steel').value;
-  get('EndMargin').textContent=hasFold?sizes+' mm（'+basis+'）':'';
-  get('Cut').textContent=mm(blank)+' mm';
+  const {blank,gross,bends}=model;
+  const deg=part=>part.active?(part.theta*180/Math.PI).toFixed(2)+'°':'なし';
+  get('Cut').textContent=blank.toFixed(1)+' mm';
   get('Developed').textContent=get('Cut').textContent;
-  get('Total').textContent=num2(gross)+' mm';
-  get('Stretch').textContent=num2(correction)+' mm';
-  get('Bends').textContent=activation(up)+' ／ '+activation(down);
-  get('StockStatus').textContent='切断前の素材 '+mm(blank)+' mm　'+status;
-  const expanded=[num2(core),...(hasTop?[num2(up.face)]:[]),...(hasBottom?[num2(down.face)]:[])].join(' ＋ ');
-  const manualNote=override&&bends.count===2?'　合計を自動計算値の比で配分。曲げ芯は参考位置です。':'';
-  get('BendFoot').textContent=!hasFold?'':(override?'手入力の合計を適用。':'内R '+bcDimensionText(bends.r)+' mm ・ K '+bcDimensionText(bends.k)+' で計算。')+
-    manualNote+'　加工前に試し曲げで確認してください。';
-  get('BendFormula').textContent=hasFold?
-    '控除前の長さ ＝ '+expanded+' ≈ '+num2(gross)+' mm。'+
-    '　伸び値の合計 '+num2(correction)+' mm を一度だけ差し引き、最後に 0.1 mm 単位に丸めます。':'';
-  get('BendNote').textContent=hasFold?
-    '上端は水平、下端は垂直になるまでの回転量を使います。平らな状態を 0° とし、切断面の角度 θ1・θ2 とは区別します。'+
-    '　自動計算の目安は、伸び値 ＝ 2 × (内R ＋ 板厚) × tan(曲げ角 ÷ 2) − (内R ＋ K × 板厚) × 曲げ角（ラジアン）。'+
-    '　「幅 − 板厚」は組付けのために板厚分を別途短くする場合に選びます。「外寸」は外側の仮想交点から測った寸法をそのまま使います。補正済みの寸法に再度伸び値を引かないでください。'+
-    '　端から曲げ芯までの寸法は、折り返しの基準寸法からその端の伸び値の半分を引いた値です。'+
-    '　D1・D2 は曲げ後の外側辺 L1 の仮想交点が基準です。寸法や曲げ条件を変更すると伸び値は自動に戻ります。':'';
-  get('Flat').innerHTML='<text x="300" y="60" text-anchor="middle" font-size="18">切断前の素材 '+mm(blank)+' mm　'+status+'</text>';
-
-  const ink = '#18384d', red = '#b42d27', blue = '#046699', purple = '#7929b2', green = '#006b58';
-  const xMin = 68, xMax = 692, xScale = (xMax - xMin) / blank;
-  const X = v => xMin + (v - left) * xScale;
-  const y0 = hasFold ? 128 : 83, height = Math.max(52, Math.min(106, w * xScale));
-  const orange = '#d55a0a', brown = '#983807';
-  const y1 = y0 + height, yt = y0 + height * t / w, viewH = y1 + 58;
-  const txt = (x,y,s,color=ink,size=16,anchor='middle',weight=700) =>
-    `<text x="${x}" y="${y}" fill="${color}" font-size="${size}" font-weight="${weight}" text-anchor="${anchor}">${s}</text>`;
-  const line = (x1,y1,x2,y2,color,sw=1.4,dash='') =>
-    `<path d="M${x1} ${y1}L${x2} ${y2}" stroke="${color}" stroke-width="${sw}"${dash ? ` stroke-dasharray="${dash}"` : ''} fill="none"/>`;
-  const dim = (a,b,y,c) => line(a,y,b,y,c) + line(a,y-4,a,y+4,c) + line(b,y-4,b,y+4,c);
-  const a = X(top.startX), b = X(bottom.startX), m = X(top.stopX), n = X(bottom.stopX);
-  const first = X(baseLeft), last = X(baseRight), o1 = X(0), o2 = X(length);
-  const scaleNote = Math.abs(height - w * xScale) > 0.01 ? '模式図' : '';
-  let g = `<defs><pattern id="bcScrap" width="9" height="9" patternUnits="userSpaceOnUse">
-    <rect width="9" height="9" fill="#fff3ef"/><path d="M0 9L9 0" stroke="#f0d7cc" stroke-width="1.2"/>
-    </pattern></defs>`;
-  // 計算結果を図面にも残す。素材長だけは最終値を 0.1 mm 単位で表示する。
-  const activeColor=correction>0?green:'#465f70';
-  const bg=correction>0?'#e5f5ef':'#f0f4f8';
-  const resultText='切断前の素材 '+mm(blank)+' mm';
-  g+='<g id="bcCutResult">';
-  if (hasFold) {
-    g+='<rect x="12" y="9" width="736" height="64" rx="7" fill="'+bg+'"/>';
-    g+=txt(28,34,resultText,activeColor,23,'start',800);
-    g+=txt(28,58,'控除前 '+num2(gross)+' − 伸び値合計 '+num2(correction)+' ≈ '+mm(blank)+' mm',ink,16,'start');
-    g+=txt(731,33,status,activeColor,18,'end',800);
-    g+=txt(731,57,source,override?brown:'#36596b',14,'end');
-    g+=txt(18,96,describe('上端（左）',up),hasTop?ink:'#64748b',16,'start');
-    g+=txt(742,96,describe('下端（右）',down),hasBottom?ink:'#64748b',16,'end');
-  } else {
-    g+=txt(18,25,'上端（左）','#526576',14,'start')+txt(742,25,'下端（右）','#526576',14,'end');
-    g+=txt(380,25,resultText,ink,20);
-    g+=txt(380,46,'折り返しなし ・ 伸び値の控除なし','#526576',14);
-  }
-  g+='</g>';
-  // 素材の展開寸法線。折り返しがない側の基準は素材端。
-  const yOffset=hasFold?75:20;
-  g+='<g transform="translate(0 '+yOffset+')">';
-  g+=dim(xMin,xMax,36,ink);
-  for(const edge of [xMin,xMax]) g+=line(edge,40,edge,y0-2,'#8398a4',1,'3 3');
-  for(const end of [top,bottom]){
-    if(!end.tab)continue;
-    const fold=X(end.foldX),edge=X(end.edge);
-    g+=line(fold,62,fold,y0-1,green,1.2,'3 2')+dim(edge,fold,68,green);
-    g+=txt(Math.max(xMin+8,Math.min(xMax-8,(edge+fold)/2)),60,mm(end.tab),green,16);
-  }
-  const c1=hasTop?X(top.foldX):xMin,c2=hasBottom?X(bottom.foldX):xMax;
-  if(hasFold) {
-    const what=hasTop&&hasBottom?'曲げ芯間':'曲げ芯～反対端';
-    g+=dim(c1,c2,68,red)+txt((c1+c2)/2,60,what+' '+mm(bottom.foldX-top.foldX),red,16);
-  } else {
-    g+=dim(o1,o2,68,red)+txt((o1+o2)/2,60,'L1 '+mm(length),red,17);
-    if(o1-first>0.01)g+=dim(first,o1,68,'#9ba8b4');
-    if(last-o2>0.01)g+=dim(o2,last,68,'#9ba8b4');
-  }
-  g += `<rect x="${xMin}" y="${y0}" width="${xMax-xMin}" height="${height}" fill="url(#bcScrap)" stroke="#83929f" stroke-width="1.3" stroke-dasharray="5 3"/>`;
-  // 板厚帯は素材端から素材端まで連続。斜線も切り落とし部もこの帯に入れない。
-  g += `<polygon points="${m},${yt} ${n},${yt} ${b},${y1} ${a},${y1}" fill="#d4e2eb"/>`;
-  g += `<rect id="bcKeptBand" x="${xMin}" y="${y0}" width="${xMax-xMin}" height="${yt-y0}" fill="#abdece" stroke="#4f8377" stroke-width="0.8"/>`;
-  if (hasTop) g += line(xMin,y0,c1,y0,green,3);
-  if (hasBottom) g += line(c2,y0,xMax,y0,green,3);
-  g += line(hasTop?c1:o1,y0,hasBottom?c2:o2,y0,red,3);
-  g += line(a,y1,b,y1,blue,3.2);
-  g += txt(xMin-10,y0+7,`t ${t}`,green,15,'end');
-  g += line(xMax+7,y0,xMax+7,y1,ink,1.2) + line(xMax+3,y0,xMax+11,y0,ink) + line(xMax+3,y1,xMax+11,y1,ink);
-  g += txt(xMax+15,(y0+y1)/2+5,`幅 ${w}`,ink,14,'start');
-  for (const [i,end] of [top,bottom].entries()) {
-    const hit = X(end.stopX), start = X(end.startX), edge = X(end.edge), ref = X(end.origin);
-    g += `<g id="bcEnd${i+1}">`;
-    g += line(start,y1,hit,yt,purple,2.6);
-    if (end.tab) {
-      const fold = X(end.foldX), dir = i ? -1 : 1;
-      g += line(hit,yt,fold,yt,orange,4) + line(fold,yt,edge,yt,green,2.8);
-      // 同じ直線を、交点から折り返し位置までと折り返し代に色分けする。
-      g += line(fold,y0-3,fold,yt+4,green,1.4,'2 1.5');
-      g += `<circle cx="${hit}" cy="${yt}" r="3.2" fill="${orange}" stroke="white" stroke-width="1"/>`;
-      const captionX = i ? 507 : 253;
-      const far = i ? captionX+109 : captionX-109;
-      const near = hit + dir * 9;
-      g += line(hit,114,hit,y0-2,orange,1.2,'2 2') + dim(fold,hit,114,orange);
-      g += line(hit,114,near,102,orange,1.5);
-      if (dir*(far-near)>0) g += line(near,102,far,102,orange,1.5);
-      g += `<rect x="${captionX-109}" y="78" width="218" height="32" rx="5" fill="#fff1d7"/>`;
-      g += txt(captionX-98,99,'曲げ芯まで',brown,15,'start');
-      g += txt(captionX+67,101,mm(end.toFold),brown,23,'end',800) + txt(captionX+75,100,'mm',brown,14,'start');
-    } else {
-      // 板厚に達したら、そのまま素材端まで直線で切る。
-      g += line(hit,yt,edge,yt,green,2.8);
-      g += `<circle cx="${hit}" cy="${yt}" r="3.2" fill="${green}" stroke="white" stroke-width="1"/>`;
-    }
-    g += `<circle cx="${start}" cy="${y1}" r="3.4" fill="${purple}" stroke="white" stroke-width="1"/>`;
-    g += line(ref,y1+1,ref,y1+17,'#9ba8b4',1,'3 2') + dim(ref,start,y1+17,purple);
-    g += `</g>`;
-  }
-  const center = (a + b) / 2;
-  const textL = Math.max(70,Math.min((o1+a)/2,center-114));
-  const textR = Math.min(690,Math.max((o2+b)/2,center+114));
-  g += txt(textL,y1+39,`D1 ${mm(top.d)}`,purple) + txt(textR,y1+39,`D2 ${mm(bottom.d)}`,purple);
-  g += dim(a,b,y1+17,blue) + txt(Math.max(172,Math.min(center,588)),y1+39,`L2 ${mm(inner)}`,blue,17);
-  // 直線長の引出線は交点から出し、板厚帯には重ねない。
-  const startL = m + (a-m)*0.61 + 20, startR = n + (b-n)*0.61 - 20;
-  if (startR - startL > 216 && startL > m && startR < n) {
-    const mid = yt + (y1-yt)*0.56;
-    g += line(m+3,yt+2,startL-5,mid,green,1.1,'3 2') + txt(startL,mid+5,`端まで ${mm(top.straight)}`,green,15,'start');
-    g += line(n-3,yt+2,startR+5,mid,green,1.1,'3 2') + txt(startR,mid+5,`端まで ${mm(bottom.straight)}`,green,15,'end');
-  }
-  if (scaleNote) g += txt(749,y1+53,scaleNote,'#64748b',11,'end',500);
-  g+='</g>';
-  const extra=hasFold?26:0;
-  if(hasFold) {
-    g+=txt(380,viewH+yOffset+15,'完成寸法　L1 '+mm(length)+' mm　／　D1・D2 は L1 両端の仮想交点から測定','#475569',13);
-  }
-  drawing.setAttribute('viewBox',`0 0 760 ${viewH+yOffset+extra}`);
-  const describeEnd = (end,side) => side +
-    (end.tab ? `は交点から曲げ芯まで ${mm(end.toFold)} mm、素材端から曲げ芯まで ${mm(end.tab)} mm、` : 'は') +
-    `交点から素材端まで ${mm(end.straight)} mm。`;
-  drawing.setAttribute('aria-label', resultText+'。'+status+'。控除前 '+num2(gross)+' mm、伸び値合計 '+num2(correction)+' mm。'+
-    describe('上端',up)+'。'+describe('下端',down)+'。'+describeEnd(top,'左') + describeEnd(bottom,'右'));
-  drawing.innerHTML = g;
+  get('Total').textContent=gross.toFixed(2)+' mm';
+  get('Stretch').textContent=bends.correction.toFixed(2)+' mm';
+  get('Bends').textContent=deg(bends.top)+' ／ '+deg(bends.bottom);
 }
-
 
 function bcLowerJoint({a,b,h,s,w,t,x,y,l,steel,mode}) {
   // 斜材と縦材は同一規格。外側の接点を (B,S) に固定する。
@@ -8102,230 +7862,6 @@ function bcTopGeometry({a,w,t,steel,x,y,l,innerStartX}) {
   return {size:a,w,t,steel,miter:true,outer,inner,offset,straight:offset*t/w,angle,
           tooShort:inner<=1e-9};
 }
-
-// 斜材側を基準に共通の作図を行う。A は斜材側が右、S は左。
-function bcDrawMemberCut(member,isTop) {
-  const key=isTop?'bcTop':'bcPost';
-  const drawing=document.getElementById(key+'CutDia');
-  const title=isTop?'横材 A の切断図':'縦材 S の切断図';
-  if (!member) {
-    drawing.replaceChildren();
-    drawing.setAttribute('aria-label',title);
-    return;
-  }
-  const {size,w,t,steel,miter,outer,inner,offset,straight,angle}=member;
-  const ink='#18384d', red='#b42d27', blue='#046699', plum='#7929b2', green='#006857', gray='#526576';
-  const mm=n=>n>0 && n<0.05?'0.1未満':n.toFixed(1);
-  // A の図形だけ左右を反転し、文字は元の向きで描く。
-  let mirrored=false;
-  const txt=(x,y,str,fs=14,c=ink,anchor='middle',weight=700)=>{
-    const upright=mirrored?` transform="translate(${2*x} 0) scale(-1 1)"`:'';
-    if (mirrored && anchor!=='middle') anchor=anchor==='start'?'end':'start';
-    return `<text x="${x}" y="${y}" font-size="${fs}" font-weight="${weight}" text-anchor="${anchor}" fill="${c}"${upright}>${str}</text>`;
-  };
-  const line=(x1,y1,x2,y2,c,sw=1.2,dash='')=>
-    `<path d="M${x1} ${y1}L${x2} ${y2}" fill="none" stroke="${c}" stroke-width="${sw}" ${dash?`stroke-dasharray="${dash}"`:''}/>`;
-  const dim=(a,b,y,c)=>line(a,y,b,y,c)+line(a,y-4,a,y+4,c)+line(b,y-4,b,y+4,c);
-  // 通常は実際の縦横比で描く。長尺材は直線部だけを省略して上端の角度を維持する。
-  const top=108, height=Math.min(112,Math.max(52,217*w/outer)), scale=height/w;
-  const actualSpan=outer*scale, span=Math.min(217,Math.max(44,actualSpan));
-  const left=(287-span)/2, right=left+span, bottom=top+height;
-  const band=top+t*scale, mark=left+offset*scale, stop=left+straight*scale;
-  const schematic=Math.abs(actualSpan-span)>0.01;
-  const below=miter && span<158;
-  const label=miter?'留め切り '+angle.toFixed(2)+'°':'水平切り';
-  let g=`<rect width="300" height="31" fill="#e7f5f1"/>`;
-  g+=txt(11,21,title,14,green,'start')+txt(289,21,member.tooShort?'留め切り不可':label,13,member.tooShort?red:green,'end');
-  const equation=`${member.tooShort?'外側':'切断前'}　${size} − ${w} ＝ ${mm(outer)} mm`;
-  g+=txt(150,54,equation,equation.length>23?13:15);
-  if (member.tooShort) {
-    // 留め線が左の縦材に達する場合、加工できない寸法を切断指示として出さない。
-    const start=224-150*outer/offset;
-    g+=`<rect x="20" y="82" width="${start-20}" height="82" fill="#d4e2eb" stroke="#536b7b"/>
-        <rect x="${start}" y="82" width="${224-start}" height="82" fill="#e7f5f1" stroke="#087f70"/>
-        <path d="M${start} 82 L${start} ${82+82*outer/offset} L74 164 H${start} Z" fill="#f7c7b7"/>`;
-    g+=line(224,82,74,164,red,2.3,'5 3')+line(start,75,start,173,ink,1.2,'3 2');
-    g+=txt(150,198,'留め切りに必要な差 '+mm(offset)+' mm',14,red);
-    g+=txt(150,220,'左の縦材にかかります。A を広げてください。',12,red);
-    drawing.setAttribute('viewBox','0 0 300 236');
-    drawing.setAttribute('aria-label',`${title}。留め切り不可。外側 ${mm(outer)} mm。左の縦材にかかるため、A を広げてください。`);
-    drawing.innerHTML=g;
-    return;
-  }
-  g+=txt(8,75,isTop?'左端（縦材側）':'上端（斜材側）',12,gray,'start')+
-     txt(292,75,isTop?'右端（斜材側）':'下端（底材側）',12,gray,'end');
-  if (isTop) {
-    g+='<g transform="translate(300 0) scale(-1 1)">';
-    mirrored=true;
-  }
-  if (schematic) g+=txt(150,75,'模式図',11,gray,'middle',500);
-  g+=txt((left+right)/2,94,'外側 '+mm(outer),15,red);
-  g+=dim(left,right,100,red)+line(left,100,left,top,gray,1,'2 2')+line(right,100,right,top,gray,1,'2 2');
-  if (miter) {
-    g+=`<defs><pattern id="${key}Scrap" width="6" height="6" patternUnits="userSpaceOnUse">
-       <rect width="6" height="6" fill="#fff3ef"/><path d="M0 6L6 0" stroke="#ecbcae" stroke-width="1"/>
-       </pattern></defs>
-       <polygon points="${left},${band} ${stop},${band} ${mark},${bottom} ${left},${bottom}" fill="url(#${key}Scrap)"/>`;
-    g+=line(left,band,left,bottom,'#8a9ba7',1,'3 2')+line(left,bottom,mark,bottom,'#8a9ba7',1,'3 2');
-  }
-  // 赤は外側、青は内側。板厚帯を残し、紫の斜線は板厚線で止める。
-  g+=`<polygon points="${stop},${band} ${right},${band} ${right},${bottom} ${mark},${bottom}" fill="#d4e3ed"/>
-      <rect id="${key}Band" x="${left}" y="${top}" width="${span}" height="${band-top}" fill="#abdece" stroke="#4f8377" stroke-width=".8"/>`;
-  g+=line(left,top,right,top,red,2.6)+line(mark,bottom,right,bottom,blue,2.8);
-  g+=line(right,top,right,bottom,ink,1.8);
-  g+=txt(left-6,band+1,'t '+t,12,green,'end');
-  g+=line(right+7,top,right+7,bottom,ink)+line(right+4,top,right+10,top,ink)+line(right+4,bottom,right+10,bottom,ink);
-  g+=txt(right+27,(top+bottom)/2-2,'幅',12,ink)+txt(right+27,(top+bottom)/2+14,w,13,ink);
-  if (miter) {
-    g+=`<g id="${key}CutPath">`+line(mark,bottom,stop,band,plum,2.5)+line(stop,band,left,band,green,3)+'</g>';
-    g+=`<circle cx="${stop}" cy="${band}" r="2.7" fill="${green}" stroke="#fff" stroke-width=".8"/>
-        <circle cx="${mark}" cy="${bottom}" r="3" fill="${plum}" stroke="#fff" stroke-width=".9"/>`;
-    // 直線部の引出線は板厚線と斜線の交点から出す。
-    if (below) {
-      g+=`<circle cx="42" cy="${bottom+54}" r="3" fill="${green}"/>`;
-      g+=txt(152,bottom+59,'交点から端まで直線 '+mm(straight)+' mm',13,green);
-    } else {
-      const frac=(mark-stop)/span>0.42?0.27:0.53;
-      const textY=band+(bottom-band)*frac;
-      const leader=Math.min(right-102,Math.max(left+42,stop+frac*(mark-stop)+8));
-      g+=line(stop+3,band+2,leader-4,textY,green,1.2,'3 2');
-      g+='<g stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">'+
-         txt(leader,textY+5,'端まで直線 '+mm(straight),13,green,'start')+'</g>';
-    }
-    g+=line(left,bottom+1,left,bottom+12,gray,1,'2 2')+dim(left,mark,bottom+13,plum);
-    g+=txt(Math.max(59,Math.min(95,(left+mark)/2)),bottom+34,'端から '+mm(offset),13,plum);
-  } else {
-    g+=line(left,top,left,bottom,ink,1.8);
-    g+=txt((left+right)/2,(band+bottom)/2+5,'両端とも直角切り',14,green);
-  }
-  g+=dim(mark,right,bottom+13,blue);
-  const innerLabel=miter?Math.max(176,Math.min(215,(mark+right)/2)):(left+right)/2;
-  g+=txt(innerLabel,bottom+34,'内側 '+mm(inner),15,blue);
-  if (actualSpan>span+0.01) {
-    const x=right-17;
-    g+=`<path d="M${x+3} ${top-2} l-5 ${height*0.48} l6 3 l-6 ${height*0.52}" fill="none" stroke="#fff" stroke-width="5"/>
-        <path d="M${x+3} ${top-2} l-5 ${height*0.48} l6 3 l-6 ${height*0.52}" fill="none" stroke="#64748b" stroke-width="1"/>`;
-  }
-  let viewHeight=bottom+(below?70:46);
-  if (isTop) {
-    g+='</g>';
-    mirrored=false;
-    g+=`<rect x="0" y="${viewHeight}" width="300" height="30" fill="#f1f5f9"/>`;
-    g+=txt(12,viewHeight+20,'横材 L'+steel,13,ink,'start')+
-       txt(288,viewHeight+20,'内外差 '+mm(offset)+' mm',13,plum,'end');
-    viewHeight+=30;
-  }
-  drawing.setAttribute('viewBox',`0 0 300 ${viewHeight}`);
-  const cutEnd=isTop?'右端':'上端', squareEnd=isTop?'左端':'下端';
-  const cut=miter?`${cutEnd}から ${mm(offset)} mm の位置から板厚 ${t} mm まで斜めに切り、端まで直線 ${mm(straight)} mm。${squareEnd}は直角切り。`:'両端とも直角切り。';
-  const direction=isTop?'左が縦材側、右が斜材側':'左が上端、右が下端';
-  drawing.setAttribute('aria-label',`${title}。L${steel}、${label}。切断前 ${mm(outer)} mm。${direction}。外側 ${mm(outer)} mm、内側 ${mm(inner)} mm。${cut}`);
-  drawing.innerHTML=g;
-}
-
-function bcDrawJoint(lower, s, upper=null) {
-  const post=bcPostGeometry(lower,s);
-  document.getElementById('bcVisual').classList.toggle('bcBoth',!!(upper && post));
-  document.getElementById('bcTopDetail').hidden=!upper;
-  document.getElementById('bcCutTitle').textContent=(post||upper)?'斜材の切断図':'切断図';
-  bcDrawMemberCut(upper,true);
-  bcDrawMemberCut(post,false);
-  const panel=document.getElementById('bcJointDetail');
-  const drawing=document.getElementById('bcJointView');
-  panel.hidden=!post;
-  if (panel.hidden) {
-    drawing.replaceChildren();
-    drawing.setAttribute('aria-label','下端詳細');
-    return;
-  }
-  const {span,w,steel,overhang,slope}=lower;
-  const mm=n=>n.toFixed(1);
-  const short = overhang > 1e-8;
-  const note = short ? '内側への張り出し ' + (overhang<0.05?'0.1 mm 未満':mm(overhang)+' mm')
-                     : '内側の端が一致';
-  const ink='#18384d', green='#00685b', red='#b42d27', blue='#066b9c', plum='#772abc';
-  const text=(x,y,txt,fs=14,c=ink,anchor='middle',weight=700)=>
-    `<text x="${x}" y="${y}" font-size="${fs}" font-weight="${weight}" fill="${c}" text-anchor="${anchor}">${txt}</text>`;
-  const line=(x1,y1,x2,y2,stroke,sw=1.3,dash='')=>
-    `<path d="M${x1} ${y1}L${x2} ${y2}" fill="none" stroke="${stroke}" stroke-width="${sw}" ${dash?`stroke-dasharray="${dash}"`:''}/>`;
-  const dim=(a,b,y,c)=>line(a,y,b,y,c)+line(a,y-4,a,y+4,c)+line(b,y-4,b,y+4,c);
-  if (lower.miter) {
-    const {endY,drop,t,angle}=lower;
-    const scale=Math.min(126/w,58/drop);
-    const outerX=213, outerY=86, innerX=outerX-w*scale, innerY=outerY+drop*scale;
-    const hitX=outerX-t*scale, hitY=outerY+drop*t/w*scale;
-    const aTop=innerX-(innerY-40)*slope, bTop=outerX-(outerY-40)*slope;
-    const heightOut=post.outer, heightIn=post.inner;
-    const height=n=>Number(n.toFixed(1)).toString();
-    const halo=txt=>'<g paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round">'+txt+'</g>';
-    const radius=42, rad=angle*Math.PI/180;
-    const endArcX=outerX-radius*Math.cos(rad),endArcY=outerY+radius*Math.sin(rad);
-    let g=`<defs><clipPath id="bcMiterWindow"><rect x="7" y="40" width="211" height="137"/></clipPath></defs>
-      <rect width="300" height="31" fill="#f1f5f9"/>`;
-    g+=text(12,21,'下端詳細・留め切り',14,ink,'start')+text(288,21,'単位 mm',12,ink,'end');
-    g+=`<g clip-path="url(#bcMiterWindow)">
-        <polygon points="${aTop},40 ${bTop},40 ${outerX},${outerY} ${innerX},${innerY}" fill="#deebf3"/>
-        ${line(aTop,40,innerX,innerY,blue,2.5)}
-        ${line(bTop,40,outerX,outerY,red,2.5)}
-        </g>
-        <polygon points="${innerX},${innerY} ${outerX},${outerY} ${outerX},169 ${innerX},169" fill="#bae4db"/>`;
-    g+=line(innerX,innerY,innerX,169,green,1.8)+line(outerX,outerY,outerX,169,green,1.8)+line(innerX,169,outerX,169,green,1.2);
-    // 合わせ面のうち紫線は板厚位置まで。板厚帯の破線は幾何上の基準線。
-    g+=line(innerX,outerY,outerX,outerY,'#677d8c',1,'4 3');
-    g+=line(innerX,innerY,hitX,hitY,plum,2.8)+line(hitX,hitY,outerX,outerY,'#667d8b',1,'2 2');
-    g+=`<path d="M${outerX-radius} ${outerY} A${radius} ${radius} 0 0 0 ${endArcX} ${endArcY}" stroke="#af560d" stroke-width="1.6" fill="none"/>`;
-    g+=line(innerX,innerY,42,innerY,blue,1,'3 2')+line(outerX,outerY,284,outerY,red,1,'3 2');
-    for(const [cx,cy,color] of [[innerX,innerY,blue],[outerX,outerY,red],[hitX,hitY,green]])
-      g+=`<circle cx="${cx}" cy="${cy}" r="2.7" fill="${color}" stroke="#fff" stroke-width=".8"/>`;
-    g+=halo(text(42,innerY+15,'内側',12,blue)+text(42,innerY+32,mm(endY),15,blue));
-    g+=text(254,outerY-7,'外側 S',12,red)+text(254,outerY+19,height(s),15,red);
-    g+=text((outerX+innerX)/2,161,'幅 '+w,13,green);
-    g+=text(150,192,'水平から '+angle.toFixed(2)+'°',14,'#97450b');
-    g+=text(150,213,'高低差  '+mm(drop)+' mm',15,plum);
-    g+=text(150,235,'斜材・縦材　L'+steel,14,ink);
-    g+='<rect x="9" y="244" width="282" height="59" rx="5" fill="#eaf7f3"/>';
-    g+=text(150,264,'縦材長さ（底材上面から）',13,green);
-    g+=text(78,288,'外側 '+mm(heightOut),15,green)+text(222,288,'内側 '+mm(heightIn),15,green);
-    g+=line(150,270,150,294,'#a2cebf',1);
-    g+=text(150,321,'紫線は板厚位置まで。板厚部は現物で確認。',12,'#475569','middle',500);
-    drawing.setAttribute('viewBox','0 0 300 332');
-    drawing.setAttribute('aria-label',`留め切り。斜材・縦材 L${steel}。外側 S ${s} mm、内側 ${mm(endY)} mm。水平から ${angle.toFixed(2)}°。縦材長さは外側 ${mm(heightOut)} mm、内側 ${mm(heightIn)} mm。`);
-    drawing.innerHTML=g;
-    return;
-  }
-  drawing.setAttribute('viewBox','0 0 300 256');
-  const right=224, seat=104, scale=Math.min(151/span,3.9);
-  const inside=right-span*scale, support=right-w*scale;
-  const shift=64*slope;
-  let g=`<defs><clipPath id="bcJointWindow"><rect x="9" y="40" width="221" height="66"/></clipPath></defs>`;
-  g+=`<rect width="300" height="31" fill="#f1f5f9"/>`+
-    text(12,21,'下端詳細・水平切り',14,ink,'start')+text(288,21,`S ${s} mm`,14,green,'end');
-  g+=`<g clip-path="url(#bcJointWindow)">
-    <polygon points="${inside-shift},40 ${right-shift},40 ${right},${seat} ${inside},${seat}" fill="#deebf3"/>
-    ${line(inside-shift,40,inside,seat,blue,2.6)}
-    ${line(right-shift,40,right,seat,red,2.6)}
-    </g>`;
-  g+=`<rect x="${support}" y="${seat}" width="${w*scale}" height="43" fill="#bae4db" stroke="${green}" stroke-width="1.5"/>`;
-  g+=line(inside,seat,right,seat,plum,2.8);
-  if (short) {
-    const c='#be4314';
-    g+=line(inside,seat,support,seat,c,3.5)+line(inside,seat-4,inside,seat+4,c,1.3);
-  }
-  g+=line(inside,83,inside,seat,ink,1,'3 3')+line(right,83,right,seat,ink,1,'3 3');
-  g+=dim(inside,right,84,ink)+dim(support,right,158,green);
-  g+=line(support,147,support,158,green,1,'3 3')+line(right,147,right,158,green,1,'3 3');
-  g+='<g paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">'+
-    text((inside+right)/2,76,mm(span)+' mm',15,ink)+'</g>'+text((support+right)/2,140,w+' mm',15,green);
-  g+=text(262,76,'斜材',14,ink)+text(262,133,'縦材',14,green);
-  g+=text(150,182,`斜材・縦材　L${steel}`,15,green);
-  const postHeight=Number(post.outer.toFixed(6));
-  g+=text(150,204,`縦材高さ　${s} − ${w} ＝ ${postHeight} mm`,14,ink);
-  g+=`<rect x="9" y="216" width="282" height="30" rx="4" fill="${short?'#fff1e5':'#edf8f5'}"/>`;
-  g+=text(150,236,note,14,short?'#a0330d':green);
-  drawing.setAttribute('aria-label',`下端の接合高さ ${s} mm、斜材の水平切断幅 ${mm(span)} mm、斜材・縦材 L${steel}、縦材高さ ${postHeight} mm、${note}`);
-  drawing.innerHTML=g;
-}
-
 
 let bcPreviousWidth = null;
 function bcAutoFlange(presetA,resetS=false) {
@@ -8400,8 +7936,6 @@ function bcUpdate(){
   const hasPost=s>w;
   el('ModeRow').hidden=!hasPost;
   el('SLabel').textContent=hasPost?(mode==='miter'?'外側の高さ S (mm)':'接合高さ S (mm)'):'下側フランジ S (mm)';
-  el('CutMode').hidden=true;
-  el('CutMode').textContent='';
   const put=(id,v,u=' mm')=>el(id).textContent=Number.isFinite(v)?v.toFixed(1)+u:'—';
   const hasUpper=a===w,hasLower=s===w,anyBend=hasUpper||hasLower;
   const subtractThickness=el('TabRule').value!=='full';
@@ -8416,10 +7950,7 @@ function bcUpdate(){
   for(const id of ['R','K','BD','TabRule']) el(id).disabled=!anyBend;
   el('F').disabled=!hasUpper;
   el('Settings').hidden=!anyBend;
-  if(!anyBend) {
-    document.getElementById('bracketCalc').classList.toggle('bcTune',false);
-    el('Settings').setAttribute('aria-expanded','false');
-  }
+  if(!anyBend) bcBendSettings(false);
   el('Settings').textContent='曲げ設定'+(manual!==null?'・手入力':subtractThickness?'':'・外寸');
   el('AutoBD').hidden=manual===null;
   el('BD').placeholder=anyBend?'自動計算':'折り返しなし';
@@ -8429,16 +7960,12 @@ function bcUpdate(){
   const l=ok?Math.hypot(x,y):NaN;
   bcDimensionSummary({bInput,hInput,a,s,x,y,directB,directH,l});
   const ang=Math.atan2(x,y);
-  const svg=el('3d'),flat=el('Flat');
+  const svg=el('3d');
   put('Outer',l);
   put('Angle',ok?ang*180/Math.PI:NaN,'°');
   el('Width').textContent=t+' / '+w+' mm';
   if (!ok) {
-    if(anyBend && [x,y,a,s].every(Number.isFinite) && x>0 && y>0 && a>=0 && s>0 &&
-       document.getElementById('bracketCalc').classList.contains('bcShop')) {
-      document.getElementById('bracketCalc').classList.toggle('bcTune',true);
-      el('Settings').setAttribute('aria-expanded','true');
-    }
+    if(anyBend && [x,y,a,s].every(Number.isFinite) && x>0 && y>0 && a>=0 && s>0)bcBendSettings(true);
     put('Inner',NaN);
     el('Error').textContent=x<=0?
       (directB?'有効幅 B は 0 より大きい値を入力してください。':'下幅 B は上幅 A より大きい値を入力してください。'):
@@ -8446,9 +7973,7 @@ function bcUpdate(){
       '寸法・曲げ条件を確認してください。';
     svg.innerHTML='';
     svg.setAttribute('aria-label','立体寸法図');
-    flat.innerHTML='';
     bcDrawStock(null);
-    bcDrawJoint(null);
     return;
   }
 
@@ -8462,9 +7987,7 @@ function bcUpdate(){
     el('Error').textContent='留め切りでは縦材の内側が底材にかかります。S を大きくするか、水平切りを選んでください。';
     svg.innerHTML='';
     svg.setAttribute('aria-label','立体寸法図');
-    flat.innerHTML='';
     bcDrawStock(null);
-    bcDrawJoint(null);
     return;
   }
   const innerEndX=lower.endX, innerX=innerEndX-innerStartX;
@@ -8481,30 +8004,19 @@ function bcUpdate(){
     bends.error?bends.error:
     !stockModel?'内側の交点が取れません。寸法を確認してください。':'';
   if (bends.error) {
-    const dialog=document.getElementById('bracketCalc');
-    if(dialog.classList.contains('bcShop')){
-      dialog.classList.toggle('bcTune',true);
-      el('Settings').setAttribute('aria-expanded','true');
-    }
+    bcBendSettings(true);
     svg.replaceChildren();
     svg.setAttribute('aria-label','立体寸法図');
     bcDrawStock(null);
-    bcDrawJoint(null);
     return;
   }
   const horizontal=stockModel?bcTopGeometry({a,w,t,steel:el('Steel').value,x,y,l,innerStartX}):null;
   const withTop=horizontal && !horizontal.tooShort;
-  const jointLabels=[];
-  if (withTop) jointLabels.push('上端　留め切り');
-  if (stockModel && lower.withPost) jointLabels.push(lower.miter?'下端　留め切り':'下端　水平切り');
-  el('CutMode').textContent=jointLabels.join('　／　');
-  el('CutMode').hidden=!jointLabels.length;
   bcDrawStock(stockModel,lower,s,horizontal);
-  bcDrawJoint(stockModel?lower:null,s,horizontal);
 
 // 右端の寸法線・数値を斜材の注記と分離する。
-const frameWidth=310;
-let sc=Math.min(frameWidth/b,220/h,98/w),X=82+(frameWidth-b*sc)/2,Y=265,P=(xx,yy)=>[X+xx*sc,Y-yy*sc],p=P(0,h),q=P(a,h),z=P(b,s),u=P(b,0),o=P(0,0),depth=(el('Leg').value==='1'?w1:w2)*sc,dx=depth*.45,dy=-depth*.30,pt=v=>v.join(','),shift=v=>[v[0]+dx,v[1]+dy],out='';const label=(xx,yy,v,c='#17212b')=>`<text x="${xx}" y="${yy}" fill="${c}" font-size="12" font-weight="bold" text-anchor="middle">${v}</text>`;out='<defs><linearGradient id="bcMetal"><stop stop-color="#edf4f8"/><stop offset=".45" stop-color="#a4b9c8"/><stop offset="1" stop-color="#718a9d"/></linearGradient></defs>';const iv=P(innerStartX,innerTopY), ij=P(innerEndX,lower.endY), corner=P(w,w), upper=P(w,h-w);
+const frameWidth=333;
+let sc=Math.min(frameWidth/b,220/h,98/w),X=94+(frameWidth-b*sc)/2,Y=265,P=(xx,yy)=>[X+xx*sc,Y-yy*sc],p=P(0,h),q=P(a,h),z=P(b,s),u=P(b,0),o=P(0,0),depth=(el('Leg').value==='1'?w1:w2)*sc,dx=depth*.45,dy=-depth*.30,pt=v=>v.join(','),shift=v=>[v[0]+dx,v[1]+dy],out='';const label=(xx,yy,v,c='#17212b')=>`<text x="${xx}" y="${yy}" fill="${c}" font-size="16" font-weight="bold" text-anchor="middle">${v}</text>`;out='<defs><linearGradient id="bcMetal"><stop stop-color="#edf4f8"/><stop offset=".45" stop-color="#a4b9c8"/><stop offset="1" stop-color="#718a9d"/></linearGradient></defs>';const iv=P(innerStartX,innerTopY), ij=P(innerEndX,lower.endY), corner=P(w,w), upper=P(w,h-w);
 const withPost=lower.withPost && !!stockModel;
 const sDim=u[0]+Math.max(22,dx+7);
 // θ2 は斜材の内側辺と切断線の延長とのなす角。
@@ -8556,7 +8068,7 @@ if(stockModel){
     out+=poly([o,corner,ij,zi,zt,z,u],'url(#bcMetal)')
        +poly([q,z,zt,zi,ij,iv,qi,...topEdge],'url(#bcMetal)');
   }
-}else{out+=poly([p,q,z,u,o],'url(#bcMetal)')+label(510,134,'内側なし','#b91c1c');}out+=`<path d="M${pt(q)} L${pt(z)}" stroke="#b91c1c" stroke-width="2.5"/>`;if(stockModel){out+=`<path d="M${pt(iv)} L${pt(ij)}" stroke="#0369a1" stroke-width="2.5"/><circle cx="${iv[0]}" cy="${iv[1]}" r="3" fill="#0369a1"/><circle cx="${ij[0]}" cy="${ij[1]}" r="3" fill="#0369a1"/>`;}const dim=(x1,y1,x2,y2,c='#536b7b')=>`<path d="M${x1} ${y1} L${x2} ${y2}" stroke="${c}" stroke-width="1"/><circle cx="${x1}" cy="${y1}" r="2" fill="${c}"/><circle cx="${x2}" cy="${y2}" r="2" fill="${c}"/>`;
+}else{out+=poly([p,q,z,u,o],'url(#bcMetal)')+label(240,138,'内側なし','#b91c1c');}out+=`<path d="M${pt(q)} L${pt(z)}" stroke="#b91c1c" stroke-width="2.5"/>`;if(stockModel){out+=`<path d="M${pt(iv)} L${pt(ij)}" stroke="#0369a1" stroke-width="2.5"/><circle cx="${iv[0]}" cy="${iv[1]}" r="3" fill="#0369a1"/><circle cx="${ij[0]}" cy="${ij[1]}" r="3" fill="#0369a1"/>`;}const dim=(x1,y1,x2,y2,c='#536b7b')=>`<path d="M${x1} ${y1} L${x2} ${y2}" stroke="${c}" stroke-width="1"/><circle cx="${x1}" cy="${y1}" r="2" fill="${c}"/><circle cx="${x2}" cy="${y2}" r="2" fill="${c}"/>`;
 // 有効寸法の基準線は、L1 の端点からの投影。外寸は従来どおり外枠を基準にする。
 const bStart=directB?q[0]:X, hEnd=directH?z[1]:Y;
 const effectiveColor='#007364', outsideColor='#40596e';
@@ -8567,18 +8079,39 @@ if(directB) out+=guide(q[0],q[1]+4,bStart,Y+24)+guide(z[0],Y+2,z[0],Y+24);
 if(directH) out+=guide(X-28,z[1],z[0]-4,z[1])+guide(X-28,p[1],X-2,p[1]);
 out+='</g>';
 out+='<g id="bcDimH">'+dim(X-28,p[1],X-28,hEnd,hColor)+
-     label(X-55,(p[1]+hEnd)/2,'H '+bcDimensionText(hInput),hColor)+'</g>';
+     label(X-59,(p[1]+hEnd)/2,'H '+bcDimensionText(hInput),hColor)+'</g>';
 out+='<g id="bcDimB">'+dim(bStart,Y+24,u[0],Y+24,bColor)+
      label((bStart+u[0])/2,Y+42,'B '+bcDimensionText(bInput),bColor)+'</g>';
 out+=dim(X,p[1]-20,q[0],p[1]-20,withTop?'#087f70':'#536b7b')+
      label((X+q[0])/2,p[1]-26,'A '+a,withTop?'#087f70':'#17212b')+
-     dim(sDim,z[1],sDim,Y,'#087f70')+label(sDim,Y+17,'S '+s,'#087f70')+
-     '<g class="bcFullMarks">'+label(510,75,'L1 '+l.toFixed(1)+' mm','#b91c1c')+
-     label(510,105,'L2 '+(Number.isFinite(inner)?inner.toFixed(1)+' mm':'—'),'#0369a1');
+     dim(sDim,z[1],sDim,Y,'#087f70')+label(Math.min(sDim,471),Y+17,'S '+s,'#087f70');
+// 幅が狭い時だけ寸法欄を図の下に置く。曲げと切断角は別の欄にする。
+const {text:info,rect:box,line:rule}=bcWorkTools();
+const compact=(el('Job').clientWidth||800)<550;
+svg.setAttribute('viewBox',compact?'0 0 510 474':'0 0 760 320');
+const side='#28465d',muted='#476175',bendColor='#006852',violet='#7130a6',copper='#a7510a';
+const lengthLabel=v=>Number.isFinite(v)?v.toFixed(1)+' mm':'—';
+const place=(shape,second=false)=>compact?'<g transform="translate('+(second?'-251 158':'-504 306')+')">'+shape+'</g>':shape;
+const entry=(yy,k,v,c)=>place(info(538,yy,k,18,c,'start')+info(728,yy,v,19,c,'end',800),yy>162);
+out+='<g id="bcMeasures">'+(compact?box(7,318,496,148,'#f4f8fb',9)+rule(255,330,255,455,'#c8d7e0',1):box(511,10,239,300,'#f4f8fb',10));
+if(stockModel) {
+  out+=place(info(606,34,'曲げ',15,muted)+info(692,34,'伸び',15,muted));
+  for(const [i,part] of [bends.top,bends.bottom].entries()) {
+    const yy=59+26*i, tone=part.active?bendColor:muted;
+    out+=place(info(524,yy,i?'下端':'上端',15,side,'start')+
+      info(606,yy,part.active?(part.theta*180/Math.PI).toFixed(2)+'°':'—',17,tone,'middle',800)+
+      info(735,yy,part.active?part.deduction.toFixed(2)+' mm':'—',16,tone,'end'));
+  }
+  out+=place(rule(525,97,736,97,'#c8d7e0',1));
+}
+out+=entry(122,'L1',lengthLabel(l),'#b91c1c')+entry(149,'L2',lengthLabel(inner),'#0369a1');
+if(!compact)out+=rule(525,162,736,162,'#c8d7e0',1);
+out+=place(info(630,183,'切断角',15,copper)+rule(525,246,736,246,'#c8d7e0',1),true)+
+  entry(270,'D1',lengthLabel(Number.isFinite(inner)?upperSet:NaN),violet)+
+  entry(296,'D2',lengthLabel(Number.isFinite(inner)?lowerSet:NaN),violet)+'</g>';
 // 仕上がり内角とは別に、平らな状態からの曲げ量を緑で示す。
 if(stockModel && bends.count) {
   const phi=Math.atan2(y,x),tone='#006b58';
-  const bendLabel=(side,part,yy)=>label(510,yy,side+'曲げ  '+(part.theta*180/Math.PI).toFixed(2)+'°',tone);
   const arc=(p,first,second,rad,guideAngle)=>{
     const at=(theta,radius)=>[p[0]+radius*Math.cos(theta),p[1]+radius*Math.sin(theta)];
     if (rad<4) return '';
@@ -8586,9 +8119,9 @@ if(stockModel && bends.count) {
       `<path d="M${pt(at(first,rad))} A${rad} ${rad} 0 0 1 ${pt(at(second,rad))}" stroke="${tone}" stroke-width="1.8" fill="none"/>`;
   };
   out+='<g id="bcBendArcs">';
-  if(bends.top.active) out+=arc(q,0,phi,Math.min(18,sc*l*.33),0)+bendLabel('上端',bends.top,23);
-  if(bends.bottom.active) out+=arc(z,phi,Math.PI/2,Math.min(14,sc*s*.65),phi)+bendLabel('下端',bends.bottom,41);
-  out+=label(510,137,'切断面の角度','#97450b')+'</g>';
+  if(bends.top.active) out+=arc(q,0,phi,Math.min(18,sc*l*.33),0);
+  if(bends.bottom.active) out+=arc(z,phi,Math.PI/2,Math.min(14,sc*s*.65),phi);
+  out+='</g>';
 }
 const fmt=v=>Number.isFinite(v)?v.toFixed(1)+' mm':'—';
 if(stockModel){
@@ -8596,65 +8129,33 @@ if(stockModel){
    <path d="M${pt(base)} L${pt(hit)}" stroke="#006b58" stroke-width="1.6" fill="none"/>
    <path d="M${pt(hit)} L${pt(inside)}" stroke="#7e22ce" stroke-width="1.4" stroke-dasharray="4 3"/>
    <circle cx="${outer[0]}" cy="${outer[1]}" r="3" fill="#b91c1c"/>
-   <path d="M${(hit[0]+inside[0])/2} ${(hit[1]+inside[1])/2} L466 ${n===1?205:245}" stroke="#7e22ce" stroke-width=".8" fill="none"/>`;
+   <path d="M${(hit[0]+inside[0])/2} ${(hit[1]+inside[1])/2} L527 ${n===1?264:290}" stroke="#7e22ce" stroke-width="${compact?0:0.8}" fill="none"/>`;
  out+=mark(q,withTop?q:qt,qi,iv,1)+mark(z,withPost?z:zt,zi,ij,2);
  // Interior angles at the actual endpoints of the blue edge.
  const topHorizontal=leftY>h-w;
- const angleMark=(v,ref,other,name,tx,ty)=>{
+ const angleMark=(v,ref,other,name,ty)=>{
    const a0=Math.atan2(ref[1]-v[1],ref[0]-v[0]), a1=Math.atan2(other[1]-v[1],other[0]-v[0]);
    let delta=Math.atan2(Math.sin(a1-a0),Math.cos(a1-a0));
    const rr=Math.min(22,Math.hypot(other[0]-v[0],other[1]-v[1])*.32,Math.hypot(ref[0]-v[0],ref[1]-v[1])*.65);
    const at=(a)=>[v[0]+rr*Math.cos(a),v[1]+rr*Math.sin(a)];
    const start=at(a0),end=at(a0+delta),mid=at(a0+delta/2);
    const c='#b45309';
-   return `<path d="M${pt(start)} A${rr} ${rr} 0 0 ${delta>0?1:0} ${pt(end)}" fill="none" stroke="${c}" stroke-width="1.8"/><path d="M${pt(mid)} L${tx-42} ${ty-4}" fill="none" stroke="${c}" stroke-width=".8" stroke-dasharray="3 2"/>`+label(tx,ty,name+' '+(Math.abs(delta)*180/Math.PI).toFixed(1)+'°',c);
+   return `<path d="M${pt(start)} A${rr} ${rr} 0 0 ${delta>0?1:0} ${pt(end)}" fill="none" stroke="${c}" stroke-width="1.8"/><path d="M${pt(mid)} L527 ${ty-5}" fill="none" stroke="${c}" stroke-width="${compact?0:0.8}" stroke-dasharray="3 2"/>`+entry(ty,name,(Math.abs(delta)*180/Math.PI).toFixed(1)+'°',c);
  };
  if (lower.miter) {
    const run=Math.min(29,Math.max(0,ij[0]-corner[0]-1));
    const tip=[ij[0]-run,ij[1]+run*lower.halfSlope];
    out+=`<path d="M${pt(ij)} L${pt(tip)}" fill="none" stroke="#965fc2" stroke-width=".9" stroke-dasharray="3 2"/>`;
  }
- out+=angleMark(iv,topHorizontal?upper:corner,ij,'θ1',510,155)+angleMark(ij,lowerRef,iv,'θ2',510,170);
+ out+=angleMark(iv,topHorizontal?upper:corner,ij,'θ1',207)+angleMark(ij,lowerRef,iv,'θ2',234);
 
 }
-out+=label(510,205,'D1 '+fmt(Number.isFinite(inner)?upperSet:NaN),'#7e22ce')+label(510,245,'D2 '+fmt(Number.isFinite(inner)?lowerSet:NaN),'#7e22ce');
-if(withPost) {
-  if (withTop) {
-    out+=label(510,276,'A　留め切り '+horizontal.angle.toFixed(2)+'°','#97450b');
-  } else {
-    out+=label(510,276,'縦材 L'+lower.steel,'#006b58');
-  }
-  if (lower.miter) {
-    out+=label(510,296,(withTop?'S　':'')+'留め切り '+lower.angle.toFixed(2)+'°','#97450b');
-    svg.setAttribute('aria-label',`立体寸法図　縦材 L${lower.steel}、留め切り。外側 S ${s} mm、内側 ${fmt(lower.endY)}`);
-  } else {
-    if (withTop) out+=label(510,296,'S　水平切り','#97450b');
-    svg.setAttribute('aria-label',`立体寸法図　縦材 L${lower.steel}、斜材下端は高さ ${s} mm で水平接合`);
-  }
-} else {
-  svg.setAttribute('aria-label','立体寸法図');
-}
-if (withTop) {
-  if (!withPost) {
-    out+=label(510,276,'横材 L'+horizontal.steel,'#006b58')+
-         label(510,296,'留め切り '+horizontal.angle.toFixed(2)+'°','#97450b');
-  }
-  svg.setAttribute('aria-label',svg.getAttribute('aria-label')+
-    `　横材 L${horizontal.steel}、外側 A ${a} mm、留め切り ${horizontal.angle.toFixed(2)}°`);
-}
+svg.setAttribute('aria-label','立体寸法図'+
+  (withTop?'、横材 A '+a+' mm、留め切り '+horizontal.angle.toFixed(2)+'°':'')+
+  (withPost?'、縦材 S '+s+' mm、'+(lower.miter?'留め切り '+lower.angle.toFixed(2)+'°':'水平切り'):'')+
+  '、L2 '+fmt(inner)+'、D1 '+fmt(upperSet)+'、D2 '+fmt(lowerSet));
 svg.setAttribute('aria-label',svg.getAttribute('aria-label')+
   `。${directB?'有効幅':'下幅'} B ${bInput} mm、${directH?'高低差':'全高'} H ${hInput} mm。水平距離 ${bcDimensionText(x)} mm、高低差 ${bcDimensionText(y)} mm、外側斜辺 L1 ${l.toFixed(1)} mm`);
-out+='</g>';
-if(stockModel){
-  const pin=(point,title,side,active)=>{
-    const col=active?'#b64500':'#6431a0';
-    const cx=point[0]+(side>0?29:-16), cy=point[1]-17;
-    return `<path d="M${pt(point)} L${cx} ${cy}" fill="none" stroke="${col}" stroke-width="2"/>
-      <circle cx="${cx}" cy="${cy}" r="16" fill="${col}" stroke="#fff" stroke-width="1.4"/>
-      <text x="${cx}" y="${cy+6.5}" fill="#fff" font-size="18" font-weight="800" text-anchor="middle">${title}</text>`;
-  };
-  out+='<g class="bcWorkPins">'+pin(q,'上',1,bends.top.active)+pin(z,'下',-1,bends.bottom.active)+'</g>';
-}
 svg.innerHTML=out;
 }
 document.getElementById('bracketCalc').addEventListener('input',bcUpdate);document.getElementById('bcSteel').value='5×40×40';bcAutoFlange();</script><script>
@@ -8678,7 +8179,7 @@ d.addEventListener('change',event=>{
     buf = '';
   }
 });
-for(const k of ['7','8','9','4','5','6','1','2','3','.','0','⌫','C','±','次へ']){let b=document.createElement('button');b.type='button';b.textContent=k;b.addEventListener('pointerdown',e=>e.preventDefault());b.onclick=()=>{if(!active||active.disabled)select(inputs[0]);if(k==='次へ'){const enabled=inputs.filter(input=>!input.disabled&&(!d.classList.contains('bcShop')||d.classList.contains('bcTune')||!['bcF','bcR','bcK','bcBD'].includes(input.id)));let i=enabled[(enabled.indexOf(active)+1)%enabled.length];i.focus();select(i);return}if(fresh){buf=['⌫','±'].includes(k)?active.value:'';fresh=false}if(k==='C')buf='';else if(k==='⌫')buf=buf.slice(0,-1);else if(k==='±'){if(false)buf=buf.startsWith('-')?buf.slice(1):'-'+buf}else if(k!=='.'||!buf.includes('.'))buf+=k;active.value=buf;bcUpdate();};document.getElementById('bcKeyButtons').append(b)}
+for(const k of ['7','8','9','4','5','6','1','2','3','.','0','⌫','C','±','次へ']){let b=document.createElement('button');b.type='button';b.textContent=k;b.addEventListener('pointerdown',e=>e.preventDefault());b.onclick=()=>{if(!active||active.disabled)select(inputs[0]);if(k==='次へ'){const enabled=inputs.filter(input=>!input.disabled&&(d.classList.contains('bcTune')||!['bcF','bcR','bcK','bcBD'].includes(input.id)));let i=enabled[(enabled.indexOf(active)+1)%enabled.length];i.focus();select(i);return}if(fresh){buf=['⌫','±'].includes(k)?active.value:'';fresh=false}if(k==='C')buf='';else if(k==='⌫')buf=buf.slice(0,-1);else if(k==='±'){if(false)buf=buf.startsWith('-')?buf.slice(1):'-'+buf}else if(k!=='.'||!buf.includes('.'))buf+=k;active.value=buf;bcUpdate();};document.getElementById('bcKeyButtons').append(b)}
 })();
 </script>
 <dialog id="freeCalc" aria-labelledby="freeCalcTitle">
