@@ -7483,7 +7483,7 @@ renderStandardJPreview();
   </div>
 
 <div class="bcgrid" id="bcBasic"><label>山形鋼<select id="bcSteel" onchange="bcAutoFlange()"><option value="3×25×25">L3×25×25</option><option value="3×30×30">L3×30×30</option><option value="3×40×40">L3×40×40</option><option value="5×40×40">L5×40×40</option><option value="4×50×50">L4×50×50</option><option value="6×50×50">L6×50×50</option><option value="6×65×65">L6×65×65</option><option value="6×75×75">L6×75×75</option><option value="9×75×75">L9×75×75</option><option value="7×90×90">L7×90×90</option><option value="10×90×90">L10×90×90</option><option value="7×100×100">L7×100×100</option></select></label><label><span id="bcHLabel">全高 H (mm)</span><input id="bcH" type="number" step="any" value="500" min="0"></label><label><span id="bcBLabel">下幅 B (mm)</span><input id="bcB" type="number" step="any" value="250" min="0"></label><label>上幅 A (mm)<input id="bcA" type="number" step="any" value="50" min="0"></label><label><span id="bcSLabel">下側フランジ S (mm)</span><input id="bcS" type="number" step="any" value="50" min="0"></label><label id="bcLegRow" hidden>不等辺の面<select id="bcLeg" onchange="bcAutoFlange()"><option value="0">第1辺</option><option value="1">第2辺</option></select></label></div>
-<div class="bcgrid" id="bcBendSettings"><label>上側フランジ F (mm)<input id="bcF" type="number" step="any" value="50" min="0"></label><label>内R (mm・空欄＝板厚)<input id="bcR" type="number" step="0.1" min="0" placeholder="板厚と同じ"></label><label>K係数（仮定）<input id="bcK" type="number" step="0.01" value="0.33" min="0" max="1"></label><label><span id="bcBDLabel">曲げ伸び値（合計 mm）</span><input id="bcBD" type="number" min="0" step="any" placeholder="自動計算" title="空欄で角度別に自動計算。合計を手入力すると自動値を上書きします。" autocomplete="off"></label>
+<div class="bcgrid" id="bcBendSettings"><label>上側フランジ F (mm)<input id="bcF" type="number" step="any" value="50" min="0"></label><label>内R (mm・空欄＝板厚)<input id="bcR" type="number" step="0.1" min="0" placeholder="板厚と同じ"></label><label>K係数（仮定）<input id="bcK" type="number" step="0.01" value="0.33" min="0" max="1"></label><label><span id="bcBDLabel">曲げ伸び値（合計 mm）</span><input id="bcBD" type="number" min="0" step="any" placeholder="自動計算" title="空欄で固定値（45°より大きい端2mm、45°以下の端1mm）。合計を手入力すると自動値を上書きします。" autocomplete="off"></label>
 <label>折り返しの基準<select id="bcTabRule" title="伸び値を引く前の各フランジの寸法"><option value="lessT" selected>幅 − 板厚（従来）</option><option value="full">外寸（幅そのまま）</option></select></label>    <button type="button" id="bcAutoBD" disabled>伸び値を自動に戻す</button></div>
 <div id="bcVisual">
   <div id="bcJob">
@@ -7512,8 +7512,8 @@ function bcBendPlan({x,y,w,t,a,s,f,r,k,manual,subtractThickness,bendTop=true,ben
   function makeEnd(active,theta,size) {
     if (!active) return {active:false,theta:0,face:0,setback:0,auto:0,deduction:0};
     const setback=(r+t)*Math.tan(theta/2);
-    const allowance=(r+k*t)*theta;
-    const auto=Math.max(0,2*setback-allowance);
+    // 伸び値は固定：曲げ角が45°より大きい端は2mm、45°以下の端は1mm。
+    const auto=theta>Math.PI/4+1e-9?2:1;
     return {active,theta,face:size-inset,setback,auto,deduction:auto};
   }
   const top=makeEnd(upper,Math.atan2(y,x),f);
